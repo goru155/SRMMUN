@@ -1,0 +1,692 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Delegate Registration &amp; Verification — SRMMUN | SRMIST Delhi-NCR</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'midnight-navy': '#071D33',
+        'antique-gold': '#C5A052',
+        'warm-ivory': '#F7F5EF',
+        'ice-blue': '#DCEBF1',
+        'deep-charcoal': '#202A35',
+        'slate-grey': '#737C86',
+        'pure-white': '#FFFFFF',
+        'navy-80': '#1E3248',
+        'navy-70': '#354860',
+        'gold-tint': '#FFEFD5',
+        'slate-accessible': '#565F69',
+        'border-hairline': '#D6D2C8',
+        'success': '#1B5E3A',
+        'on-success': '#FFFFFF',
+        'warning': '#8A5A00',
+        'on-warning': '#FFFFFF',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'light-primary': '#071D33',
+        'light-on-primary': '#FFFFFF',
+        'light-secondary': '#C5A052',
+        'light-on-secondary': '#071D33',
+        'light-tertiary': '#DCEBF1',
+        'light-on-tertiary': '#071D33',
+        'light-surface': '#F7F5EF',
+        'light-on-surface': '#202A35',
+        'light-surface-variant': '#DCEBF1',
+        'light-on-surface-variant': '#354860',
+        'light-surface-card': '#FFFFFF',
+        'light-on-surface-card': '#202A35',
+        'light-outline': '#C5A052',
+        'light-outline-variant': '#D6D2C8',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '2px',
+        'DEFAULT': '4px',
+        'md': '6px',
+        'lg': '8px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'section-lg': '96px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Cormorant Garamond"', 'sans-serif'],
+        'headline': ['"Cormorant Garamond"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['64px', { lineHeight: '68px', letterSpacing: '-1.2px', fontWeight: '500' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-md': ['48px', { lineHeight: '54px', letterSpacing: '-0.8px', fontWeight: '500' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-md': ['28px', { lineHeight: '34px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.1px', fontWeight: '500' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '1.2px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.8px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.6px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '180ms',
+        'surface-enter': '420ms',
+        'hero-reveal': '650ms',
+        'menu-expand': '320ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'hero-reveal': '80ms',
+        'menu-expand': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'surface-enter': 'cubic-bezier(0.16, 1, 0.3, 1)',
+        'hero-reveal': 'cubic-bezier(0.16, 1, 0.3, 1)',
+        'menu-expand': 'cubic-bezier(0.22, 1, 0.36, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.2/anime.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    .editorial-nav-link { position: relative; padding-bottom: 4px; }
+    .editorial-nav-link::after { content: ''; position: absolute; left: 0; bottom: 0; width: 100%; height: 1px; background-color: #C5A052; transform: scaleX(0); transform-origin: left; transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1); }
+    .editorial-nav-link:hover::after, .editorial-nav-link.is-active::after { transform: scaleX(1); }
+    [data-component-type="button"]:active { transform: scale(0.98); }
+    @media (prefers-reduced-motion: reduce) { * { transition: none !important; } .editorial-nav-link::after { transition: none; } }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Top Site Header -->
+    <header class="sticky top-0 z-40 bg-midnight-navy text-pure-white border-b border-antique-gold/40">
+      <div class="max-w-[1360px] mx-auto px-gutter-lg h-20 flex items-center justify-between gap-gutter-lg">
+        <a href="../srmmun-home-desktop/SrmmunHomeDesktop.html" class="flex items-center gap-gutter-md shrink-0 group">
+          <div class="bg-pure-white p-1 rounded-sm shrink-0">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDP7EZpdEpKpYOkOuXULZ7JaFmpyQ9m4bIK5xVKlBMPFidXBHMecoNFxTg-BWVORwOvWcV3LtXZSNHEfzr9qbYvQ8dy39gbnVedHjTPvtD1RRCn_mhIbW9AGIh0AI9-vbUoqopmMoYjkJ9pzCq8yfKOQUT5dRvG4ISjgSriJrymBRxgOV0ynIjThkmgjkIR3diWIlDd8z7zLu-qvqRxy_MbzQkhDW7fVuakpfUGgd3h-JiC2CNr3IY600I" alt="SRMMUN Official Crest" class="h-11 w-11 object-contain">
+          </div>
+          <div class="flex flex-col">
+            <span data-design-text-token="title-lg" class="font-headline text-title-lg text-pure-white tracking-wide">SRMMUN</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-antique-gold">SRMIST Delhi-NCR</span>
+          </div>
+        </a>
+
+        <nav aria-label="Primary Navigation" class="hidden lg:flex items-center gap-gutter-lg">
+          <a href="../srmmun-home-desktop/SrmmunHomeDesktop.html" data-design-text-token="label-md" class="editorial-nav-link font-label text-label-md uppercase text-ice-blue hover:text-antique-gold transition-colors duration-state-change">Home</a>
+          <a href="../srmmun-about-desktop/SrmmunAboutDesktop.html" data-design-text-token="label-md" class="editorial-nav-link font-label text-label-md uppercase text-ice-blue hover:text-antique-gold transition-colors duration-state-change">About</a>
+          <a href="../srmmun-committees-desktop/SrmmunCommitteesDesktop.html" data-design-text-token="label-md" class="editorial-nav-link font-label text-label-md uppercase text-ice-blue hover:text-antique-gold transition-colors duration-state-change">Committees</a>
+          <a href="../srmmun-schedule-desktop/SrmmunScheduleDesktop.html" data-design-text-token="label-md" class="editorial-nav-link font-label text-label-md uppercase text-ice-blue hover:text-antique-gold transition-colors duration-state-change">Schedule</a>
+          <a href="../srmmun-about-desktop/SrmmunAboutDesktop.html#secretariat-grid" data-design-text-token="label-md" class="editorial-nav-link font-label text-label-md uppercase text-ice-blue hover:text-antique-gold transition-colors duration-state-change">Secretariat</a>
+          <a href="../srmmun-sponsors-desktop/SrmmunSponsorsDesktop.html" data-design-text-token="label-md" class="editorial-nav-link font-label text-label-md uppercase text-ice-blue hover:text-antique-gold transition-colors duration-state-change">Sponsors</a>
+          <a href="../srmmun-contact-desktop/SrmmunContactDesktop.html" data-design-text-token="label-md" class="editorial-nav-link font-label text-label-md uppercase text-ice-blue hover:text-antique-gold transition-colors duration-state-change">Contact</a>
+        </nav>
+
+        <div class="flex items-center gap-gutter-md shrink-0">
+          <a href="../srmmun-dashboard-desktop/SrmmunDashboardDesktop.html" data-design-text-token="label-md" class="hidden xl:inline-flex font-label text-label-md uppercase text-ice-blue hover:text-antique-gold transition-colors duration-state-change">
+            Delegate Login
+          </a>
+          <a href="#stage-1" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-2.5 bg-antique-gold text-midnight-navy border border-antique-gold rounded-sm hover:bg-gold-tint transition-colors duration-state-change">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg uppercase">Register Now</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1 max-w-[1360px] w-full mx-auto px-gutter-lg py-section grid grid-cols-12 gap-gutter-xl items-start">
+
+      <!-- Left Sticky Progress & Architecture Rail -->
+      <aside class="col-span-12 lg:col-span-4 lg:sticky lg:top-28 flex flex-col gap-gutter-lg">
+        <div class="bg-midnight-navy text-pure-white p-gutter-xl rounded-sm border border-antique-gold/50 flex flex-col gap-gutter-lg">
+          <div>
+            <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-antique-gold">Inaugural Edition</span>
+            <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-pure-white mt-1">Delegate Application</h1>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-ice-blue mt-2">
+              Passwordless registration gated by Email OTP and server-verified Razorpay checkout.
+            </p>
+          </div>
+
+          <ol class="flex flex-col gap-gutter-md border-t border-antique-gold/25 pt-gutter-lg" id="reg-stepper">
+            <li data-step="1" class="step-pill flex items-center gap-gutter-md text-antique-gold">
+              <span class="w-7 h-7 rounded-sm border border-antique-gold bg-antique-gold text-midnight-navy flex items-center justify-center font-label text-label-md">01</span>
+              <span data-design-text-token="label-md" class="font-label text-label-md uppercase">Institution &amp; Details</span>
+            </li>
+            <li data-step="2" class="step-pill flex items-center gap-gutter-md text-ice-blue/70">
+              <span class="w-7 h-7 rounded-sm border border-antique-gold/40 flex items-center justify-center font-label text-label-md">02</span>
+              <span data-design-text-token="label-md" class="font-label text-label-md uppercase">Email OTP Gate</span>
+            </li>
+            <li data-step="3" class="step-pill flex items-center gap-gutter-md text-ice-blue/70">
+              <span class="w-7 h-7 rounded-sm border border-antique-gold/40 flex items-center justify-center font-label text-label-md">03</span>
+              <span data-design-text-token="label-md" class="font-label text-label-md uppercase">Pending Review</span>
+            </li>
+            <li data-step="4" class="step-pill flex items-center gap-gutter-md text-ice-blue/70">
+              <span class="w-7 h-7 rounded-sm border border-antique-gold/40 flex items-center justify-center font-label text-label-md">04</span>
+              <span data-design-text-token="label-md" class="font-label text-label-md uppercase">Razorpay Checkout</span>
+            </li>
+            <li data-step="5" class="step-pill flex items-center gap-gutter-md text-ice-blue/70">
+              <span class="w-7 h-7 rounded-sm border border-antique-gold/40 flex items-center justify-center font-label text-label-md">05</span>
+              <span data-design-text-token="label-md" class="font-label text-label-md uppercase">QR Pass Confirmation</span>
+            </li>
+          </ol>
+
+          <div class="border-t border-antique-gold/25 pt-gutter-md flex flex-col gap-1">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-antique-gold">Prototype Simulation Notice</span>
+            <p data-design-text-token="label-sm" class="font-body text-label-sm text-ice-blue/80">
+              Simulated client flow. Production enforces Supabase RLS, hashed OTPs, private Storage buckets, and HMAC-verified Razorpay webhooks.
+            </p>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Right Dynamic Registration Stages -->
+      <section class="col-span-12 lg:col-span-8 flex flex-col gap-gutter-xl">
+
+        <!-- STAGE 1: Event & Institution Branching Form -->
+        <div id="stage-1" class="reg-stage bg-pure-white border border-border-hairline p-gutter-xl rounded-sm flex flex-col gap-gutter-lg">
+          <div class="border-b border-border-hairline pb-gutter-md flex flex-wrap items-baseline justify-between gap-gutter-md">
+            <div>
+              <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-navy-70">Step 01 / Institutional Branching</span>
+              <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-midnight-navy">Select Council &amp; Institution Type</h2>
+            </div>
+            <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-slate-accessible">institution_type: <strong id="inst-badge" class="text-midnight-navy">SRM</strong></span>
+          </div>
+
+          <!-- Committee Selection -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+            <label class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-midnight-navy">Committee / Council Preference</span>
+              <select id="reg-committee" class="w-full px-gutter-md py-3 bg-light-surface-card text-light-on-surface border border-light-outline-variant rounded-sm text-body-md focus:border-midnight-navy focus:ring-1 focus:ring-antique-gold">
+                <option value="[Committee 01 Placeholder]">[Committee 01 Placeholder] — [Fee Placeholder INR]</option>
+                <option value="[Committee 02 Placeholder]">[Committee 02 Placeholder] — [Fee Placeholder INR]</option>
+                <option value="[Committee 03 Placeholder]">[Committee 03 Placeholder] — [Fee Placeholder INR]</option>
+                <option value="[Committee 04 Placeholder]">[Committee 04 Placeholder] — [Fee Placeholder INR]</option>
+              </select>
+            </label>
+            <label class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-midnight-navy">Secondary Portfolio Preference</span>
+              <input id="reg-portfolio" type="text" placeholder="[Country / Portfolio Placeholder]" class="w-full px-gutter-md py-3 bg-light-surface-card text-light-on-surface border border-light-outline-variant rounded-sm text-body-md placeholder:text-slate-accessible focus:border-midnight-navy focus:ring-1 focus:ring-antique-gold">
+            </label>
+          </div>
+
+          <!-- Dynamic Institution Branch Selector -->
+          <div class="flex flex-col gap-gutter-sm">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-midnight-navy">Institution Category (Dynamic Switch)</span>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+              <button type="button" id="btn-inst-srm" class="p-gutter-md border-2 border-midnight-navy bg-ice-blue/40 rounded-sm text-left flex items-center justify-between">
+                <div>
+                  <p data-design-text-token="title-md" class="font-title text-title-md text-midnight-navy">SRM Institute of Science &amp; Technology</p>
+                  <p data-design-text-token="label-sm" class="font-body text-label-sm text-navy-70">Requires SRM Registration Number</p>
+                </div>
+                <span class="material-symbols-outlined text-midnight-navy" aria-hidden="true">check_circle</span>
+              </button>
+              <button type="button" id="btn-inst-nonsrm" class="p-gutter-md border border-border-hairline bg-pure-white rounded-sm text-left flex items-center justify-between hover:border-antique-gold">
+                <div>
+                  <p data-design-text-token="title-md" class="font-title text-title-md text-midnight-navy">Other College / Institution</p>
+                  <p data-design-text-token="label-sm" class="font-body text-label-sm text-slate-accessible">Requires Private College ID Upload</p>
+                </div>
+                <span class="material-symbols-outlined text-slate-accessible" aria-hidden="true">radio_button_unchecked</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Common Delegate Fields -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+            <label class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-midnight-navy">Full Name</span>
+              <input id="reg-name" type="text" placeholder="Delegate full legal name" class="w-full px-gutter-md py-3 bg-light-surface-card border border-light-outline-variant rounded-sm text-body-md">
+            </label>
+            <label class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-midnight-navy">Email Address (OTP Required)</span>
+              <input id="reg-email" type="email" placeholder="delegate@institution.edu" class="w-full px-gutter-md py-3 bg-light-surface-card border border-light-outline-variant rounded-sm text-body-md">
+            </label>
+            <label class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-midnight-navy">Phone Number</span>
+              <input id="reg-phone" type="tel" placeholder="+91 9XXXXXXXXX" class="w-full px-gutter-md py-3 bg-light-surface-card border border-light-outline-variant rounded-sm text-body-md">
+            </label>
+            <label class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-midnight-navy">Department &amp; Year of Study</span>
+              <input id="reg-dept" type="text" placeholder="e.g., Law / CSE • Year II" class="w-full px-gutter-md py-3 bg-light-surface-card border border-light-outline-variant rounded-sm text-body-md">
+            </label>
+          </div>
+
+          <!-- BRANCH 2A: SRM Only -->
+          <div id="branch-srm" class="border-t border-border-hairline pt-gutter-lg grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+            <label class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-midnight-navy">SRM Campus / Institution</span>
+              <select id="srm-campus" class="w-full px-gutter-md py-3 bg-light-surface-card border border-light-outline-variant rounded-sm text-body-md">
+                <option value="SRMIST Delhi-NCR (Modinagar)">SRMIST Delhi-NCR (Modinagar) — [Pending Confirmation]</option>
+                <option value="SRMIST Kattankulathur">SRMIST Kattankulathur — [Pending Confirmation]</option>
+                <option value="SRMIST Ramapuram / Vadapalani">SRMIST Ramapuram / Vadapalani — [Pending Confirmation]</option>
+              </select>
+            </label>
+            <label class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-midnight-navy">SRM Registration Number *</span>
+              <input id="srm-reg-no" type="text" placeholder="Configurable prefix &amp; format" class="w-full px-gutter-md py-3 bg-light-surface-card border border-light-outline-variant rounded-sm text-body-md uppercase">
+              <span id="srm-reg-msg" data-design-text-token="label-sm" class="font-body text-label-sm text-slate-accessible">
+                Format rule is organizer-configurable (alphanumeric campus prefix, min 8 chars).
+              </span>
+            </label>
+          </div>
+
+          <!-- BRANCH 2B: NON_SRM Only (Hidden by default) -->
+          <div id="branch-nonsrm" class="hidden border-t border-border-hairline pt-gutter-lg flex flex-col gap-gutter-md">
+            <label class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-midnight-navy">College / Institution Name *</span>
+              <input id="nonsrm-college" type="text" placeholder="Enter your college or university name" class="w-full px-gutter-md py-3 bg-light-surface-card border border-light-outline-variant rounded-sm text-body-md">
+            </label>
+
+            <div class="bg-light-surface border border-border-hairline p-gutter-lg rounded-sm flex flex-col gap-gutter-sm">
+              <div class="flex items-center justify-between gap-gutter-md">
+                <div>
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-midnight-navy">College ID Card Upload (Private Bucket) *</span>
+                  <p data-design-text-token="label-sm" class="font-body text-label-sm text-slate-accessible">JPG, JPEG, or PNG • Max 5 MB • Stored privately, never exposed as public URL.</p>
+                </div>
+                <span class="material-symbols-outlined text-navy-70" aria-hidden="true">lock</span>
+              </div>
+              <input id="nonsrm-id-file" type="file" accept=".jpg,.jpeg,.png" class="text-body-md text-midnight-navy">
+              <div id="upload-progress-wrap" class="hidden flex flex-col gap-1">
+                <div class="w-full h-1.5 bg-border-hairline rounded-none overflow-hidden">
+                  <div id="upload-progress-bar" class="h-full bg-antique-gold w-0 transition-all"></div>
+                </div>
+                <span id="upload-status-text" data-design-text-token="label-sm" class="font-label text-label-sm text-success">Uploaded to private verification queue (restricted staff access only).</span>
+              </div>
+            </div>
+          </div>
+
+          <label class="flex items-start gap-gutter-sm pt-gutter-sm">
+            <input id="reg-consent" type="checkbox" checked class="mt-1 rounded-sm border-midnight-navy text-midnight-navy focus:ring-antique-gold">
+            <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+              I agree to the SRMMUN Rules of Procedure, individual delegate eligibility policy, and verification terms.
+            </span>
+          </label>
+
+          <div id="stage1-error" class="hidden p-gutter-md bg-error/10 border border-error text-error rounded-sm font-body text-body-md" role="alert"></div>
+
+          <div class="flex items-center justify-end pt-gutter-sm border-t border-border-hairline">
+            <button id="btn-send-otp" type="button" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center gap-gutter-sm px-gutter-xl py-3 bg-light-primary text-light-on-primary rounded-sm hover:bg-navy-80">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg uppercase">Send 6-Digit Email OTP</span>
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- STAGE 2: Mandatory Email OTP Gate -->
+        <div id="stage-2" class="reg-stage hidden bg-pure-white border border-border-hairline p-gutter-xl rounded-sm flex flex-col gap-gutter-lg">
+          <div class="border-b border-border-hairline pb-gutter-md">
+            <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-navy-70">Step 02 / Mandatory Verification Gate</span>
+            <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-midnight-navy">Verify Your Email Identity</h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant mt-1">
+              Enter the 6-digit code sent to <strong id="masked-email-display" class="text-midnight-navy">d***@institution.edu</strong>. Payment remains locked until verified.
+            </p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-gutter-sm" aria-label="6-digit OTP Input">
+            <input type="text" maxlength="1" inputmode="numeric" value="4" class="otp-box w-12 h-14 text-center font-headline text-headline-md border border-midnight-navy rounded-sm">
+            <input type="text" maxlength="1" inputmode="numeric" value="8" class="otp-box w-12 h-14 text-center font-headline text-headline-md border border-midnight-navy rounded-sm">
+            <input type="text" maxlength="1" inputmode="numeric" value="2" class="otp-box w-12 h-14 text-center font-headline text-headline-md border border-midnight-navy rounded-sm">
+            <input type="text" maxlength="1" inputmode="numeric" value="9" class="otp-box w-12 h-14 text-center font-headline text-headline-md border border-midnight-navy rounded-sm">
+            <input type="text" maxlength="1" inputmode="numeric" value="1" class="otp-box w-12 h-14 text-center font-headline text-headline-md border border-midnight-navy rounded-sm">
+            <input type="text" maxlength="1" inputmode="numeric" value="6" class="otp-box w-12 h-14 text-center font-headline text-headline-md border border-midnight-navy rounded-sm">
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-gutter-md bg-light-surface p-gutter-md rounded-sm border border-border-hairline">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-navy-70 tabular-nums">Expires in 04:58 • Max 5 attempts • Hashed server-side</span>
+            <button id="btn-resend-otp" type="button" class="font-label text-label-md uppercase text-midnight-navy underline">Resend OTP (60s cooldown)</button>
+          </div>
+
+          <div id="otp-feedback" class="hidden p-gutter-md rounded-sm font-body text-body-md"></div>
+
+          <div class="flex items-center justify-between pt-gutter-sm border-t border-border-hairline">
+            <button type="button" onclick="showStage(1)" class="font-label text-label-md uppercase text-slate-accessible hover:text-midnight-navy">← Edit Details</button>
+            <button id="btn-verify-otp" type="button" class="inline-flex items-center gap-gutter-sm px-gutter-xl py-3 bg-light-primary text-light-on-primary rounded-sm hover:bg-navy-80">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg uppercase">Verify OTP &amp; Continue</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- STAGE 3: Pending Registration Review -->
+        <div id="stage-3" class="reg-stage hidden bg-pure-white border border-border-hairline p-gutter-xl rounded-sm flex flex-col gap-gutter-lg">
+          <div class="border-b border-border-hairline pb-gutter-md flex items-center justify-between">
+            <div>
+              <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-success">Email Verified • Registration PENDING</span>
+              <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-midnight-navy">Review Application Summary</h2>
+            </div>
+            <span class="material-symbols-outlined text-success text-headline-lg" aria-hidden="true">verified</span>
+          </div>
+
+          <dl class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md bg-light-surface p-gutter-lg rounded-sm border border-border-hairline">
+            <div><dt class="font-label text-label-sm uppercase text-slate-accessible">Delegate Name</dt><dd id="rev-name" class="font-title text-title-md text-midnight-navy">—</dd></div>
+            <div><dt class="font-label text-label-sm uppercase text-slate-accessible">Institution Type</dt><dd id="rev-inst" class="font-title text-title-md text-midnight-navy">—</dd></div>
+            <div><dt class="font-label text-label-sm uppercase text-slate-accessible">Credential / ID Status</dt><dd id="rev-cred" class="font-title text-title-md text-midnight-navy">—</dd></div>
+            <div><dt class="font-label text-label-sm uppercase text-slate-accessible">Selected Council</dt><dd id="rev-comm" class="font-title text-title-md text-midnight-navy">—</dd></div>
+            <div><dt class="font-label text-label-sm uppercase text-slate-accessible">Payable Amount (DB Authoritative)</dt><dd class="font-headline text-headline-md text-midnight-navy tabular-nums">INR [Fee Placeholder]</dd></div>
+          </dl>
+
+          <div class="flex items-center justify-between pt-gutter-sm border-t border-border-hairline">
+            <button type="button" onclick="showStage(1)" class="font-label text-label-md uppercase text-slate-accessible hover:text-midnight-navy">← Modify Before Payment</button>
+            <button type="button" onclick="showStage(4)" class="inline-flex items-center gap-gutter-sm px-gutter-xl py-3 bg-antique-gold text-midnight-navy rounded-sm font-label text-label-lg uppercase">
+              Proceed to Razorpay Checkout →
+            </button>
+          </div>
+        </div>
+
+        <!-- STAGE 4: Razorpay Standard Checkout Simulation -->
+        <div id="stage-4" class="reg-stage hidden bg-midnight-navy text-pure-white border border-antique-gold/50 p-gutter-xl rounded-sm flex flex-col gap-gutter-lg">
+          <div class="border-b border-antique-gold/25 pb-gutter-md flex items-center justify-between">
+            <div>
+              <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-antique-gold">Step 04 / Razorpay Standard Checkout (Simulated)</span>
+              <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-pure-white">Complete Delegate Fee Settlement</h2>
+            </div>
+            <span class="material-symbols-outlined text-antique-gold text-headline-lg" aria-hidden="true">lock</span>
+          </div>
+
+          <p data-design-text-token="body-md" class="font-body text-body-md text-ice-blue">
+            Order created server-side in integer paise. HMAC signature and raw-body webhooks confirm payment idempotently. No real card or UPI credentials are collected here.
+          </p>
+
+          <div id="pay-status-box" class="hidden p-gutter-md rounded-sm border"></div>
+
+          <div class="flex flex-wrap items-center gap-gutter-md">
+            <button id="btn-sim-success" type="button" class="px-gutter-lg py-3 bg-antique-gold text-midnight-navy rounded-sm font-label text-label-lg uppercase">
+              Simulate Captured Payment
+            </button>
+            <button id="btn-sim-fail" type="button" class="px-gutter-lg py-3 bg-transparent text-pure-white border border-error rounded-sm font-label text-label-lg uppercase">
+              Simulate Failed Checkout
+            </button>
+          </div>
+        </div>
+
+        <!-- STAGE 5: Confirmation & Opaque QR Pass -->
+        <div id="stage-5" class="reg-stage hidden bg-pure-white border-2 border-antique-gold p-gutter-xl rounded-sm flex flex-col gap-gutter-lg">
+          <div class="flex items-center justify-between border-b border-border-hairline pb-gutter-md">
+            <div>
+              <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-success">Payment Captured • Registration CONFIRMED</span>
+              <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-midnight-navy">Official Delegate Pass Issued</h2>
+            </div>
+            <span class="font-label text-label-lg text-midnight-navy border border-antique-gold px-3 py-1 rounded-sm tabular-nums">[REG-CODE-PLACEHOLDER]</span>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-center">
+            <div class="md:col-span-2 flex flex-col gap-gutter-sm">
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">
+                Your opaque QR entry pass contains no personal data when scanned by a standard camera and is validated atomically at check-in.
+              </p>
+              <div class="flex flex-wrap gap-gutter-md pt-gutter-sm">
+                <a href="../srmmun-dashboard-desktop/SrmmunDashboardDesktop.html" class="px-gutter-lg py-3 bg-midnight-navy text-pure-white rounded-sm font-label text-label-lg uppercase">
+                  Open Delegate Dashboard →
+                </a>
+              </div>
+            </div>
+            <div class="bg-light-surface border border-border-hairline p-gutter-md rounded-sm flex flex-col items-center gap-2">
+              <div class="w-28 h-28 bg-midnight-navy text-pure-white flex items-center justify-center rounded-sm">
+                <span class="material-symbols-outlined text-display-md" aria-hidden="true">qr_code_2</span>
+              </div>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-slate-accessible">Opaque QR Token</span>
+            </div>
+          </div>
+        </div>
+
+      </section>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      var prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var hasAnime = typeof window.anime === 'function' && !prefersReduced;
+
+      var instType = 'SRM';
+      var btnSrm = document.getElementById('btn-inst-srm');
+      var btnNon = document.getElementById('btn-inst-nonsrm');
+      var branchSrm = document.getElementById('branch-srm');
+      var branchNon = document.getElementById('branch-nonsrm');
+      var instBadge = document.getElementById('inst-badge');
+      var regNoInput = document.getElementById('srm-reg-no');
+      var regNoMsg = document.getElementById('srm-reg-msg');
+      var idFile = document.getElementById('nonsrm-id-file');
+      var uploadWrap = document.getElementById('upload-progress-wrap');
+      var uploadBar = document.getElementById('upload-progress-bar');
+
+      if (hasAnime) {
+        anime({
+          targets: ['aside > div', '#stage-1'],
+          opacity: [0, 1],
+          translateY: [16, 0],
+          duration: 480,
+          delay: anime.stagger(90),
+          easing: 'easeOutCubic'
+        });
+      }
+
+      function updateInstButton(btn, active) {
+        var icon = btn.querySelector('.material-symbols-outlined');
+        if (active) {
+          btn.className = 'p-gutter-md border-2 border-midnight-navy bg-ice-blue/40 rounded-sm text-left flex items-center justify-between transition-colors';
+          if (icon) {
+            icon.textContent = 'check_circle';
+            icon.className = 'material-symbols-outlined text-midnight-navy';
+          }
+        } else {
+          btn.className = 'p-gutter-md border border-border-hairline bg-pure-white rounded-sm text-left flex items-center justify-between hover:border-antique-gold transition-colors';
+          if (icon) {
+            icon.textContent = 'radio_button_unchecked';
+            icon.className = 'material-symbols-outlined text-slate-accessible';
+          }
+        }
+      }
+
+      function setInstitution(type) {
+        if (instType === type) return;
+        instType = type;
+        if (instBadge) instBadge.textContent = type;
+        var showEl = type === 'SRM' ? branchSrm : branchNon;
+        var hideEl = type === 'SRM' ? branchNon : branchSrm;
+        hideEl.classList.add('hidden');
+        showEl.classList.remove('hidden');
+        updateInstButton(btnSrm, type === 'SRM');
+        updateInstButton(btnNon, type === 'NON_SRM');
+        if (hasAnime) {
+          anime({
+            targets: showEl,
+            opacity: [0, 1],
+            translateY: [10, 0],
+            duration: 300,
+            easing: 'easeOutCubic'
+          });
+        }
+      }
+      btnSrm.addEventListener('click', function () { setInstitution('SRM'); });
+      btnNon.addEventListener('click', function () { setInstitution('NON_SRM'); });
+
+      if (regNoInput) {
+        regNoInput.addEventListener('input', function () {
+          var val = regNoInput.value.trim();
+          if (val.length > 0 && val.length < 8) {
+            regNoInput.classList.add('border-error');
+            regNoMsg.className = 'font-body text-label-sm text-error';
+            regNoMsg.textContent = 'Enter at least 8 alphanumeric characters (configurable campus rule).';
+          } else {
+            regNoInput.classList.remove('border-error');
+            regNoMsg.className = 'font-body text-label-sm text-success';
+            regNoMsg.textContent = val.length >= 8 ? 'Format accepted under configurable SRM rule.' : 'Format rule is organizer-configurable (alphanumeric campus prefix, min 8 chars).';
+          }
+        });
+      }
+
+      if (idFile) {
+        idFile.addEventListener('change', function () {
+          if (idFile.files && idFile.files[0]) {
+            uploadWrap.classList.remove('hidden');
+            if (hasAnime) {
+              uploadBar.style.width = '0%';
+              anime({
+                targets: uploadBar,
+                width: '100%',
+                duration: 600,
+                easing: 'easeOutCubic'
+              });
+            } else {
+              uploadBar.style.width = '100%';
+            }
+          }
+        });
+      }
+
+      window.showStage = function (num) {
+        document.querySelectorAll('.reg-stage').forEach(function (s) { s.classList.add('hidden'); });
+        var target = document.getElementById('stage-' + num);
+        if (target) {
+          target.classList.remove('hidden');
+          if (hasAnime) {
+            anime({
+              targets: target,
+              opacity: [0, 1],
+              translateY: [14, 0],
+              duration: 380,
+              easing: 'easeOutCubic'
+            });
+          }
+        }
+        document.querySelectorAll('.step-pill').forEach(function (p) {
+          var s = parseInt(p.getAttribute('data-step'), 10);
+          var badge = p.querySelector('span:first-child');
+          if (s === num) {
+            p.className = 'step-pill flex items-center gap-gutter-md text-antique-gold';
+            if (badge) badge.className = 'w-7 h-7 rounded-sm border border-antique-gold bg-antique-gold text-midnight-navy flex items-center justify-center font-label text-label-md';
+          } else if (s < num) {
+            p.className = 'step-pill flex items-center gap-gutter-md text-pure-white';
+            if (badge) badge.className = 'w-7 h-7 rounded-sm border border-antique-gold text-antique-gold flex items-center justify-center font-label text-label-md';
+          } else {
+            p.className = 'step-pill flex items-center gap-gutter-md text-ice-blue/70';
+            if (badge) badge.className = 'w-7 h-7 rounded-sm border border-antique-gold/40 flex items-center justify-center font-label text-label-md';
+          }
+        });
+        window.scrollTo({ top: 0, behavior: prefersReduced ? 'auto' : 'smooth' });
+      };
+
+      // Auto-advance & paste support for 6-digit OTP boxes
+      var otpBoxes = Array.prototype.slice.call(document.querySelectorAll('.otp-box'));
+      otpBoxes.forEach(function (box, idx) {
+        box.addEventListener('input', function () {
+          box.value = box.value.replace(/[^0-9]/g, '').slice(0, 1);
+          if (box.value && idx < otpBoxes.length - 1) {
+            otpBoxes[idx + 1].focus();
+          }
+        });
+        box.addEventListener('keydown', function (e) {
+          if (e.key === 'Backspace' && !box.value && idx > 0) {
+            otpBoxes[idx - 1].focus();
+          }
+        });
+        box.addEventListener('paste', function (e) {
+          var pasted = (e.clipboardData || window.clipboardData).getData('text').replace(/[^0-9]/g, '');
+          if (pasted.length >= 6) {
+            e.preventDefault();
+            otpBoxes.forEach(function (b, i) { b.value = pasted[i] || ''; });
+            otpBoxes[5].focus();
+          }
+        });
+      });
+
+      var resendBtn = document.getElementById('btn-resend-otp');
+      var resendTimer = null;
+      function startResendCooldown() {
+        if (!resendBtn) return;
+        var secs = 60;
+        resendBtn.disabled = true;
+        resendBtn.classList.add('opacity-50', 'cursor-not-allowed');
+        if (resendTimer) clearInterval(resendTimer);
+        resendTimer = setInterval(function () {
+          secs -= 1;
+          if (secs <= 0) {
+            clearInterval(resendTimer);
+            resendBtn.disabled = false;
+            resendBtn.classList.remove('opacity-50', 'cursor-not-allowed');
+            resendBtn.textContent = 'Resend OTP Now';
+          } else {
+            resendBtn.textContent = 'Resend OTP (' + secs + 's cooldown)';
+          }
+        }, 1000);
+      }
+      if (resendBtn) {
+        resendBtn.addEventListener('click', function () {
+          if (resendBtn.disabled) return;
+          var fb = document.getElementById('otp-feedback');
+          fb.className = 'p-gutter-md rounded-sm border border-antique-gold bg-light-surface font-body text-body-md text-midnight-navy';
+          fb.textContent = 'A fresh 6-digit verification code has been dispatched to your email.';
+          fb.classList.remove('hidden');
+          startResendCooldown();
+        });
+      }
+
+      document.getElementById('btn-send-otp').addEventListener('click', function () {
+        var err = document.getElementById('stage1-error');
+        if (instType === 'SRM' && regNoInput.value.trim().length < 8) {
+          err.textContent = 'Please enter a valid SRM Registration Number (min 8 chars) before requesting OTP.';
+          err.classList.remove('hidden');
+          if (hasAnime) anime({ targets: err, translateX: [-6, 6, -4, 4, 0], duration: 320, easing: 'easeOutSine' });
+          return;
+        }
+        err.classList.add('hidden');
+        var emailVal = document.getElementById('reg-email').value.trim() || 'delegate@institution.edu';
+        document.getElementById('masked-email-display').textContent = emailVal.replace(/(^.).*(@.*$)/, '$1***$2');
+        window.showStage(2);
+        startResendCooldown();
+      });
+
+      document.getElementById('btn-verify-otp').addEventListener('click', function () {
+        var code = otpBoxes.map(function (b) { return b.value.trim(); }).join('');
+        var fb = document.getElementById('otp-feedback');
+        if (code.length < 6) {
+          fb.className = 'p-gutter-md rounded-sm border border-error bg-error/10 font-body text-body-md text-error';
+          fb.textContent = 'Please enter all 6 digits from your verification email.';
+          fb.classList.remove('hidden');
+          if (hasAnime) anime({ targets: otpBoxes, translateX: [-5, 5, -3, 3, 0], duration: 300, easing: 'easeOutSine' });
+          return;
+        }
+        fb.classList.add('hidden');
+        document.getElementById('rev-name').textContent = document.getElementById('reg-name').value.trim() || '[Delegate Name]';
+        document.getElementById('rev-inst').textContent = instType;
+        document.getElementById('rev-cred').textContent = instType === 'SRM' ? (regNoInput.value.trim().toUpperCase() || '[SRM-REG-NO]') : 'Private College ID Uploaded';
+        document.getElementById('rev-comm').textContent = document.getElementById('reg-committee').value;
+        window.showStage(3);
+      });
+
+      var payBox = document.getElementById('pay-status-box');
+      document.getElementById('btn-sim-fail').addEventListener('click', function () {
+        payBox.className = 'p-gutter-md rounded-sm border border-error bg-error/20 text-pure-white font-body text-body-md';
+        payBox.textContent = 'Payment failed or abandoned. Registration remains PENDING — retry safely without duplicate charges.';
+        payBox.classList.remove('hidden');
+        if (hasAnime) anime({ targets: payBox, opacity: [0, 1], translateY: [6, 0], duration: 260, easing: 'easeOutCubic' });
+      });
+      document.getElementById('btn-sim-success').addEventListener('click', function () {
+        window.showStage(5);
+      });
+    })();
+  </script>
+
+
+</body></html>

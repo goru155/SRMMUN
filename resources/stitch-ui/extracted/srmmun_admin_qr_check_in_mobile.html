@@ -1,0 +1,383 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Staff Admin Console (Mobile) — SRMMUN</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'midnight-navy': '#071D33',
+        'antique-gold': '#C5A052',
+        'warm-ivory': '#F7F5EF',
+        'ice-blue': '#DCEBF1',
+        'deep-charcoal': '#202A35',
+        'slate-grey': '#737C86',
+        'pure-white': '#FFFFFF',
+        'navy-80': '#1E3248',
+        'navy-70': '#354860',
+        'gold-tint': '#FFEFD5',
+        'slate-accessible': '#565F69',
+        'border-hairline': '#D6D2C8',
+        'success': '#1B5E3A',
+        'on-success': '#FFFFFF',
+        'warning': '#8A5A00',
+        'on-warning': '#FFFFFF',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'light-primary': '#071D33',
+        'light-on-primary': '#FFFFFF',
+        'light-secondary': '#C5A052',
+        'light-on-secondary': '#071D33',
+        'light-tertiary': '#DCEBF1',
+        'light-on-tertiary': '#071D33',
+        'light-surface': '#F7F5EF',
+        'light-on-surface': '#202A35',
+        'light-surface-variant': '#DCEBF1',
+        'light-on-surface-variant': '#354860',
+        'light-surface-card': '#FFFFFF',
+        'light-on-surface-card': '#202A35',
+        'light-outline': '#C5A052',
+        'light-outline-variant': '#D6D2C8',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '2px',
+        'DEFAULT': '4px',
+        'md': '6px',
+        'lg': '8px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'section-lg': '96px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Cormorant Garamond"', 'sans-serif'],
+        'headline': ['"Cormorant Garamond"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['64px', { lineHeight: '68px', letterSpacing: '-1.2px', fontWeight: '500' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-md': ['48px', { lineHeight: '54px', letterSpacing: '-0.8px', fontWeight: '500' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-md': ['28px', { lineHeight: '34px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.1px', fontWeight: '500' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '1.2px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.8px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.6px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '180ms',
+        'surface-enter': '420ms',
+        'hero-reveal': '650ms',
+        'menu-expand': '320ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'hero-reveal': '80ms',
+        'menu-expand': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'surface-enter': 'cubic-bezier(0.16, 1, 0.3, 1)',
+        'hero-reveal': 'cubic-bezier(0.16, 1, 0.3, 1)',
+        'menu-expand': 'cubic-bezier(0.22, 1, 0.36, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.2/anime.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..600&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased overflow-x-hidden">
+  <div class="min-h-[884px] flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <header class="sticky top-0 z-40 bg-midnight-navy text-pure-white border-b border-antique-gold/40 px-gutter-md h-16 flex items-center justify-between">
+      <div class="flex items-center gap-gutter-sm">
+        <div class="bg-pure-white p-1 rounded-sm shrink-0">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrAr1VLiQTNaWbXQBCmiGT8BNbA2NF4X1Q9AzlyxX_JPrafwvan3kFC1ueWDRQZ3dbSnH43qUR879ApmwsMwDq9U9CNMf8jvTNUrwi8T15_-9MNExpiHPYuof8CP8ISnRDyzTheVeH6p67QttpirBmWpQpSVJFroU46Qgpj5InMLfN5Na8OVv0OS-01YL2pBapL2_oq1CpypXNZ9IBKOnEdslhIBLAfPy171TL4hDz7timCLlKupYNpdfWY" alt="SRMMUN Crest" class="h-9 w-9 object-contain">
+        </div>
+        <div>
+          <span data-design-text-token="title-md" class="font-headline text-title-md text-pure-white">Staff Console</span>
+          <span data-design-text-token="label-sm" class="block font-label text-label-sm uppercase text-antique-gold">RBAC • MFA</span>
+        </div>
+      </div>
+      <div class="flex items-center gap-2">
+        <a href="../srmmun-admin-login-mobile/SrmmunAdminLoginMobile.html" data-design-text-token="label-sm" class="font-label text-label-sm uppercase px-2.5 py-1 border border-antique-gold/60 text-antique-gold rounded-sm">Sign Out</a>
+        <button id="m-admin-menu-btn" type="button" aria-label="Toggle Admin Modules" class="w-10 h-10 flex items-center justify-center border border-antique-gold/40 rounded-sm text-pure-white">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">menu</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Collapsible 10-Module Drawer -->
+    <nav id="m-admin-drawer" class="hidden bg-midnight-navy text-pure-white border-b border-antique-gold/40 px-gutter-md py-3 flex flex-col gap-1.5" aria-label="Mobile Admin Modules">
+      <button type="button" data-madmin-tab="overview" class="m-admin-tab text-left py-2 px-3 bg-navy-80 text-antique-gold rounded-sm font-label text-label-sm uppercase">Overview &amp; QR Check-in</button>
+      <button type="button" data-madmin-tab="registrations" class="m-admin-tab text-left py-2 px-3 text-ice-blue rounded-sm font-label text-label-sm uppercase">Registrations / ID Review</button>
+      <button type="button" data-madmin-tab="payments" class="m-admin-tab text-left py-2 px-3 text-ice-blue rounded-sm font-label text-label-sm uppercase">Payments</button>
+      <button type="button" data-madmin-tab="committees" class="m-admin-tab text-left py-2 px-3 text-ice-blue rounded-sm font-label text-label-sm uppercase">Committees / Events</button>
+      <button type="button" data-madmin-tab="sponsors" class="m-admin-tab text-left py-2 px-3 text-ice-blue rounded-sm font-label text-label-sm uppercase">Sponsors / Ads</button>
+      <button type="button" data-madmin-tab="announcements" class="m-admin-tab text-left py-2 px-3 text-ice-blue rounded-sm font-label text-label-sm uppercase">Announcements</button>
+      <button type="button" data-madmin-tab="enquiries" class="m-admin-tab text-left py-2 px-3 text-ice-blue rounded-sm font-label text-label-sm uppercase">Enquiries</button>
+      <button type="button" data-madmin-tab="team" class="m-admin-tab text-left py-2 px-3 text-ice-blue rounded-sm font-label text-label-sm uppercase">Team Access</button>
+      <button type="button" data-madmin-tab="settings" class="m-admin-tab text-left py-2 px-3 text-ice-blue rounded-sm font-label text-label-sm uppercase">Site Settings</button>
+      <button type="button" data-madmin-tab="audit" class="m-admin-tab text-left py-2 px-3 text-ice-blue rounded-sm font-label text-label-sm uppercase">Audit Logs</button>
+    </nav>
+
+    <main class="flex-1 px-gutter-md py-gutter-md flex flex-col gap-gutter-md">
+      <!-- Quick Top Switcher -->
+      <div class="grid grid-cols-2 gap-gutter-sm" role="tablist" aria-label="Quick Staff Views">
+        <button type="button" data-madmin-tab="overview" class="m-quick-tab py-2 px-3 bg-midnight-navy text-pure-white rounded-sm font-label text-label-sm uppercase">Overview &amp; QR</button>
+        <button type="button" data-madmin-tab="registrations" class="m-quick-tab py-2 px-3 bg-pure-white text-navy-70 border border-border-hairline rounded-sm font-label text-label-sm uppercase">ID Review (1)</button>
+      </div>
+
+      <!-- 1. OVERVIEW & QR CHECK-IN -->
+      <section id="m-tab-overview" class="m-admin-panel flex flex-col gap-gutter-md">
+        <div class="bg-pure-white border border-border-hairline px-gutter-md py-3 rounded-sm flex items-center justify-between">
+          <div>
+            <span data-design-text-token="label-sm" class="block font-label text-label-sm uppercase text-navy-70">Gate Check-in Progress</span>
+            <span id="m-checked-count" data-design-text-token="title-lg" class="font-headline text-title-lg text-midnight-navy tabular-nums">84 / 142 Checked In</span>
+          </div>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase px-2.5 py-1 bg-ice-blue text-midnight-navy rounded-sm">Gate A</span>
+        </div>
+
+        <div class="bg-midnight-navy text-pure-white border border-antique-gold/60 p-gutter-md rounded-sm flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-antique-gold">Camera Scanner Active</span>
+            <span class="material-symbols-outlined text-title-lg text-antique-gold" aria-hidden="true">qr_code_scanner</span>
+          </div>
+
+          <div class="relative h-40 bg-navy-80 border border-antique-gold/50 rounded-sm overflow-hidden flex flex-col items-center justify-center gap-2">
+            <span class="absolute top-3 left-3 w-5 h-5 border-t-2 border-l-2 border-antique-gold" aria-hidden="true"></span>
+            <span class="absolute top-3 right-3 w-5 h-5 border-t-2 border-r-2 border-antique-gold" aria-hidden="true"></span>
+            <span class="absolute bottom-3 left-3 w-5 h-5 border-b-2 border-l-2 border-antique-gold" aria-hidden="true"></span>
+            <span class="absolute bottom-3 right-3 w-5 h-5 border-b-2 border-r-2 border-antique-gold" aria-hidden="true"></span>
+            <div id="m-scanline" class="absolute inset-x-4 top-4 h-0.5 bg-antique-gold opacity-90" aria-hidden="true"></div>
+            <span class="material-symbols-outlined text-display-md text-ice-blue" aria-hidden="true">qr_code_2</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-ice-blue">Align Delegate QR Pass</span>
+          </div>
+
+          <div class="flex flex-col gap-2">
+            <label for="m-qr-input" data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-ice-blue">Opaque Pass Token</label>
+            <input id="m-qr-input" type="text" value="SRMMUN-PASS-8F3A9C" class="w-full px-3 py-2.5 bg-pure-white text-midnight-navy border border-antique-gold/60 rounded-sm text-body-md uppercase tabular-nums">
+            <button id="m-qr-btn" type="button" class="w-full py-3 bg-antique-gold text-midnight-navy rounded-sm font-label text-label-lg uppercase">
+              Verify &amp; Check In
+            </button>
+          </div>
+        </div>
+
+        <div id="m-qr-result" class="bg-pure-white border-2 border-midnight-navy p-gutter-md rounded-sm flex flex-col gap-2">
+          <div class="flex items-center justify-between gap-2">
+            <span id="m-qr-badge" data-design-text-token="label-sm" class="font-label text-label-sm uppercase px-2.5 py-1 bg-ice-blue text-midnight-navy rounded-sm">READY TO SCAN</span>
+            <span id="m-qr-token-echo" data-design-text-token="label-sm" class="font-label text-label-sm text-navy-70 tabular-nums">SRMMUN-PASS-8F3A9C</span>
+          </div>
+          <h1 id="m-qr-name" data-design-text-token="headline-lg-mobile" class="font-headline text-headline-lg-mobile text-midnight-navy">[Delegate Name] • [Council]</h1>
+          <p id="m-qr-desc" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">SRMIST • Payment CAPTURED • Tap Verify to redeem.</p>
+        </div>
+      </section>
+
+      <!-- 2. REGISTRATIONS / ID REVIEW -->
+      <section id="m-tab-registrations" class="m-admin-panel hidden flex flex-col gap-gutter-md">
+        <div class="bg-pure-white border border-border-hairline p-gutter-md rounded-sm flex flex-col gap-3">
+          <div class="flex items-center justify-between">
+            <span class="font-label text-label-sm uppercase text-navy-70">Private Bucket Queue</span>
+            <span id="m-id-badge" class="font-label text-label-sm uppercase px-2 py-0.5 bg-warning text-on-warning rounded-sm">ID Pending</span>
+          </div>
+          <h2 class="font-headline text-title-lg text-midnight-navy">Meera Nair • UNGA DISEC</h2>
+          <p class="font-body text-body-md text-light-on-surface-variant">NON_SRM • Delhi University • Signed preview only.</p>
+          <div id="m-signed-preview" class="hidden bg-light-surface border border-antique-gold p-2.5 rounded-sm text-label-sm text-midnight-navy">
+            Signed URL (60s): college-ids/non-srm-meera-nair.png • Readable
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <button id="m-preview-id" type="button" class="py-2.5 bg-pure-white border border-antique-gold text-midnight-navy rounded-sm font-label text-label-sm uppercase">Preview ID</button>
+            <button id="m-approve-id" type="button" class="py-2.5 bg-midnight-navy text-pure-white rounded-sm font-label text-label-sm uppercase">Approve ID</button>
+          </div>
+        </div>
+        <div class="bg-pure-white border border-border-hairline p-gutter-md rounded-sm flex flex-col gap-3">
+          <div class="flex items-center justify-between">
+            <span class="font-label text-label-sm uppercase text-navy-70">Pass Re-Issue Request</span>
+            <span id="m-reissue-badge" class="font-label text-label-sm uppercase px-2 py-0.5 bg-ice-blue text-midnight-navy rounded-sm">Queued</span>
+          </div>
+          <p class="font-body text-body-md text-midnight-navy font-medium">Rohan Verma • AIPPM (SRM)</p>
+          <button id="m-dispatch-reissue" type="button" class="w-full py-2.5 bg-midnight-navy text-pure-white rounded-sm font-label text-label-sm uppercase">Dispatch Pass Email</button>
+        </div>
+      </section>
+
+      <!-- 3. PAYMENTS -->
+      <section id="m-tab-payments" class="m-admin-panel hidden flex flex-col gap-3 bg-pure-white border border-border-hairline p-gutter-md rounded-sm">
+        <h2 class="font-headline text-title-lg text-midnight-navy">Payments Ledger</h2>
+        <div class="border-b border-border-hairline pb-2 flex justify-between items-center">
+          <div><p class="font-label text-label-md text-midnight-navy tabular-nums">order_sim_9021</p><p class="text-label-sm text-slate-accessible">Aarav Sharma • INR [Fee]</p></div>
+          <span class="px-2 py-0.5 bg-success text-on-success rounded-sm font-label text-label-sm uppercase">Captured</span>
+        </div>
+        <div class="flex justify-between items-center">
+          <div><p class="font-label text-label-md text-midnight-navy tabular-nums">order_sim_9022</p><p class="text-label-sm text-slate-accessible">Meera Nair • INR [Fee]</p></div>
+          <span class="px-2 py-0.5 bg-warning text-on-warning rounded-sm font-label text-label-sm uppercase">Pending</span>
+        </div>
+      </section>
+
+      <!-- 4. COMMITTEES / EVENTS -->
+      <section id="m-tab-committees" class="m-admin-panel hidden flex flex-col gap-3 bg-pure-white border border-border-hairline p-gutter-md rounded-sm">
+        <h2 class="font-headline text-title-lg text-midnight-navy">Committees / Events</h2>
+        <div class="border-b border-border-hairline pb-2 flex justify-between items-center">
+          <div><p class="font-title text-label-md text-midnight-navy">UNSC</p><p class="text-label-sm text-slate-accessible tabular-nums">42 / 60 Filled</p></div>
+          <span class="px-2 py-0.5 bg-success text-on-success rounded-sm font-label text-label-sm uppercase">Open</span>
+        </div>
+        <div class="flex justify-between items-center">
+          <div><p class="font-title text-label-md text-midnight-navy">UNGA DISEC</p><p class="text-label-sm text-slate-accessible tabular-nums">58 / 80 Filled</p></div>
+          <span class="px-2 py-0.5 bg-success text-on-success rounded-sm font-label text-label-sm uppercase">Open</span>
+        </div>
+      </section>
+
+      <!-- 5. SPONSORS / ADS -->
+      <section id="m-tab-sponsors" class="m-admin-panel hidden flex flex-col gap-3 bg-pure-white border border-border-hairline p-gutter-md rounded-sm">
+        <h2 class="font-headline text-title-lg text-midnight-navy">Sponsors / Ads</h2>
+        <div class="flex justify-between items-center border-b border-border-hairline pb-2">
+          <div><p class="font-title text-label-md text-midnight-navy">[Title Partner]</p><p class="text-label-sm text-slate-accessible">Homepage &amp; Pass Footer</p></div>
+          <span class="px-2 py-0.5 bg-success text-on-success rounded-sm font-label text-label-sm uppercase">Active</span>
+        </div>
+      </section>
+
+      <!-- 6. ANNOUNCEMENTS -->
+      <section id="m-tab-announcements" class="m-admin-panel hidden flex flex-col gap-3 bg-pure-white border border-border-hairline p-gutter-md rounded-sm">
+        <h2 class="font-headline text-title-lg text-midnight-navy">Announcements</h2>
+        <input type="text" placeholder="New bulletin..." class="w-full px-3 py-2 border border-light-outline-variant rounded-sm text-body-md">
+        <button type="button" class="w-full py-2.5 bg-midnight-navy text-pure-white rounded-sm font-label text-label-sm uppercase">Publish Bulletin</button>
+      </section>
+
+      <!-- 7. ENQUIRIES -->
+      <section id="m-tab-enquiries" class="m-admin-panel hidden flex flex-col gap-3 bg-pure-white border border-border-hairline p-gutter-md rounded-sm">
+        <h2 class="font-headline text-title-lg text-midnight-navy">Enquiries</h2>
+        <p class="font-body text-body-md text-midnight-navy">Delegation Fee Waiver Query — faculty.advisor@university.edu</p>
+        <span class="self-start px-2 py-0.5 bg-warning text-on-warning rounded-sm font-label text-label-sm uppercase">Open</span>
+      </section>
+
+      <!-- 8. TEAM ACCESS -->
+      <section id="m-tab-team" class="m-admin-panel hidden flex flex-col gap-3 bg-pure-white border border-border-hairline p-gutter-md rounded-sm">
+        <h2 class="font-headline text-title-lg text-midnight-navy">Team Access (RBAC)</h2>
+        <div class="flex justify-between items-center border-b border-border-hairline pb-2">
+          <span class="text-label-md text-midnight-navy">secretariat@srmmun.org</span>
+          <span class="font-label text-label-sm uppercase text-navy-70">Super Admin</span>
+        </div>
+        <div class="flex justify-between items-center">
+          <span class="text-label-md text-midnight-navy">gate.desk@srmmun.org</span>
+          <span class="font-label text-label-sm uppercase text-navy-70">Gate Officer</span>
+        </div>
+      </section>
+
+      <!-- 9. SITE SETTINGS -->
+      <section id="m-tab-settings" class="m-admin-panel hidden flex flex-col gap-3 bg-pure-white border border-border-hairline p-gutter-md rounded-sm">
+        <h2 class="font-headline text-title-lg text-midnight-navy">Site Settings</h2>
+        <input type="text" value="SRMMUN [Year Placeholder]" class="w-full px-3 py-2 border border-light-outline-variant rounded-sm text-body-md">
+        <input type="text" value="[Conference Dates Placeholder]" class="w-full px-3 py-2 border border-light-outline-variant rounded-sm text-body-md">
+        <button type="button" class="w-full py-2.5 bg-midnight-navy text-pure-white rounded-sm font-label text-label-sm uppercase">Save Settings</button>
+      </section>
+
+      <!-- 10. AUDIT LOGS -->
+      <section id="m-tab-audit" class="m-admin-panel hidden flex flex-col gap-3 bg-pure-white border border-border-hairline p-gutter-md rounded-sm">
+        <h2 class="font-headline text-title-lg text-midnight-navy">Audit Logs</h2>
+        <p class="text-label-md text-midnight-navy border-b border-border-hairline pb-2">Webhook payment.captured reconciled • UTC [Timestamp]</p>
+        <p class="text-label-md text-midnight-navy">Signed URL issued for private College ID • Staff RBAC</p>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      var done = false;
+      var count = 84;
+      var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (!reduced && typeof anime === 'function') {
+        anime({ targets: '#m-scanline', translateY: [0, 125], duration: 1800, direction: 'alternate', loop: true, easing: 'easeInOutSine' });
+      }
+
+      var drawer = document.getElementById('m-admin-drawer');
+      document.getElementById('m-admin-menu-btn').addEventListener('click', function () {
+        drawer.classList.toggle('hidden');
+      });
+
+      function switchPanel(key) {
+        document.querySelectorAll('.m-admin-panel').forEach(function (p) {
+          p.classList.toggle('hidden', p.id !== 'm-tab-' + key);
+        });
+        document.querySelectorAll('.m-quick-tab').forEach(function (b) {
+          var active = b.getAttribute('data-madmin-tab') === key;
+          b.className = active
+            ? 'm-quick-tab py-2 px-3 bg-midnight-navy text-pure-white rounded-sm font-label text-label-sm uppercase'
+            : 'm-quick-tab py-2 px-3 bg-pure-white text-navy-70 border border-border-hairline rounded-sm font-label text-label-sm uppercase';
+        });
+        drawer.classList.add('hidden');
+      }
+
+      document.querySelectorAll('[data-madmin-tab]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          switchPanel(btn.getAttribute('data-madmin-tab'));
+        });
+      });
+
+      document.getElementById('m-qr-btn').addEventListener('click', function () {
+        var tok = (document.getElementById('m-qr-input').value || '').trim().toUpperCase() || 'SRMMUN-PASS-8F3A9C';
+        document.getElementById('m-qr-token-echo').textContent = tok;
+        var b = document.getElementById('m-qr-badge');
+        var d = document.getElementById('m-qr-desc');
+        if (!done) {
+          done = true;
+          count += 1;
+          document.getElementById('m-checked-count').textContent = count + ' / 142 Checked In';
+          b.className = 'font-label text-label-sm uppercase px-2.5 py-1 bg-success text-on-success rounded-sm';
+          b.textContent = 'CHECKED IN';
+          d.textContent = 'Single-use token redeemed at Gate A.';
+        } else {
+          b.className = 'font-label text-label-sm uppercase px-2.5 py-1 bg-warning text-on-warning rounded-sm';
+          b.textContent = 'DUPLICATE BLOCKED';
+          d.textContent = 'Pass was already redeemed at Gate A.';
+        }
+      });
+
+      document.getElementById('m-preview-id').addEventListener('click', function () {
+        document.getElementById('m-signed-preview').classList.toggle('hidden');
+      });
+      document.getElementById('m-approve-id').addEventListener('click', function () {
+        var badge = document.getElementById('m-id-badge');
+        badge.className = 'font-label text-label-sm uppercase px-2 py-0.5 bg-success text-on-success rounded-sm';
+        badge.textContent = 'Approved';
+        this.disabled = true;
+        this.textContent = 'Approved';
+        this.className = 'py-2.5 bg-border-hairline text-slate-accessible rounded-sm font-label text-label-sm uppercase cursor-not-allowed';
+      });
+      document.getElementById('m-dispatch-reissue').addEventListener('click', function () {
+        var badge = document.getElementById('m-reissue-badge');
+        badge.className = 'font-label text-label-sm uppercase px-2 py-0.5 bg-success text-on-success rounded-sm';
+        badge.textContent = 'Dispatched';
+        this.disabled = true;
+        this.textContent = 'Pass Dispatched';
+        this.className = 'w-full py-2.5 bg-border-hairline text-slate-accessible rounded-sm font-label text-label-sm uppercase cursor-not-allowed';
+      });
+    })();
+  </script>
+
+
+</body></html>

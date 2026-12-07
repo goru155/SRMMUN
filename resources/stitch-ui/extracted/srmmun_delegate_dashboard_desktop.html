@@ -1,0 +1,472 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Delegate Portal &amp; Pass — SRMMUN | SRMIST Delhi-NCR</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'midnight-navy': '#071D33',
+        'antique-gold': '#C5A052',
+        'warm-ivory': '#F7F5EF',
+        'ice-blue': '#DCEBF1',
+        'deep-charcoal': '#202A35',
+        'slate-grey': '#737C86',
+        'pure-white': '#FFFFFF',
+        'navy-80': '#1E3248',
+        'navy-70': '#354860',
+        'gold-tint': '#FFEFD5',
+        'slate-accessible': '#565F69',
+        'border-hairline': '#D6D2C8',
+        'success': '#1B5E3A',
+        'on-success': '#FFFFFF',
+        'warning': '#8A5A00',
+        'on-warning': '#FFFFFF',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'light-primary': '#071D33',
+        'light-on-primary': '#FFFFFF',
+        'light-secondary': '#C5A052',
+        'light-on-secondary': '#071D33',
+        'light-tertiary': '#DCEBF1',
+        'light-on-tertiary': '#071D33',
+        'light-surface': '#F7F5EF',
+        'light-on-surface': '#202A35',
+        'light-surface-variant': '#DCEBF1',
+        'light-on-surface-variant': '#354860',
+        'light-surface-card': '#FFFFFF',
+        'light-on-surface-card': '#202A35',
+        'light-outline': '#C5A052',
+        'light-outline-variant': '#D6D2C8',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '2px',
+        'DEFAULT': '4px',
+        'md': '6px',
+        'lg': '8px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'section-lg': '96px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Cormorant Garamond"', 'sans-serif'],
+        'headline': ['"Cormorant Garamond"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['64px', { lineHeight: '68px', letterSpacing: '-1.2px', fontWeight: '500' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-md': ['48px', { lineHeight: '54px', letterSpacing: '-0.8px', fontWeight: '500' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-md': ['28px', { lineHeight: '34px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.1px', fontWeight: '500' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '1.2px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.8px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.6px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '180ms',
+        'surface-enter': '420ms',
+        'hero-reveal': '650ms',
+        'menu-expand': '320ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'hero-reveal': '80ms',
+        'menu-expand': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'surface-enter': 'cubic-bezier(0.16, 1, 0.3, 1)',
+        'hero-reveal': 'cubic-bezier(0.16, 1, 0.3, 1)',
+        'menu-expand': 'cubic-bezier(0.22, 1, 0.36, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.2/anime.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    .editorial-nav-link { position: relative; padding-bottom: 4px; }
+    .editorial-nav-link::after { content: ''; position: absolute; left: 0; bottom: 0; width: 100%; height: 1px; background-color: #C5A052; transform: scaleX(0); transform-origin: left; transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1); }
+    .editorial-nav-link:hover::after, .editorial-nav-link.is-active::after { transform: scaleX(1); }
+    .delegate-id-card { transition: transform 350ms cubic-bezier(0.22, 1, 0.36, 1), border-color 350ms cubic-bezier(0.22, 1, 0.36, 1); }
+    .delegate-id-card:hover { transform: translateY(-4px); border-color: #C5A052; }
+    @media (prefers-reduced-motion: reduce) { .delegate-id-card, .editorial-nav-link::after { transition: none; } }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Global Header (Consistent with Homepage) -->
+    <header class="sticky top-0 z-40 bg-midnight-navy text-pure-white border-b border-antique-gold/40">
+      <div class="max-w-[1360px] mx-auto px-gutter-lg h-20 flex items-center justify-between gap-gutter-lg">
+        <a href="../srmmun-home-desktop/SrmmunHomeDesktop.html" class="flex items-center gap-gutter-md shrink-0 group">
+          <div class="bg-pure-white p-1 rounded-sm shrink-0">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrAr1VLiQTNaWbXQBCmiGT8BNbA2NF4X1Q9AzlyxX_JPrafwvan3kFC1ueWDRQZ3dbSnH43qUR879ApmwsMwDq9U9CNMf8jvTNUrwi8T15_-9MNExpiHPYuof8CP8ISnRDyzTheVeH6p67QttpirBmWpQpSVJFroU46Qgpj5InMLfN5Na8OVv0OS-01YL2pBapL2_oq1CpypXNZ9IBKOnEdslhIBLAfPy171TL4hDz7timCLlKupYNpdfWY" alt="SRMMUN Official Crest" class="h-11 w-11 object-contain">
+          </div>
+          <div class="flex flex-col">
+            <span data-design-text-token="title-lg" class="font-headline text-title-lg text-pure-white tracking-wide">SRMMUN</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-antique-gold">SRMIST Delhi-NCR</span>
+          </div>
+        </a>
+
+        <nav aria-label="Site Navigation" class="hidden lg:flex items-center gap-gutter-lg">
+          <a href="../srmmun-home-desktop/SrmmunHomeDesktop.html" data-design-text-token="label-md" class="editorial-nav-link font-label text-label-md uppercase text-ice-blue hover:text-antique-gold transition-colors duration-state-change">Home</a>
+          <a href="../srmmun-about-desktop/SrmmunAboutDesktop.html" data-design-text-token="label-md" class="editorial-nav-link font-label text-label-md uppercase text-ice-blue hover:text-antique-gold transition-colors duration-state-change">About</a>
+          <a href="../srmmun-committees-desktop/SrmmunCommitteesDesktop.html" data-design-text-token="label-md" class="editorial-nav-link font-label text-label-md uppercase text-ice-blue hover:text-antique-gold transition-colors duration-state-change">Committees</a>
+          <a href="../srmmun-schedule-desktop/SrmmunScheduleDesktop.html" data-design-text-token="label-md" class="editorial-nav-link font-label text-label-md uppercase text-ice-blue hover:text-antique-gold transition-colors duration-state-change">Schedule</a>
+          <a href="../srmmun-about-desktop/SrmmunAboutDesktop.html#secretariat-grid" data-design-text-token="label-md" class="editorial-nav-link font-label text-label-md uppercase text-ice-blue hover:text-antique-gold transition-colors duration-state-change">Secretariat</a>
+          <a href="../srmmun-sponsors-desktop/SrmmunSponsorsDesktop.html" data-design-text-token="label-md" class="editorial-nav-link font-label text-label-md uppercase text-ice-blue hover:text-antique-gold transition-colors duration-state-change">Sponsors</a>
+          <a href="../srmmun-contact-desktop/SrmmunContactDesktop.html" data-design-text-token="label-md" class="editorial-nav-link font-label text-label-md uppercase text-ice-blue hover:text-antique-gold transition-colors duration-state-change">Contact</a>
+        </nav>
+
+        <nav aria-label="Participant Navigation" class="flex items-center gap-gutter-md shrink-0">
+          <button id="toggle-login-preview" type="button" data-design-text-token="label-md" class="px-gutter-md py-2 border border-antique-gold/60 text-antique-gold rounded-sm font-label text-label-md uppercase hover:bg-navy-80 transition-colors duration-state-change">
+            /login OTP
+          </button>
+        </nav>
+      </div>
+    </header>
+
+    <main class="flex-1 max-w-[1360px] w-full mx-auto px-gutter-lg py-section flex flex-col gap-gutter-xl">
+
+      <!-- Optional Passwordless OTP Login View (/login) -->
+      <section id="otp-login-panel" class="hidden bg-pure-white border border-antique-gold p-gutter-xl rounded-sm max-w-xl mx-auto w-full flex flex-col gap-gutter-md">
+        <span class="font-label text-label-md uppercase text-navy-70">Passwordless Participant Login (/login)</span>
+        <h2 class="font-headline text-headline-lg text-midnight-navy">Sign In with Email OTP</h2>
+        <p class="font-body text-body-md text-light-on-surface-variant">No password required. Enter your registered email to receive a 6-digit login code.</p>
+        <input id="login-email-input" type="email" placeholder="delegate@institution.edu" class="w-full px-gutter-md py-3 border border-light-outline-variant rounded-sm text-body-md">
+        <div id="login-otp-step" class="hidden flex flex-col gap-gutter-sm border-t border-border-hairline pt-gutter-sm">
+          <span class="font-label text-label-sm uppercase text-navy-70">Enter 6-Digit Login Code</span>
+          <div class="grid grid-cols-6 gap-2">
+            <input type="text" maxlength="1" inputmode="numeric" value="7" class="h-12 text-center font-headline text-title-lg border border-midnight-navy rounded-sm">
+            <input type="text" maxlength="1" inputmode="numeric" value="3" class="h-12 text-center font-headline text-title-lg border border-midnight-navy rounded-sm">
+            <input type="text" maxlength="1" inputmode="numeric" value="1" class="h-12 text-center font-headline text-title-lg border border-midnight-navy rounded-sm">
+            <input type="text" maxlength="1" inputmode="numeric" value="9" class="h-12 text-center font-headline text-title-lg border border-midnight-navy rounded-sm">
+            <input type="text" maxlength="1" inputmode="numeric" value="4" class="h-12 text-center font-headline text-title-lg border border-midnight-navy rounded-sm">
+            <input type="text" maxlength="1" inputmode="numeric" value="2" class="h-12 text-center font-headline text-title-lg border border-midnight-navy rounded-sm">
+          </div>
+        </div>
+        <div class="flex flex-wrap items-center gap-gutter-sm">
+          <button type="button" id="send-login-otp-btn" class="px-gutter-lg py-3 bg-antique-gold text-midnight-navy rounded-sm font-label text-label-lg uppercase">
+            Send Login OTP
+          </button>
+          <button type="button" id="close-login-preview" class="px-gutter-lg py-3 bg-midnight-navy text-pure-white rounded-sm font-label text-label-lg uppercase">
+            Return to Authenticated Dashboard
+          </button>
+        </div>
+      </section>
+
+      <!-- CENTERPIECE: Official SRMMUN Dynamic Delegate ID Card -->
+      <section class="grid grid-cols-12 gap-gutter-xl items-start">
+        <div class="col-span-12 lg:col-span-5 flex flex-col gap-gutter-md">
+          <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-navy-70">01 / Official Credentials</span>
+          <h1 data-design-text-token="display-md" class="font-headline text-display-md text-midnight-navy">Welcome, [Delegate Name].</h1>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+            Your registration, settlement record, council schedule, and opaque QR entry pass are all housed inside your dynamic credential card. Select any tab on the card to inspect details.
+          </p>
+          <div class="flex flex-wrap items-center gap-gutter-sm pt-gutter-xs">
+            <span class="px-3 py-1 bg-success text-on-success rounded-sm font-label text-label-sm uppercase">Email Verified</span>
+            <span class="px-3 py-1 bg-success text-on-success rounded-sm font-label text-label-sm uppercase">Payment Captured</span>
+            <span class="px-3 py-1 bg-ice-blue text-midnight-navy rounded-sm font-label text-label-sm uppercase">Check-In: Pending</span>
+          </div>
+
+          <!-- Ask for ID Card if missing -->
+          <div class="border-t border-border-hairline pt-gutter-md mt-gutter-xs flex flex-col gap-gutter-sm">
+            <button id="btn-request-id-toggle" type="button" class="self-start inline-flex items-center gap-2 font-label text-label-md uppercase text-midnight-navy border-b border-antique-gold pb-0.5 hover:text-navy-70">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">badge</span>
+              <span>Don&#39;t have your ID card? Ask for it</span>
+            </button>
+            <div id="request-id-box" class="hidden bg-pure-white border border-antique-gold p-gutter-md rounded-sm flex flex-col gap-gutter-sm">
+              <span class="font-label text-label-sm uppercase text-navy-70">Request / Re-Issue Delegate ID Card</span>
+              <input id="req-id-email" type="email" placeholder="Registered delegate email" class="w-full px-3 py-2 border border-light-outline-variant rounded-sm text-body-md">
+              <div class="flex items-center gap-gutter-sm">
+                <button id="btn-submit-id-req" type="button" class="px-gutter-md py-2 bg-midnight-navy text-pure-white rounded-sm font-label text-label-sm uppercase hover:bg-navy-80">
+                  Request ID Card
+                </button>
+                <span id="req-id-feedback" class="hidden font-body text-label-sm text-success">Request logged — pass dispatch queued to your verified email.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Visual Centrepiece: Vertical Lanyard-Style Dynamic Participant Pass -->
+        <div class="col-span-12 lg:col-span-7 flex justify-center">
+          <article id="delegate-id-card" class="delegate-id-card relative w-full max-w-[440px] bg-pure-white text-midnight-navy border-2 border-antique-gold rounded-2xl p-gutter-xl overflow-hidden flex flex-col items-center gap-gutter-md shadow-lg">
+            <!-- Top-left & Bottom-right Sweeping Navy/Gold Curved Corner Ribbons -->
+            <svg class="pointer-events-none absolute top-0 left-0 w-44 h-44" viewBox="0 0 180 180" fill="none" aria-hidden="true">
+              <path d="M0 0H126C86 34 46 66 0 124V0Z" fill="#071D33"></path>
+              <path d="M126 0C86 34 46 66 0 124V135C52 74 92 40 138 0H126Z" fill="#C8A253"></path>
+              <path d="M48 64C28 84 14 102 0 122V128C16 108 32 88 52 67L48 64Z" fill="#C8A253" opacity="0.75"></path>
+            </svg>
+            <svg class="pointer-events-none absolute bottom-0 right-0 w-40 h-40" viewBox="0 0 160 160" fill="none" aria-hidden="true">
+              <path d="M160 160H44C82 126 116 92 160 36V160Z" fill="#071D33"></path>
+              <path d="M44 160C82 126 116 92 160 36V25C110 85 74 121 32 160H44Z" fill="#C8A253"></path>
+              <path d="M116 98C132 80 146 62 160 42V36C144 56 128 76 112 95L116 98Z" fill="#C8A253" opacity="0.75"></path>
+            </svg>
+
+            <!-- Subtle Center Crest Watermark -->
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrAr1VLiQTNaWbXQBCmiGT8BNbA2NF4X1Q9AzlyxX_JPrafwvan3kFC1ueWDRQZ3dbSnH43qUR879ApmwsMwDq9U9CNMf8jvTNUrwi8T15_-9MNExpiHPYuof8CP8ISnRDyzTheVeH6p67QttpirBmWpQpSVJFroU46Qgpj5InMLfN5Na8OVv0OS-01YL2pBapL2_oq1CpypXNZ9IBKOnEdslhIBLAfPy171TL4hDz7timCLlKupYNpdfWY" alt aria-hidden="true" class="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-72 h-72 object-contain mix-blend-multiply" style="opacity: 0.06; filter: grayscale(1) contrast(1.5) brightness(1.15); -webkit-mask-image: radial-gradient(circle, black 45%, transparent 70%); mask-image: radial-gradient(circle, black 45%, transparent 70%);">
+
+            <!-- Lanyard Die-Cut Slot -->
+            <div class="w-16 h-3.5 bg-light-surface border border-border-hairline rounded-full z-10 shadow-inner" aria-hidden="true"></div>
+
+            <!-- Crest & Brand Lockup -->
+            <div class="relative z-10 flex flex-col items-center text-center gap-1 w-full">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrAr1VLiQTNaWbXQBCmiGT8BNbA2NF4X1Q9AzlyxX_JPrafwvan3kFC1ueWDRQZ3dbSnH43qUR879ApmwsMwDq9U9CNMf8jvTNUrwi8T15_-9MNExpiHPYuof8CP8ISnRDyzTheVeH6p67QttpirBmWpQpSVJFroU46Qgpj5InMLfN5Na8OVv0OS-01YL2pBapL2_oq1CpypXNZ9IBKOnEdslhIBLAfPy171TL4hDz7timCLlKupYNpdfWY" alt="SRMMUN Official Crest" class="h-16 w-16 object-contain mix-blend-multiply rounded-full" style="filter: contrast(1.25) brightness(1.1); -webkit-mask-image: radial-gradient(circle, black 56%, transparent 74%); mask-image: radial-gradient(circle, black 56%, transparent 74%);">
+              <div class="flex items-center justify-center gap-3 w-full px-4">
+                <span class="h-px flex-1 max-w-10 bg-antique-gold/70"></span>
+                <span class="font-headline text-headline-md text-midnight-navy tracking-wider">SRMMUN</span>
+                <span class="h-px flex-1 max-w-10 bg-antique-gold/70"></span>
+              </div>
+              <span class="font-label text-label-sm uppercase text-midnight-navy tracking-widest">An Initiative by SRMIST Delhi-NCR</span>
+              <!-- Crossed Gold/Navy Flourish -->
+              <svg class="w-28 h-3 my-0.5" viewBox="0 0 120 12" fill="none" aria-hidden="true">
+                <path d="M8 6C34 6 48 3 66 10" stroke="#C8A253" stroke-width="1.4" stroke-linecap="round"></path>
+                <path d="M112 6C86 6 72 3 54 10" stroke="#071D33" stroke-width="1.2" stroke-linecap="round"></path>
+              </svg>
+              <div class="flex items-center justify-center gap-3 w-full px-2">
+                <span class="h-px flex-1 bg-antique-gold/70"></span>
+                <span class="font-label text-label-md uppercase text-midnight-navy tracking-widest font-semibold">Participant Pass</span>
+                <span class="h-px flex-1 bg-antique-gold/70"></span>
+              </div>
+            </div>
+
+            <!-- Clickable Card Mode Buttons -->
+            <div class="relative z-10 grid grid-cols-3 gap-1.5 w-full" role="tablist" aria-label="ID Card Detail Views">
+              <button type="button" data-card-tab="credential" class="card-tab-btn py-1.5 px-2 bg-midnight-navy text-pure-white rounded-sm font-label text-label-sm uppercase">Pass</button>
+              <button type="button" data-card-tab="settlement" class="card-tab-btn py-1.5 px-2 bg-pure-white text-midnight-navy border border-antique-gold rounded-sm font-label text-label-sm uppercase hover:bg-ice-blue/40">Settlement</button>
+              <button type="button" data-card-tab="schedule" class="card-tab-btn py-1.5 px-2 bg-pure-white text-midnight-navy border border-antique-gold rounded-sm font-label text-label-sm uppercase hover:bg-ice-blue/40">Schedule</button>
+            </div>
+
+            <!-- PANEL 1: Participant Pass (Default) -->
+            <div id="card-panel-credential" class="card-panel relative z-10 w-full flex flex-col items-center gap-gutter-md">
+              <div class="w-28 h-28 rounded-xl border-2 border-midnight-navy bg-light-surface flex items-center justify-center overflow-hidden shadow-sm">
+                <span class="material-symbols-outlined text-display-lg text-navy-70" aria-hidden="true">person</span>
+              </div>
+              <div class="text-center border-b border-antique-gold/70 pb-2.5 w-4/5">
+                <p class="font-headline text-headline-md text-midnight-navy">[Delegate Name]</p>
+                <p class="font-label text-label-sm uppercase text-midnight-navy tracking-widest mt-0.5">Participant</p>
+              </div>
+
+              <!-- Vertical Divider Info Block -->
+              <div class="w-full flex items-stretch gap-3.5 px-3">
+                <div class="flex flex-col justify-between py-1 items-center text-midnight-navy" aria-hidden="true">
+                  <span class="material-symbols-outlined text-title-md">event</span>
+                  <span class="material-symbols-outlined text-title-md">date_range</span>
+                  <span class="material-symbols-outlined text-title-md">location_on</span>
+                  <span class="material-symbols-outlined text-title-md">confirmation_number</span>
+                </div>
+                <div class="border-l border-midnight-navy/70 pl-3.5 flex flex-col gap-2.5 text-left flex-1">
+                  <div>
+                    <span class="block font-label text-label-sm uppercase text-slate-accessible tracking-wider">Event</span>
+                    <span class="font-body text-body-md text-midnight-navy font-semibold">SRMMUN [Year Placeholder]</span>
+                  </div>
+                  <div>
+                    <span class="block font-label text-label-sm uppercase text-slate-accessible tracking-wider">Date</span>
+                    <span class="font-body text-body-md text-midnight-navy font-semibold">[Conference Dates Placeholder]</span>
+                  </div>
+                  <div>
+                    <span class="block font-label text-label-sm uppercase text-slate-accessible tracking-wider">Venue</span>
+                    <span class="font-body text-body-md text-midnight-navy font-semibold">[Venue Placeholder], SRMIST Delhi-NCR</span>
+                  </div>
+                  <div>
+                    <span class="block font-label text-label-sm uppercase text-slate-accessible tracking-wider">Registration Code</span>
+                    <span class="font-label text-label-lg text-midnight-navy tabular-nums font-semibold">[SRMMUN-2026-XXX]</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- PANEL 2: Settlement Record -->
+            <div id="card-panel-settlement" class="card-panel hidden relative z-10 w-full flex flex-col gap-2.5 bg-light-surface border border-border-hairline p-gutter-md rounded-sm text-body-md">
+              <div class="flex justify-between gap-2 border-b border-border-hairline pb-1.5">
+                <span class="text-slate-accessible font-label text-label-sm uppercase">Institution</span>
+                <span class="text-midnight-navy font-medium">SRM (RA24****019)</span>
+              </div>
+              <div class="flex justify-between gap-2 border-b border-border-hairline pb-1.5">
+                <span class="text-slate-accessible font-label text-label-sm uppercase">ID Privacy</span>
+                <span class="text-midnight-navy font-medium">Status Flag Only</span>
+              </div>
+              <div class="flex justify-between gap-2 border-b border-border-hairline pb-1.5">
+                <span class="text-slate-accessible font-label text-label-sm uppercase">Razorpay Order</span>
+                <span class="text-midnight-navy tabular-nums font-medium">order_sim_placeholder</span>
+              </div>
+              <div class="flex justify-between gap-2 border-b border-border-hairline pb-1.5">
+                <span class="text-slate-accessible font-label text-label-sm uppercase">Amount Paid</span>
+                <span class="text-midnight-navy tabular-nums font-medium">INR [Fee Placeholder]</span>
+              </div>
+              <div class="flex justify-between gap-2">
+                <span class="text-slate-accessible font-label text-label-sm uppercase">Timestamp</span>
+                <span class="text-navy-70 tabular-nums">[UTC Placeholder]</span>
+              </div>
+            </div>
+
+            <!-- PANEL 3: Assigned Council Schedule -->
+            <div id="card-panel-schedule" class="card-panel hidden relative z-10 w-full flex flex-col gap-3 bg-light-surface border border-border-hairline p-gutter-md rounded-sm">
+              <div class="border-b border-border-hairline pb-2">
+                <p class="font-label text-label-sm text-navy-70 tabular-nums">[Day 01 • 08:30]</p>
+                <p class="font-title text-title-md text-midnight-navy">QR Check-In &amp; Opening Ceremony</p>
+              </div>
+              <div class="border-b border-border-hairline pb-2">
+                <p class="font-label text-label-sm text-navy-70 tabular-nums">[Day 01 • 10:30]</p>
+                <p class="font-title text-title-md text-midnight-navy">Committee Session I — [Venue Placeholder]</p>
+              </div>
+              <a href="../srmmun-schedule-desktop/SrmmunScheduleDesktop.html" class="self-start font-label text-label-sm uppercase text-midnight-navy hover:text-navy-70 underline">
+                View Full 2-Day Schedule →
+              </a>
+            </div>
+
+            <!-- Bottom QR Code & Clickable Payment Verified Pill -->
+            <div class="relative z-10 flex flex-col items-center gap-2 pt-1 pb-1 w-full">
+              <button id="btn-copy-pass" type="button" aria-label="Copy Opaque QR Pass Token" class="p-2 bg-pure-white border-2 border-antique-gold rounded-xl hover:bg-ice-blue/30 transition-colors shadow-sm">
+                <svg class="w-20 h-20 text-midnight-navy" viewBox="0 0 29 29" fill="currentColor" shape-rendering="crispEdges" aria-hidden="true">
+                  <path d="M1 1h7v7H1V1zm1 1v5h5V2H2zm1 1h3v3H3V3zm18-2h7v7h-7V1zm1 1v5h5V2h-5zm1 1h3v3h-3V3zM1 21h7v7H1v-7zm1 1v5h5v-5H2zm1 1h3v3H3v-3z"></path>
+                  <path d="M10 1h2v2h-2V1zm4 0h3v1h-3V1zm-4 3h1v2h-1V4zm2 1h2v2h-2V5zm3-1h2v2h-2V4zm3 1h1v3h-1V5zM9 8h2v2H9V8zm3 0h2v1h-2V8zm3 1h2v2h-2V9zm3-1h2v2h-2V8zM1 10h2v2H1v-2zm3 1h2v2H4v-2zm3-1h2v3H7v-3zm3 2h2v2h-2v-2zm3-1h2v2h-2v-2zm3 1h2v2h-2v-2zm3-1h2v3h-2v-3zm3 0h3v2h-3v-2zm3 2h2v2h-2v-2zM2 14h2v2H2v-2zm3 1h2v2H5v-2zm4 0h3v2H9v-2zm4-1h2v3h-2v-3zm3 2h2v2h-2v-2zm3-1h2v2h-2v-2zm3 1h3v2h-3v-2zm4-1h2v3h-2v-3zM1 17h3v2H1v-2zm4 1h2v2H5v-2zm3-1h2v2H8v-2zm3 1h3v2h-3v-2zm4-1h2v2h-2v-2zm3 1h2v2h-2v-2zm3-1h2v3h-2v-3zm3 1h2v2h-2v-2zM10 21h2v2h-2v-2zm3 1h2v2h-2v-2zm3-1h2v3h-2v-3zm3 1h2v2h-2v-2zm3-1h3v2h-3v-2zm4 1h2v2h-2v-2zM10 25h3v3h-3v-3zm4 1h2v2h-2v-2zm3-1h2v3h-2v-3zm3 1h2v2h-2v-2zm3-1h2v3h-2v-3zm3 1h2v2h-2v-2z"></path>
+                </svg>
+              </button>
+              <span id="copy-pass-msg" class="font-body text-label-sm text-slate-accessible text-center">Tap QR to copy pass token</span>
+              <button id="btn-verified-pill" type="button" class="inline-flex items-center gap-2 px-4 py-1.5 bg-pure-white border border-antique-gold rounded-full font-label text-label-sm uppercase text-midnight-navy hover:bg-ice-blue/40 transition-colors">
+                <span class="w-4 h-4 rounded-full bg-midnight-navy text-pure-white inline-flex items-center justify-center" aria-hidden="true">
+                  <span class="material-symbols-outlined" style="font-size: 12px;">check</span>
+                </span>
+                <span class="font-semibold tracking-wider">Payment Verified</span>
+              </button>
+              <div class="flex items-center justify-center gap-2.5 w-full pt-1 px-4">
+                <span class="h-px flex-1 max-w-10 bg-antique-gold/70"></span>
+                <span class="font-label text-label-sm uppercase text-midnight-navy tracking-widest">Diplomacy • Dialogue • Unity</span>
+                <span class="h-px flex-1 max-w-10 bg-antique-gold/70"></span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      var prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var hasAnime = typeof anime === 'function' && !prefersReduced;
+      if (hasAnime) {
+        anime({
+          targets: '#delegate-id-card',
+          translateY: [24, 0],
+          opacity: [0.5, 1],
+          duration: 750,
+          easing: 'cubicBezier(0.22, 1, 0.36, 1)'
+        });
+      }
+
+      // Dynamic ID Card clickable tabs
+      var cardBtns = document.querySelectorAll('.card-tab-btn');
+      var cardPanels = {
+        credential: document.getElementById('card-panel-credential'),
+        settlement: document.getElementById('card-panel-settlement'),
+        schedule: document.getElementById('card-panel-schedule')
+      };
+      cardBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var key = btn.getAttribute('data-card-tab');
+          cardBtns.forEach(function (b) {
+            var active = b.getAttribute('data-card-tab') === key;
+            b.className = active
+              ? 'card-tab-btn py-1.5 px-2 bg-midnight-navy text-pure-white rounded-sm font-label text-label-sm uppercase'
+              : 'card-tab-btn py-1.5 px-2 bg-pure-white text-midnight-navy border border-antique-gold rounded-sm font-label text-label-sm uppercase hover:bg-ice-blue/40';
+          });
+          Object.keys(cardPanels).forEach(function (k) {
+            cardPanels[k].classList.toggle('hidden', k !== key);
+          });
+          if (hasAnime && cardPanels[key]) {
+            anime({ targets: cardPanels[key], opacity: [0, 1], translateY: [8, 0], duration: 260, easing: 'easeOutCubic' });
+          }
+        });
+      });
+
+      // Clickable QR & Payment Verified buttons inside ID card
+      var copyBtn = document.getElementById('btn-copy-pass');
+      var copyMsg = document.getElementById('copy-pass-msg');
+      if (copyBtn && copyMsg) {
+        copyBtn.addEventListener('click', function () {
+          copyMsg.textContent = 'Token copied: SRMMUN-PASS-8F3A9C';
+          copyMsg.className = 'font-body text-label-sm text-success text-center';
+        });
+      }
+      var verifiedPill = document.getElementById('btn-verified-pill');
+      if (verifiedPill) {
+        verifiedPill.addEventListener('click', function () {
+          var setBtn = document.querySelector('[data-card-tab="settlement"]');
+          if (setBtn) setBtn.click();
+        });
+      }
+
+      // Ask for ID Card toggle & submit
+      var reqToggle = document.getElementById('btn-request-id-toggle');
+      var reqBox = document.getElementById('request-id-box');
+      var reqSubmit = document.getElementById('btn-submit-id-req');
+      var reqFeedback = document.getElementById('req-id-feedback');
+      if (reqToggle && reqBox) {
+        reqToggle.addEventListener('click', function () {
+          reqBox.classList.toggle('hidden');
+          if (!reqBox.classList.contains('hidden') && hasAnime) {
+            anime({ targets: reqBox, opacity: [0, 1], translateY: [-6, 0], duration: 240, easing: 'easeOutCubic' });
+          }
+        });
+      }
+      if (reqSubmit && reqFeedback) {
+        reqSubmit.addEventListener('click', function () {
+          reqFeedback.classList.remove('hidden');
+        });
+      }
+
+      // /login OTP panel
+      var panel = document.getElementById('otp-login-panel');
+      var otpStep = document.getElementById('login-otp-step');
+      var sendBtn = document.getElementById('send-login-otp-btn');
+      document.getElementById('toggle-login-preview').addEventListener('click', function () {
+        panel.classList.toggle('hidden');
+        if (!panel.classList.contains('hidden') && hasAnime) {
+          anime({ targets: panel, opacity: [0, 1], translateY: [-10, 0], duration: 300, easing: 'easeOutCubic' });
+        }
+      });
+      if (sendBtn) {
+        sendBtn.addEventListener('click', function () {
+          otpStep.classList.remove('hidden');
+          if (hasAnime) anime({ targets: otpStep, opacity: [0, 1], translateY: [8, 0], duration: 260, easing: 'easeOutCubic' });
+        });
+      }
+      document.getElementById('close-login-preview').addEventListener('click', function () {
+        panel.classList.add('hidden');
+      });
+    })();
+  </script>
+
+
+</body></html>

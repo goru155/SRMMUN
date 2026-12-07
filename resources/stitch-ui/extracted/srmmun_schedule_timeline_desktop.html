@@ -1,0 +1,465 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Conference Schedule — SRMMUN | SRMIST Delhi-NCR</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'midnight-navy': '#071D33',
+        'antique-gold': '#C5A052',
+        'warm-ivory': '#F7F5EF',
+        'ice-blue': '#DCEBF1',
+        'deep-charcoal': '#202A35',
+        'slate-grey': '#737C86',
+        'pure-white': '#FFFFFF',
+        'navy-80': '#1E3248',
+        'navy-70': '#354860',
+        'gold-tint': '#FFEFD5',
+        'slate-accessible': '#565F69',
+        'border-hairline': '#D6D2C8',
+        'success': '#1B5E3A',
+        'on-success': '#FFFFFF',
+        'warning': '#8A5A00',
+        'on-warning': '#FFFFFF',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'light-primary': '#071D33',
+        'light-on-primary': '#FFFFFF',
+        'light-secondary': '#C5A052',
+        'light-on-secondary': '#071D33',
+        'light-tertiary': '#DCEBF1',
+        'light-on-tertiary': '#071D33',
+        'light-surface': '#F7F5EF',
+        'light-on-surface': '#202A35',
+        'light-surface-variant': '#DCEBF1',
+        'light-on-surface-variant': '#354860',
+        'light-surface-card': '#FFFFFF',
+        'light-on-surface-card': '#202A35',
+        'light-outline': '#C5A052',
+        'light-outline-variant': '#D6D2C8',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '2px',
+        'DEFAULT': '4px',
+        'md': '6px',
+        'lg': '8px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'section-lg': '96px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Cormorant Garamond"', 'sans-serif'],
+        'headline': ['"Cormorant Garamond"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['64px', { lineHeight: '68px', letterSpacing: '-1.2px', fontWeight: '500' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-md': ['48px', { lineHeight: '54px', letterSpacing: '-0.8px', fontWeight: '500' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-md': ['28px', { lineHeight: '34px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.1px', fontWeight: '500' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '1.2px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.8px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.6px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '180ms',
+        'surface-enter': '420ms',
+        'hero-reveal': '650ms',
+        'menu-expand': '320ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'hero-reveal': '80ms',
+        'menu-expand': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'surface-enter': 'cubic-bezier(0.16, 1, 0.3, 1)',
+        'hero-reveal': 'cubic-bezier(0.16, 1, 0.3, 1)',
+        'menu-expand': 'cubic-bezier(0.22, 1, 0.36, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.2/anime.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    .editorial-nav-link { position: relative; padding-bottom: 4px; }
+    .editorial-nav-link::after { content: ''; position: absolute; left: 0; bottom: 0; width: 100%; height: 1px; background-color: #C5A052; transform: scaleX(0); transform-origin: left; transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1); }
+    .editorial-nav-link:hover::after, .editorial-nav-link.is-active::after { transform: scaleX(1); }
+    @media (prefers-reduced-motion: reduce) { .editorial-nav-link::after { transition: none; } }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased selection:bg-antique-gold selection:text-midnight-navy">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Global Public Navigation (Shell Parity) -->
+    <header class="sticky top-0 z-40 bg-midnight-navy text-pure-white border-b border-antique-gold/40">
+      <div class="max-w-[1360px] mx-auto px-gutter-lg h-20 flex items-center justify-between gap-gutter-lg">
+        <a href="../srmmun-home-desktop/SrmmunHomeDesktop.html" class="flex items-center gap-gutter-md shrink-0">
+          <div class="bg-pure-white p-1 rounded-sm shrink-0">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrAOCJL-Jhjxbr-QNQjEVUl4efVhYh0boyFOY6Mma8dT5Z64y1iVni8hAlKU9vqbQt1UcEZdf9qOy2EdnHXce9sq1uDxZMZNZay6H_8gLlA9dVHPYz_Xw-AVuZswpAjdUiKIyu_G_DWAXj6qchntChnSi39zPQ0jJp02PTVt4a3VWIuO-U1CXlQC0D9UqsHnU8fQRrfcvgEEA9ImP8kiGcw8lauPcJZqQHgQ_ZZWyb_OIQUcg4vsJOiMddo" alt="SRMMUN Official Crest" class="h-11 w-11 object-contain">
+          </div>
+          <div class="flex flex-col">
+            <span data-design-text-token="title-lg" class="font-headline text-title-lg text-pure-white tracking-wide">SRMMUN</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-antique-gold">SRMIST Delhi-NCR</span>
+          </div>
+        </a>
+
+        <nav aria-label="Primary Navigation" class="hidden lg:flex items-center gap-gutter-lg">
+          <a href="../srmmun-home-desktop/SrmmunHomeDesktop.html" data-design-text-token="label-md" class="editorial-nav-link font-label text-label-md uppercase text-ice-blue hover:text-antique-gold transition-colors duration-state-change">Home</a>
+          <a href="../srmmun-home-desktop/SrmmunHomeDesktop.html#about" data-design-text-token="label-md" class="editorial-nav-link font-label text-label-md uppercase text-ice-blue hover:text-antique-gold transition-colors duration-state-change">About</a>
+          <a href="../srmmun-committees-desktop/SrmmunCommitteesDesktop.html" data-design-text-token="label-md" class="editorial-nav-link font-label text-label-md uppercase text-ice-blue hover:text-antique-gold transition-colors duration-state-change">Committees</a>
+          <a href="#schedule-main" data-design-text-token="label-md" class="editorial-nav-link is-active font-label text-label-md uppercase text-antique-gold">Schedule</a>
+          <a href="../srmmun-home-desktop/SrmmunHomeDesktop.html#secretariat" data-design-text-token="label-md" class="editorial-nav-link font-label text-label-md uppercase text-ice-blue hover:text-antique-gold transition-colors duration-state-change">Secretariat</a>
+          <a href="../srmmun-home-desktop/SrmmunHomeDesktop.html#sponsors" data-design-text-token="label-md" class="editorial-nav-link font-label text-label-md uppercase text-ice-blue hover:text-antique-gold transition-colors duration-state-change">Sponsors</a>
+          <a href="../srmmun-home-desktop/SrmmunHomeDesktop.html#contact" data-design-text-token="label-md" class="editorial-nav-link font-label text-label-md uppercase text-ice-blue hover:text-antique-gold transition-colors duration-state-change">Contact</a>
+        </nav>
+
+        <div class="flex items-center gap-gutter-md shrink-0">
+          <a href="../srmmun-dashboard-desktop/SrmmunDashboardDesktop.html" data-design-text-token="label-md" class="hidden xl:inline-flex font-label text-label-md uppercase text-ice-blue hover:text-antique-gold transition-colors duration-state-change">
+            Delegate Login
+          </a>
+          <a href="../srmmun-register-desktop/SrmmunRegisterDesktop.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-2.5 bg-antique-gold text-midnight-navy border border-antique-gold rounded-sm hover:bg-gold-tint transition-colors duration-state-change">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg uppercase">Register Now</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main id="schedule-main" class="flex-1">
+      <section class="bg-midnight-navy text-pure-white border-b border-antique-gold/40">
+        <div class="max-w-[1360px] mx-auto px-gutter-lg py-section grid grid-cols-12 gap-gutter-xl items-end">
+          <div class="col-span-12 lg:col-span-8 flex flex-col gap-gutter-md">
+            <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-antique-gold hero-stagger">
+              Conference Timetable • [Conference Dates Placeholder]
+            </span>
+            <h1 data-design-text-token="display-lg" class="font-display text-display-lg text-pure-white uppercase text-balance hero-stagger">
+              Order of Proceedings
+            </h1>
+            <p data-design-text-token="body-lg" class="font-body text-body-lg text-ice-blue max-w-prose text-pretty hero-stagger">
+              Two days of plenary addresses, committee sessions, and diplomatic deliberations at SRMIST Delhi-NCR.
+            </p>
+          </div>
+          <div class="col-span-12 lg:col-span-4 flex lg:justify-end hero-stagger">
+            <div class="bg-navy-80 border border-antique-gold/40 p-gutter-lg rounded-sm flex flex-col gap-1">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-antique-gold">Delegate Check-in</span>
+              <span data-design-text-token="body-md" class="font-body text-body-md text-pure-white">QR Entry Pass Required at Gate</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-ice-blue">Doors open 08:00 IST • Formal Western / Indian</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Full-Width Scrollable Day 01 & Day 02 Timelines -->
+      <section class="max-w-[1360px] mx-auto px-gutter-lg py-section flex flex-col gap-section">
+
+        <!-- DAY 01 -->
+        <div id="day-1-section" class="scroll-mt-28 flex flex-col gap-gutter-lg">
+          <header class="bg-midnight-navy text-pure-white border-l-4 border-antique-gold p-gutter-lg rounded-sm flex flex-wrap items-center justify-between gap-gutter-md">
+            <div>
+              <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-antique-gold">Day 01 • [Saturday / Date Placeholder]</span>
+              <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-pure-white">Check-In, Opening &amp; Sessions I–II</h2>
+            </div>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase px-3 py-1 border border-antique-gold/60 text-ice-blue rounded-sm">08:00 — 18:30 IST</span>
+          </header>
+
+          <div class="relative pl-8">
+            <svg class="absolute left-2 top-2 w-1 h-full pointer-events-none" preserveAspectRatio="none" viewBox="0 0 2 100" aria-hidden="true">
+              <line class="timeline-line" x1="1" y1="0" x2="1" y2="100" stroke="#C5A052" stroke-width="2" stroke-dasharray="100" stroke-dashoffset="0"></line>
+            </svg>
+
+            <div class="flex flex-col gap-gutter-lg">
+              <article class="session-item relative bg-pure-white border border-border-hairline p-gutter-lg rounded-sm flex flex-col gap-2">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-navy-70 tabular-nums">08:00 — 09:00 IST</span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase bg-ice-blue text-midnight-navy px-2.5 py-0.5 rounded-sm">[Main Foyer]</span>
+                </div>
+                <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-midnight-navy">Delegate QR Check-In &amp; Kit Collection</h3>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Single-use opaque QR pass verification at Gate A, delegate placard pickup, and badge issuance.</p>
+              </article>
+
+              <article class="session-item relative bg-pure-white border-2 border-antique-gold p-gutter-lg rounded-sm flex flex-col gap-2">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-navy-70 tabular-nums">09:00 — 10:00 IST • Featured</span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase bg-midnight-navy text-antique-gold px-2.5 py-0.5 rounded-sm">[Main Auditorium]</span>
+                </div>
+                <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-midnight-navy">Opening Ceremony &amp; Gavel Handover</h3>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Secretariat welcome address, keynote remarks, and formal declaration of the inaugural session.</p>
+              </article>
+
+              <article class="session-item relative bg-light-surface-card border border-border-hairline p-gutter-lg rounded-sm flex flex-col gap-2">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-navy-70 tabular-nums">10:00 — 10:30 IST</span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase bg-ice-blue text-midnight-navy px-2.5 py-0.5 rounded-sm">[Dining Pavilion]</span>
+                </div>
+                <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-midnight-navy">Morning Refreshments &amp; Chamber Dispersal</h3>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Tea, coffee, and guided escort to assigned committee chambers.</p>
+              </article>
+
+              <article class="session-item relative bg-pure-white border border-border-hairline p-gutter-lg rounded-sm flex flex-col gap-2">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-navy-70 tabular-nums">10:30 — 13:00 IST</span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase bg-ice-blue text-midnight-navy px-2.5 py-0.5 rounded-sm">[Committee Chambers]</span>
+                </div>
+                <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-midnight-navy">Committee Session I — Roll Call &amp; Agenda Setting</h3>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Opening General Speakers&#39; List and initial moderated caucus motions across all councils.</p>
+              </article>
+
+              <article class="session-item relative bg-pure-white border border-border-hairline p-gutter-lg rounded-sm flex flex-col gap-2">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-navy-70 tabular-nums">13:00 — 14:00 IST</span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase bg-ice-blue text-midnight-navy px-2.5 py-0.5 rounded-sm">[Dining Pavilion]</span>
+                </div>
+                <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-midnight-navy">Delegate Lunch Recess</h3>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Seated lunch service and informal bilateral bloc discussions.</p>
+              </article>
+
+              <article class="session-item relative bg-pure-white border border-border-hairline p-gutter-lg rounded-sm flex flex-col gap-2">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-navy-70 tabular-nums">14:00 — 16:30 IST</span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase bg-ice-blue text-midnight-navy px-2.5 py-0.5 rounded-sm">[Committee Chambers]</span>
+                </div>
+                <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-midnight-navy">Committee Session II — Working Paper Drafting</h3>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Unmoderated bloc formation, policy synthesis, and Executive Board directive briefings.</p>
+              </article>
+
+              <article class="session-item relative bg-pure-white border border-border-hairline p-gutter-lg rounded-sm flex flex-col gap-2">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-navy-70 tabular-nums">16:30 — 17:00 IST</span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase bg-ice-blue text-midnight-navy px-2.5 py-0.5 rounded-sm">[Courtyard Lounge]</span>
+                </div>
+                <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-midnight-navy">High Tea &amp; Diplomatic Networking</h3>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Evening refreshments with Executive Board members and Faculty Advisors.</p>
+              </article>
+
+              <article class="session-item relative bg-pure-white border border-border-hairline p-gutter-lg rounded-sm flex flex-col gap-2">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-navy-70 tabular-nums">17:00 — 18:30 IST • Day End</span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase bg-midnight-navy text-antique-gold px-2.5 py-0.5 rounded-sm">[Main Lawn]</span>
+                </div>
+                <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-midnight-navy">Evening Social &amp; Day 01 Adjournment</h3>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Acoustic delegate social, transport coordination, and Day 01 close of proceedings.</p>
+              </article>
+            </div>
+          </div>
+        </div>
+
+        <!-- DAY 02 -->
+        <div id="day-2-section" class="scroll-mt-28 flex flex-col gap-gutter-lg pt-gutter-lg border-t border-border-hairline">
+          <header class="bg-midnight-navy text-pure-white border-l-4 border-antique-gold p-gutter-lg rounded-sm flex flex-wrap items-center justify-between gap-gutter-md">
+            <div>
+              <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-antique-gold">Day 02 • [Sunday / Date Placeholder]</span>
+              <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-pure-white">Morning Check-In, Sessions III–IV &amp; Closing</h2>
+            </div>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase px-3 py-1 border border-antique-gold/60 text-ice-blue rounded-sm">08:30 — 19:00 IST</span>
+          </header>
+
+          <div class="relative pl-8">
+            <svg class="absolute left-2 top-2 w-1 h-full pointer-events-none" preserveAspectRatio="none" viewBox="0 0 2 100" aria-hidden="true">
+              <line class="timeline-line" x1="1" y1="0" x2="1" y2="100" stroke="#C5A052" stroke-width="2" stroke-dasharray="100" stroke-dashoffset="0"></line>
+            </svg>
+
+            <div class="flex flex-col gap-gutter-lg">
+              <article class="session-item relative bg-pure-white border border-border-hairline p-gutter-lg rounded-sm flex flex-col gap-2">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-navy-70 tabular-nums">08:30 — 09:00 IST</span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase bg-ice-blue text-midnight-navy px-2.5 py-0.5 rounded-sm">[Committee Chambers]</span>
+                </div>
+                <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-midnight-navy">Day 02 Check-In &amp; Morning Briefing</h3>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Delegate attendance roll call, morning tea, and crisis update distribution.</p>
+              </article>
+
+              <article class="session-item relative bg-pure-white border border-border-hairline p-gutter-lg rounded-sm flex flex-col gap-2">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-navy-70 tabular-nums">09:00 — 12:30 IST</span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase bg-ice-blue text-midnight-navy px-2.5 py-0.5 rounded-sm">[Committee Chambers]</span>
+                </div>
+                <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-midnight-navy">Committee Session III — Draft Resolutions &amp; Amendments</h3>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Formal introduction of draft resolutions, friendly/unfriendly amendments, and crisis directives.</p>
+              </article>
+
+              <article class="session-item relative bg-pure-white border border-border-hairline p-gutter-lg rounded-sm flex flex-col gap-2">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-navy-70 tabular-nums">12:30 — 13:30 IST</span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase bg-ice-blue text-midnight-navy px-2.5 py-0.5 rounded-sm">[Dining Pavilion]</span>
+                </div>
+                <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-midnight-navy">Delegate Lunch Recess</h3>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Midday lunch break and final resolution lobbying prior to voting procedure.</p>
+              </article>
+
+              <article class="session-item relative bg-pure-white border border-border-hairline p-gutter-lg rounded-sm flex flex-col gap-2">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-navy-70 tabular-nums">13:30 — 16:00 IST</span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase bg-ice-blue text-midnight-navy px-2.5 py-0.5 rounded-sm">[Committee Chambers]</span>
+                </div>
+                <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-midnight-navy">Committee Session IV — Formal Voting Procedure</h3>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Roll-call voting on final resolutions and formal adjournment of committee debate.</p>
+              </article>
+
+              <article class="session-item relative bg-pure-white border border-border-hairline p-gutter-lg rounded-sm flex flex-col gap-2">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-navy-70 tabular-nums">16:00 — 16:30 IST</span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase bg-ice-blue text-midnight-navy px-2.5 py-0.5 rounded-sm">[Courtyard Lounge]</span>
+                </div>
+                <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-midnight-navy">High Tea &amp; Executive Board Deliberations</h3>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Refreshments while the Executive Board finalizes awards and citations.</p>
+              </article>
+
+              <article class="session-item relative bg-pure-white border-2 border-antique-gold p-gutter-lg rounded-sm flex flex-col gap-2">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-navy-70 tabular-nums">16:30 — 18:30 IST • Featured</span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase bg-midnight-navy text-antique-gold px-2.5 py-0.5 rounded-sm">[Main Auditorium]</span>
+                </div>
+                <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-midnight-navy">Closing Plenary &amp; Diplomatic Awards</h3>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Valedictory address, Best Delegate &amp; High Commendation citations, and closing gavel.</p>
+              </article>
+
+              <article class="session-item relative bg-pure-white border border-border-hairline p-gutter-lg rounded-sm flex flex-col gap-2">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-navy-70 tabular-nums">18:30 — 19:00 IST • Day End</span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase bg-midnight-navy text-antique-gold px-2.5 py-0.5 rounded-sm">[Main Foyer]</span>
+                </div>
+                <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-midnight-navy">Certificate Distribution &amp; Conference Dispersal</h3>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Collection of participation certificates, group photographs, and safe campus dispersal.</p>
+              </article>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bottom Day 01 & Day 02 Redirect Menu with Hover Animations -->
+        <nav aria-label="Jump to Day Schedule" class="pt-gutter-xl border-t border-border-hairline flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between">
+            <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-navy-70">Jump to Day Schedule</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-slate-accessible">Select a day to return</span>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg">
+            <a href="#day-1-section" class="day-end-btn group bg-midnight-navy text-pure-white border border-antique-gold/60 hover:border-antique-gold p-gutter-xl rounded-sm flex items-center justify-between transition-colors duration-state-change">
+              <div class="flex flex-col gap-1">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-antique-gold">Day 01 • [Saturday / Date Placeholder]</span>
+                <span data-design-text-token="headline-md" class="font-headline text-headline-md text-pure-white">Opening &amp; Sessions I–II</span>
+              </div>
+              <span class="day-end-arrow material-symbols-outlined text-headline-md text-antique-gold" aria-hidden="true">north</span>
+            </a>
+
+            <a href="#day-2-section" class="day-end-btn group bg-pure-white text-midnight-navy border border-border-hairline hover:border-antique-gold p-gutter-xl rounded-sm flex items-center justify-between transition-colors duration-state-change">
+              <div class="flex flex-col gap-1">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-navy-70">Day 02 • [Sunday / Date Placeholder]</span>
+                <span data-design-text-token="headline-md" class="font-headline text-headline-md text-midnight-navy">Sessions III–IV &amp; Closing</span>
+              </div>
+              <span class="day-end-arrow material-symbols-outlined text-headline-md text-navy-70" aria-hidden="true">north</span>
+            </a>
+          </div>
+        </nav>
+
+      </section>
+    </main>
+
+    <footer class="bg-midnight-navy text-pure-white border-t border-antique-gold/40">
+      <div class="max-w-[1360px] mx-auto px-gutter-lg py-gutter-xl flex flex-wrap items-center justify-between gap-gutter-md">
+        <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-antique-gold">SRMMUN — An Initiative by SRMIST Delhi-NCR</span>
+        <div class="flex items-center gap-gutter-lg">
+          <a href="../srmmun-committees-desktop/SrmmunCommitteesDesktop.html" data-design-text-token="label-md" class="font-label text-label-md uppercase text-ice-blue hover:text-antique-gold">Committees</a>
+          <a href="../srmmun-register-desktop/SrmmunRegisterDesktop.html" data-design-text-token="label-md" class="font-label text-label-md uppercase text-ice-blue hover:text-antique-gold">Register</a>
+          <a href="../srmmun-admin-desktop/SrmmunAdminDesktop.html" data-design-text-token="label-md" class="font-label text-label-md uppercase text-ice-blue hover:text-antique-gold">Staff Portal</a>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      if (!reduced && typeof anime === 'function') {
+        anime({ targets: '.hero-stagger', translateY: [18, 0], opacity: [0, 1], duration: 680, delay: anime.stagger(80), easing: 'easeOutExpo' });
+      }
+
+      // Scroll-triggered time-wise reveal for each session item & timeline line
+      if (!reduced && typeof anime === 'function' && 'IntersectionObserver' in window) {
+        var sessionObserver = new IntersectionObserver(function (entries, obs) {
+          entries.forEach(function (entry) {
+            if (!entry.isIntersecting) return;
+            anime({
+              targets: entry.target,
+              translateY: [22, 0],
+              opacity: [0, 1],
+              duration: 540,
+              easing: 'easeOutExpo'
+            });
+            obs.unobserve(entry.target);
+          });
+        }, { threshold: 0.18 });
+
+        document.querySelectorAll('.session-item').forEach(function (el) {
+          el.style.opacity = '0';
+          sessionObserver.observe(el);
+        });
+
+        var lineObserver = new IntersectionObserver(function (entries, obs) {
+          entries.forEach(function (entry) {
+            if (!entry.isIntersecting) return;
+            anime({
+              targets: entry.target,
+              strokeDashoffset: [100, 0],
+              duration: 900,
+              easing: 'easeOutExpo'
+            });
+            obs.unobserve(entry.target);
+          });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.timeline-line').forEach(function (line) {
+          lineObserver.observe(line);
+        });
+      }
+
+      // Hovering button animations for bottom Day 1 & Day 2 redirect menu
+      if (!reduced && typeof anime === 'function') {
+        document.querySelectorAll('.day-end-btn').forEach(function (btn) {
+          var arrow = btn.querySelector('.day-end-arrow');
+          btn.addEventListener('mouseenter', function () {
+            anime.remove([btn, arrow]);
+            anime({ targets: btn, translateY: -4, duration: 220, easing: 'easeOutCubic' });
+            if (arrow) anime({ targets: arrow, translateY: -4, duration: 220, easing: 'easeOutCubic' });
+          });
+          btn.addEventListener('mouseleave', function () {
+            anime.remove([btn, arrow]);
+            anime({ targets: btn, translateY: 0, duration: 220, easing: 'easeOutCubic' });
+            if (arrow) anime({ targets: arrow, translateY: 0, duration: 220, easing: 'easeOutCubic' });
+          });
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

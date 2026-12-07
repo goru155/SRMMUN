@@ -1,0 +1,456 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SRMMUN Mobile — Where Diplomacy Meets Ideas</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'midnight-navy': '#071D33',
+        'antique-gold': '#C5A052',
+        'warm-ivory': '#F7F5EF',
+        'ice-blue': '#DCEBF1',
+        'deep-charcoal': '#202A35',
+        'slate-grey': '#737C86',
+        'pure-white': '#FFFFFF',
+        'navy-80': '#1E3248',
+        'navy-70': '#354860',
+        'gold-tint': '#FFEFD5',
+        'slate-accessible': '#565F69',
+        'border-hairline': '#D6D2C8',
+        'success': '#1B5E3A',
+        'on-success': '#FFFFFF',
+        'warning': '#8A5A00',
+        'on-warning': '#FFFFFF',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'light-primary': '#071D33',
+        'light-on-primary': '#FFFFFF',
+        'light-secondary': '#C5A052',
+        'light-on-secondary': '#071D33',
+        'light-tertiary': '#DCEBF1',
+        'light-on-tertiary': '#071D33',
+        'light-surface': '#F7F5EF',
+        'light-on-surface': '#202A35',
+        'light-surface-variant': '#DCEBF1',
+        'light-on-surface-variant': '#354860',
+        'light-surface-card': '#FFFFFF',
+        'light-on-surface-card': '#202A35',
+        'light-outline': '#C5A052',
+        'light-outline-variant': '#D6D2C8',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '2px',
+        'DEFAULT': '4px',
+        'md': '6px',
+        'lg': '8px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'section-lg': '96px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Cormorant Garamond"', 'sans-serif'],
+        'headline': ['"Cormorant Garamond"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['64px', { lineHeight: '68px', letterSpacing: '-1.2px', fontWeight: '500' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-md': ['48px', { lineHeight: '54px', letterSpacing: '-0.8px', fontWeight: '500' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-md': ['28px', { lineHeight: '34px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.1px', fontWeight: '500' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '1.2px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.8px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.6px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '180ms',
+        'surface-enter': '420ms',
+        'hero-reveal': '650ms',
+        'menu-expand': '320ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'hero-reveal': '80ms',
+        'menu-expand': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'surface-enter': 'cubic-bezier(0.16, 1, 0.3, 1)',
+        'hero-reveal': 'cubic-bezier(0.16, 1, 0.3, 1)',
+        'menu-expand': 'cubic-bezier(0.22, 1, 0.36, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.2/anime.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    html { scroll-behavior: smooth; scroll-snap-type: y proximity; }
+    main > section { scroll-snap-align: start; scroll-margin-top: 64px; }
+    a, button { transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1), opacity 180ms cubic-bezier(0.22, 1, 0.36, 1); }
+    a:active, button:active { transform: scale(0.98); }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; scroll-snap-type: none; }
+      a, button { transition: none; }
+    }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased overflow-x-hidden">
+  <div class="min-h-[884px] flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Mobile Header -->
+    <header class="sticky top-0 z-40 bg-midnight-navy text-pure-white border-b border-antique-gold/40">
+      <div class="px-gutter-md h-16 flex items-center justify-between gap-gutter-sm">
+        <a href="#hero" class="flex items-center gap-gutter-sm">
+          <div class="bg-pure-white p-1 rounded-sm shrink-0">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDP7EZpdEpKpYOkOuXULZ7JaFmpyQ9m4bIK5xVKlBMPFidXBHMecoNFxTg-BWVORwOvWcV3LtXZSNHEfzr9qbYvQ8dy39gbnVedHjTPvtD1RRCn_mhIbW9AGIh0AI9-vbUoqopmMoYjkJ9pzCq8yfKOQUT5dRvG4ISjgSriJrymBRxgOV0ynIjThkmgjkIR3diWIlDd8z7zLu-qvqRxy_MbzQkhDW7fVuakpfUGgd3h-JiC2CNr3IY600I" alt="SRMMUN Official Crest" class="h-9 w-9 object-contain">
+          </div>
+          <div class="flex flex-col">
+            <span data-design-text-token="title-md" class="font-headline text-title-md text-pure-white">SRMMUN</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-antique-gold">SRMIST Delhi-NCR</span>
+          </div>
+        </a>
+
+        <div class="flex items-center gap-gutter-sm">
+          <a href="../srmmun-register-mobile/SrmmunRegisterMobile.html" class="px-3 py-1.5 bg-antique-gold text-midnight-navy rounded-sm font-label text-label-sm uppercase">
+            Register
+          </a>
+          <button id="mobile-menu-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false" class="w-10 h-10 border border-antique-gold/60 text-pure-white rounded-sm flex items-center justify-center">
+            <span class="material-symbols-outlined" aria-hidden="true">menu</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Animated Mobile Menu Drawer -->
+      <nav id="mobile-menu-drawer" aria-label="Mobile Navigation" class="hidden bg-midnight-navy border-t border-antique-gold/30 px-gutter-md py-gutter-lg flex-col gap-gutter-md">
+        <a href="#hero" class="font-label text-label-lg uppercase text-antique-gold py-1 border-b border-antique-gold/20">Home</a>
+        <a href="../srmmun-about-mobile/SrmmunAboutMobile.html" class="font-label text-label-lg uppercase text-ice-blue py-1 border-b border-antique-gold/20">About</a>
+        <a href="../srmmun-committees-mobile/SrmmunCommitteesMobile.html" class="font-label text-label-lg uppercase text-ice-blue py-1 border-b border-antique-gold/20">Committees</a>
+        <a href="../srmmun-schedule-mobile/SrmmunScheduleMobile.html" class="font-label text-label-lg uppercase text-ice-blue py-1 border-b border-antique-gold/20">Schedule</a>
+        <a href="../srmmun-about-mobile/SrmmunAboutMobile.html" class="font-label text-label-lg uppercase text-ice-blue py-1 border-b border-antique-gold/20">Secretariat</a>
+        <a href="../srmmun-sponsors-mobile/SrmmunSponsorsMobile.html" class="font-label text-label-lg uppercase text-ice-blue py-1 border-b border-antique-gold/20">Sponsors</a>
+        <a href="../srmmun-contact-mobile/SrmmunContactMobile.html" class="font-label text-label-lg uppercase text-ice-blue py-1 border-b border-antique-gold/20">Contact</a>
+        <a href="../srmmun-dashboard-mobile/SrmmunDashboardMobile.html" class="font-label text-label-md uppercase text-antique-gold pt-gutter-sm">Delegate Portal (/dashboard)</a>
+      </nav>
+    </header>
+
+    <main class="flex-1">
+
+      <!-- Mobile Cinematic Hero -->
+      <section id="hero" class="relative bg-midnight-navy text-pure-white border-b border-antique-gold/50">
+        <div class="absolute inset-0">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrBilB0CMUzablxc1X0TJi_fsQYFemVXNh8rNa1IU-_vcZ-PkorttLXvmHv_qqkGPfhAa1ucK3pQDO5dq9bbFdZTp_j5g8a_Q7JBvDl6kro5bhUMmMKqoyqPwriYfZAHYW9topADA8GWeN_KS3qKmeu3JAA7L316UVVZjtbXjBkXg8F2RBd2KzyWjQTPluzkccrvRShObLzukRF0Dh1qb9Xs9ctMCt8kVi1XVhM25Lz4IMeDCcp9" alt="SRMMUN Assembly Hall" class="w-full h-full object-cover hero-bg-img">
+          <div class="absolute inset-0 bg-midnight-navy/85"></div>
+        </div>
+        <div class="relative z-10 px-gutter-md py-section flex flex-col gap-gutter-md">
+          <div class="flex items-center gap-gutter-sm hero-stagger">
+            <div class="bg-pure-white p-1.5 rounded-sm shrink-0">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDP7EZpdEpKpYOkOuXULZ7JaFmpyQ9m4bIK5xVKlBMPFidXBHMecoNFxTg-BWVORwOvWcV3LtXZSNHEfzr9qbYvQ8dy39gbnVedHjTPvtD1RRCn_mhIbW9AGIh0AI9-vbUoqopmMoYjkJ9pzCq8yfKOQUT5dRvG4ISjgSriJrymBRxgOV0ynIjThkmgjkIR3diWIlDd8z7zLu-qvqRxy_MbzQkhDW7fVuakpfUGgd3h-JiC2CNr3IY600I" alt="SRMMUN Official Crest" class="w-12 h-12 object-contain">
+            </div>
+            <div class="flex flex-col">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-antique-gold">Inaugural Edition • [Year Placeholder]</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-ice-blue">[Conference Dates Placeholder]</span>
+            </div>
+          </div>
+
+          <h1 data-design-text-token="display-lg-mobile" class="font-display text-display-lg-mobile text-pure-white uppercase text-balance">
+            Where Diplomacy Meets Ideas.
+          </h1>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-ice-blue text-pretty">
+            An Initiative by SRMIST Delhi-NCR • [Venue Placeholder].
+          </p>
+
+          <div class="flex flex-col gap-gutter-sm pt-gutter-xs">
+            <a href="../srmmun-register-mobile/SrmmunRegisterMobile.html" class="w-full py-3.5 px-gutter-md bg-antique-gold text-midnight-navy rounded-sm font-label text-label-lg uppercase text-center">
+              Register as a Delegate
+            </a>
+            <a href="#committees" class="w-full py-3 px-gutter-md bg-transparent text-pure-white border border-antique-gold rounded-sm font-label text-label-lg uppercase text-center">
+              Explore Committees
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- 01 / About SRMMUN -->
+      <section id="about" class="px-gutter-md py-gutter-xl border-b border-border-hairline flex flex-col gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm">
+          <span data-design-text-token="headline-lg-mobile" class="font-display text-headline-lg-mobile text-navy-70">01</span>
+          <span class="h-px w-8 bg-antique-gold" aria-hidden="true"></span>
+          <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-navy-70">About SRMMUN</span>
+        </div>
+        <h2 data-design-text-token="display-md-mobile" class="font-headline text-display-md-mobile text-midnight-navy">
+          A Forum Built for Deliberate Statesmanship.
+        </h2>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">
+          [Editorial Overview Placeholder] Hosted under SRMIST Delhi-NCR, SRMMUN convenes student diplomats across structured United Nations councils to examine global governance challenges.
+        </p>
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrB68xyGtLfg16Rdj9QG8Ie97SqSVGRe6jC_OQboiW6Yb9nBGIRkLZAK8O8MqLk54B-ioMF08M4CRy2v5t-Aar1j1exoSl3G_5-BMN8qGtWnm5LdVwbpwMOsK9QK_LNZlo_jwNoRyAiDW_ZvLwPWT4H3jViydgrA88AgM62BSxX-AsP7bKJuv1xLu5FOGNOpA4GWIMgpQPpz7w2XfYbUmTmVlyJOQSOhZEGvx2ts6rQ8buO-VTY2NL08gQ" alt="Diplomatic gavel and dossier" class="w-full h-56 object-cover border border-border-hairline rounded-sm">
+      </section>
+
+      <!-- 03 / Mobile Touch-Friendly Committee Explorer -->
+      <section id="committees" class="px-gutter-md py-gutter-xl bg-midnight-navy text-pure-white border-b border-antique-gold/40 flex flex-col gap-gutter-lg">
+        <div class="flex flex-col gap-gutter-xs">
+          <div class="flex items-center gap-gutter-sm">
+            <span data-design-text-token="headline-lg-mobile" class="font-display text-headline-lg-mobile text-antique-gold">03</span>
+            <span class="h-px w-8 bg-antique-gold" aria-hidden="true"></span>
+            <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-antique-gold">Committee Explorer</span>
+          </div>
+          <h2 data-design-text-token="display-md-mobile" class="font-headline text-display-md-mobile text-pure-white">Councils &amp; Assemblies</h2>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-ice-blue">Tap a council to update the briefing preview below.</p>
+        </div>
+
+        <div class="border border-antique-gold/50 bg-navy-80 p-gutter-sm rounded-sm flex flex-col gap-gutter-sm">
+          <img id="m-preview-img" src="https://lh3.googleusercontent.com/aida/ALJJyrD4Ogir_J57CuSql1iIMp-ocjXuW2Lu9Gru9AbXe5AZh2raNl8eqFHcLZqbefabpePLOltUCVTGVQPF5j-ARAfAijbC6APHVC2FBTL9JpcIe0caNYpRCQmkGQcqtHrYUx6LzN94gPBqntgbRFuRJxCch5oJed8NcCWtSlRhxona2qSu72B9mKnVnrLa1v-TovTTgDiP_7p7CWxM6JspHXQl01Ss1_VNBAFT9r9iVCFmcyTIGdZi8dFyJZRoXA" alt="Committee preview" class="w-full h-44 object-cover">
+          <p id="m-preview-agenda" data-design-text-token="body-md" class="font-body text-body-md text-pure-white">[Agenda Placeholder: International Peace &amp; Security]</p>
+        </div>
+
+        <div class="divide-y divide-antique-gold/25 border-y border-antique-gold/25">
+          <button type="button" data-preview="../../images/committee_session_1.jpg" data-agenda="[Agenda Placeholder: International Peace &amp; Security]" class="m-committee-row w-full text-left py-gutter-md flex items-center justify-between gap-gutter-sm">
+            <div>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-antique-gold">01</span>
+              <h3 data-design-text-token="title-lg" class="font-headline text-title-lg text-pure-white">[Committee 01 Placeholder]</h3>
+            </div>
+            <span class="material-symbols-outlined text-antique-gold" aria-hidden="true">touch_app</span>
+          </button>
+          <button type="button" data-preview="../../images/committee_session_2.jpg" data-agenda="[Agenda Placeholder: Global Economic &amp; Social Policy]" class="m-committee-row w-full text-left py-gutter-md flex items-center justify-between gap-gutter-sm">
+            <div>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-antique-gold">02</span>
+              <h3 data-design-text-token="title-lg" class="font-headline text-title-lg text-pure-white">[Committee 02 Placeholder]</h3>
+            </div>
+            <span class="material-symbols-outlined text-antique-gold" aria-hidden="true">touch_app</span>
+          </button>
+          <button type="button" data-preview="../../images/about_diplomacy.jpg" data-agenda="[Agenda Placeholder: Human Rights &amp; Humanitarian Law]" class="m-committee-row w-full text-left py-gutter-md flex items-center justify-between gap-gutter-sm">
+            <div>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-antique-gold">03</span>
+              <h3 data-design-text-token="title-lg" class="font-headline text-title-lg text-pure-white">[Committee 03 Placeholder]</h3>
+            </div>
+            <span class="material-symbols-outlined text-antique-gold" aria-hidden="true">touch_app</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- 06 / Mobile Schedule Preview -->
+      <section id="schedule" class="px-gutter-md py-gutter-xl bg-pure-white border-b border-border-hairline flex flex-col gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm">
+          <span data-design-text-token="headline-lg-mobile" class="font-display text-headline-lg-mobile text-navy-70">06</span>
+          <span class="h-px w-8 bg-antique-gold" aria-hidden="true"></span>
+          <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-navy-70">Schedule Preview</span>
+        </div>
+        <div class="divide-y divide-border-hairline border-y border-border-hairline">
+          <div class="py-gutter-sm flex flex-col gap-1">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-navy-70 tabular-nums">[Day 01 • 08:30 – 10:00]</span>
+            <span data-design-text-token="title-md" class="font-title text-title-md text-midnight-navy">Delegate Check-In &amp; Opening Ceremony</span>
+          </div>
+          <div class="py-gutter-sm flex flex-col gap-1">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-navy-70 tabular-nums">[Day 02 • 09:30 – 17:30]</span>
+            <span data-design-text-token="title-md" class="font-title text-title-md text-midnight-navy">Council Sessions &amp; Working Papers</span>
+          </div>
+          <div class="py-gutter-sm flex flex-col gap-1">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-navy-70 tabular-nums">[Day 03 • 15:00 – 17:00]</span>
+            <span data-design-text-token="title-md" class="font-title text-title-md text-midnight-navy">Resolution Voting &amp; Valedictory</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 10 / Mobile Registration CTA -->
+      <section id="register-cta" class="px-gutter-md py-section bg-midnight-navy text-pure-white text-center flex flex-col items-center gap-gutter-md">
+        <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-antique-gold">Delegate Applications</span>
+        <h2 data-design-text-token="display-md-mobile" class="font-headline text-display-md-mobile text-pure-white">Reserve Your Seat in the Assembly.</h2>
+        <a href="#register" class="w-full py-3.5 px-gutter-md bg-antique-gold text-midnight-navy rounded-sm font-label text-label-lg uppercase">
+          Begin Delegate Registration
+        </a>
+      </section>
+
+    </main>
+
+    <footer id="contact" class="bg-midnight-navy text-ice-blue border-t border-antique-gold/40 px-gutter-md py-gutter-xl flex flex-col gap-gutter-md">
+      <div class="flex items-center gap-gutter-sm">
+        <div class="bg-pure-white p-1 rounded-sm shrink-0">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrDP7EZpdEpKpYOkOuXULZ7JaFmpyQ9m4bIK5xVKlBMPFidXBHMecoNFxTg-BWVORwOvWcV3LtXZSNHEfzr9qbYvQ8dy39gbnVedHjTPvtD1RRCn_mhIbW9AGIh0AI9-vbUoqopmMoYjkJ9pzCq8yfKOQUT5dRvG4ISjgSriJrymBRxgOV0ynIjThkmgjkIR3diWIlDd8z7zLu-qvqRxy_MbzQkhDW7fVuakpfUGgd3h-JiC2CNr3IY600I" alt="SRMMUN Official Crest" class="h-10 w-10 object-contain">
+        </div>
+        <div>
+          <p data-design-text-token="title-md" class="font-headline text-title-md text-pure-white">SRMMUN</p>
+          <p data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-antique-gold">An Initiative by SRMIST Delhi-NCR</p>
+        </div>
+      </div>
+      <div class="flex flex-wrap gap-gutter-md text-body-md">
+        <a href="#participant-login" class="text-ice-blue hover:text-pure-white">Delegate Login</a>
+        <a href="#admin-login" class="text-ice-blue hover:text-pure-white">Staff Portal</a>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      var prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var hasAnime = typeof anime === 'function';
+      var easeEditorial = 'cubicBezier(0.22, 1, 0.36, 1)';
+
+      if (!prefersReduced && hasAnime) {
+        var heroH1 = document.querySelector('#hero h1');
+        if (heroH1) {
+          var rawText = heroH1.textContent.trim();
+          heroH1.setAttribute('aria-label', rawText);
+          heroH1.innerHTML = rawText.split(/\s+/).map(function (w) {
+            return '<span class="hero-word inline-block" aria-hidden="true">' + w + '</span>';
+          }).join(' ');
+          anime({
+            targets: '#hero h1 .hero-word',
+            translateY: [18, 0],
+            opacity: [0.25, 1],
+            duration: 650,
+            delay: anime.stagger(80, { start: 100 }),
+            easing: easeEditorial
+          });
+        }
+
+        anime({
+          targets: '.hero-bg-img',
+          scale: [1.06, 1],
+          duration: 850,
+          easing: easeEditorial
+        });
+        anime({
+          targets: '.hero-stagger',
+          translateY: [14, 0],
+          opacity: [0.45, 1],
+          duration: 600,
+          easing: easeEditorial
+        });
+
+        if ('IntersectionObserver' in window) {
+          var mobileIo = new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry) {
+              var sec = entry.target;
+              if (!entry.isIntersecting || sec.dataset.animated === '1') return;
+              sec.dataset.animated = '1';
+
+              var headings = sec.querySelectorAll('h2, h3');
+              if (headings.length) {
+                anime({
+                  targets: headings,
+                  translateY: [18, 0],
+                  opacity: [0.35, 1],
+                  duration: 620,
+                  delay: anime.stagger(75),
+                  easing: easeEditorial
+                });
+              }
+
+              var paragraphs = sec.querySelectorAll('p');
+              if (paragraphs.length) {
+                anime({
+                  targets: paragraphs,
+                  translateY: [14, 0],
+                  opacity: [0.45, 1],
+                  duration: 560,
+                  delay: anime.stagger(80, { start: 80 }),
+                  easing: easeEditorial
+                });
+              }
+
+              var imgs = sec.querySelectorAll('img');
+              if (imgs.length) {
+                anime({
+                  targets: imgs,
+                  clipPath: ['inset(8% 0% 8% 0%)', 'inset(0% 0% 0% 0%)'],
+                  scale: [1.04, 1],
+                  duration: 750,
+                  easing: easeEditorial
+                });
+              }
+
+              var numEl = sec.querySelector('span.font-display');
+              if (numEl) {
+                var targetNum = parseInt(numEl.textContent.trim(), 10);
+                if (!isNaN(targetNum) && targetNum > 0) {
+                  var counter = { val: 0 };
+                  anime({
+                    targets: counter,
+                    val: targetNum,
+                    round: 1,
+                    duration: 550,
+                    easing: easeEditorial,
+                    update: function () {
+                      numEl.textContent = (counter.val < 10 ? '0' : '') + counter.val;
+                    }
+                  });
+                }
+              }
+
+              mobileIo.unobserve(sec);
+            });
+          }, { threshold: 0.14 });
+
+          document.querySelectorAll('main > section:not(#hero)').forEach(function (sec) {
+            mobileIo.observe(sec);
+          });
+        }
+      }
+
+      var toggle = document.getElementById('mobile-menu-toggle');
+      var drawer = document.getElementById('mobile-menu-drawer');
+      if (toggle && drawer) {
+        toggle.addEventListener('click', function () {
+          var isHidden = drawer.classList.contains('hidden');
+          if (isHidden) {
+            drawer.classList.remove('hidden');
+            drawer.classList.add('flex');
+            toggle.setAttribute('aria-expanded', 'true');
+            if (!prefersReduced && hasAnime) {
+              anime({ targets: drawer, opacity: [0, 1], translateY: [-8, 0], duration: 300, easing: easeEditorial });
+            }
+          } else {
+            drawer.classList.add('hidden');
+            drawer.classList.remove('flex');
+            toggle.setAttribute('aria-expanded', 'false');
+          }
+        });
+      }
+
+      var mImg = document.getElementById('m-preview-img');
+      var mAgenda = document.getElementById('m-preview-agenda');
+      document.querySelectorAll('.m-committee-row').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          if (mImg) {
+            mImg.src = btn.getAttribute('data-preview') || '';
+            if (!prefersReduced && hasAnime) {
+              anime({ targets: mImg, opacity: [0.55, 1], scale: [1.03, 1], duration: 500, easing: easeEditorial });
+            }
+          }
+          if (mAgenda) mAgenda.textContent = btn.getAttribute('data-agenda') || '';
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

@@ -1,0 +1,912 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SRMMUN — Where Diplomacy Meets Ideas | SRMIST Delhi-NCR</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'midnight-navy': '#071D33',
+        'antique-gold': '#C5A052',
+        'warm-ivory': '#F7F5EF',
+        'ice-blue': '#DCEBF1',
+        'deep-charcoal': '#202A35',
+        'slate-grey': '#737C86',
+        'pure-white': '#FFFFFF',
+        'navy-80': '#1E3248',
+        'navy-70': '#354860',
+        'gold-tint': '#FFEFD5',
+        'slate-accessible': '#565F69',
+        'border-hairline': '#D6D2C8',
+        'success': '#1B5E3A',
+        'on-success': '#FFFFFF',
+        'warning': '#8A5A00',
+        'on-warning': '#FFFFFF',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'light-primary': '#071D33',
+        'light-on-primary': '#FFFFFF',
+        'light-secondary': '#C5A052',
+        'light-on-secondary': '#071D33',
+        'light-tertiary': '#DCEBF1',
+        'light-on-tertiary': '#071D33',
+        'light-surface': '#F7F5EF',
+        'light-on-surface': '#202A35',
+        'light-surface-variant': '#DCEBF1',
+        'light-on-surface-variant': '#354860',
+        'light-surface-card': '#FFFFFF',
+        'light-on-surface-card': '#202A35',
+        'light-outline': '#C5A052',
+        'light-outline-variant': '#D6D2C8',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '2px',
+        'DEFAULT': '4px',
+        'md': '6px',
+        'lg': '8px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'section-lg': '96px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Cormorant Garamond"', 'sans-serif'],
+        'headline': ['"Cormorant Garamond"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['64px', { lineHeight: '68px', letterSpacing: '-1.2px', fontWeight: '500' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-md': ['48px', { lineHeight: '54px', letterSpacing: '-0.8px', fontWeight: '500' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-md': ['28px', { lineHeight: '34px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.1px', fontWeight: '500' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '1.2px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.8px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.6px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '180ms',
+        'surface-enter': '420ms',
+        'hero-reveal': '650ms',
+        'menu-expand': '320ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'hero-reveal': '80ms',
+        'menu-expand': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'surface-enter': 'cubic-bezier(0.16, 1, 0.3, 1)',
+        'hero-reveal': 'cubic-bezier(0.16, 1, 0.3, 1)',
+        'menu-expand': 'cubic-bezier(0.22, 1, 0.36, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.2/anime.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    html { scroll-behavior: smooth; scroll-snap-type: y proximity; }
+    main > section { scroll-snap-align: start; scroll-margin-top: 80px; }
+    .editorial-nav-link { position: relative; padding-bottom: 4px; }
+    .editorial-nav-link::after { content: ''; position: absolute; left: 0; bottom: 0; width: 100%; height: 1px; background-color: #C5A052; transform: scaleX(0); transform-origin: left; transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1); }
+    .editorial-nav-link:hover::after, .editorial-nav-link.is-active::after { transform: scaleX(1); }
+    [data-component-type="button"] { transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1), background-color 180ms cubic-bezier(0.22, 1, 0.36, 1), border-color 180ms cubic-bezier(0.22, 1, 0.36, 1); }
+    [data-component-type="button"]:active { transform: scale(0.98); }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; scroll-snap-type: none; }
+      .editorial-nav-link::after, [data-component-type="button"] { transition: none; }
+    }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased selection:bg-antique-gold selection:text-midnight-navy">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Global Public Navigation -->
+    <header class="sticky top-0 z-40 bg-midnight-navy text-pure-white border-b border-antique-gold/40">
+      <div class="max-w-[1360px] mx-auto px-gutter-lg h-20 flex items-center justify-between gap-gutter-lg">
+        <a href="#hero" class="flex items-center gap-gutter-md shrink-0 group">
+          <div class="bg-pure-white p-1 rounded-sm shrink-0">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDP7EZpdEpKpYOkOuXULZ7JaFmpyQ9m4bIK5xVKlBMPFidXBHMecoNFxTg-BWVORwOvWcV3LtXZSNHEfzr9qbYvQ8dy39gbnVedHjTPvtD1RRCn_mhIbW9AGIh0AI9-vbUoqopmMoYjkJ9pzCq8yfKOQUT5dRvG4ISjgSriJrymBRxgOV0ynIjThkmgjkIR3diWIlDd8z7zLu-qvqRxy_MbzQkhDW7fVuakpfUGgd3h-JiC2CNr3IY600I" alt="SRMMUN Official Crest" class="h-11 w-11 object-contain">
+          </div>
+          <div class="flex flex-col">
+            <span data-design-text-token="title-lg" class="font-headline text-title-lg text-pure-white tracking-wide">SRMMUN</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-antique-gold">SRMIST Delhi-NCR</span>
+          </div>
+        </a>
+
+        <nav aria-label="Primary Navigation" class="hidden lg:flex items-center gap-gutter-lg">
+          <a href="#hero" data-design-text-token="label-md" class="editorial-nav-link is-active font-label text-label-md uppercase text-antique-gold">Home</a>
+          <a href="../srmmun-about-desktop/SrmmunAboutDesktop.html" data-design-text-token="label-md" class="editorial-nav-link font-label text-label-md uppercase text-ice-blue hover:text-antique-gold transition-colors duration-state-change">About</a>
+          <a href="../srmmun-committees-desktop/SrmmunCommitteesDesktop.html" data-design-text-token="label-md" class="editorial-nav-link font-label text-label-md uppercase text-ice-blue hover:text-antique-gold transition-colors duration-state-change">Committees</a>
+          <a href="../srmmun-schedule-desktop/SrmmunScheduleDesktop.html" data-design-text-token="label-md" class="editorial-nav-link font-label text-label-md uppercase text-ice-blue hover:text-antique-gold transition-colors duration-state-change">Schedule</a>
+          <a href="../srmmun-about-desktop/SrmmunAboutDesktop.html#secretariat-grid" data-design-text-token="label-md" class="editorial-nav-link font-label text-label-md uppercase text-ice-blue hover:text-antique-gold transition-colors duration-state-change">Secretariat</a>
+          <a href="../srmmun-sponsors-desktop/SrmmunSponsorsDesktop.html" data-design-text-token="label-md" class="editorial-nav-link font-label text-label-md uppercase text-ice-blue hover:text-antique-gold transition-colors duration-state-change">Sponsors</a>
+          <a href="../srmmun-contact-desktop/SrmmunContactDesktop.html" data-design-text-token="label-md" class="editorial-nav-link font-label text-label-md uppercase text-ice-blue hover:text-antique-gold transition-colors duration-state-change">Contact</a>
+        </nav>
+
+        <div class="flex items-center gap-gutter-md shrink-0">
+          <a href="../srmmun-dashboard-desktop/SrmmunDashboardDesktop.html" data-design-text-token="label-md" class="hidden xl:inline-flex font-label text-label-md uppercase text-ice-blue hover:text-antique-gold transition-colors duration-state-change">
+            Delegate Login
+          </a>
+          <a href="../srmmun-register-desktop/SrmmunRegisterDesktop.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-2.5 bg-antique-gold text-midnight-navy border border-antique-gold rounded-sm hover:bg-gold-tint transition-colors duration-state-change">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg uppercase">Register Now</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1">
+
+      <!-- Cinematic Photography-First Hero -->
+      <section id="hero" class="relative bg-midnight-navy text-pure-white overflow-hidden border-b border-antique-gold/50">
+        <div class="absolute inset-0">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrBilB0CMUzablxc1X0TJi_fsQYFemVXNh8rNa1IU-_vcZ-PkorttLXvmHv_qqkGPfhAa1ucK3pQDO5dq9bbFdZTp_j5g8a_Q7JBvDl6kro5bhUMmMKqoyqPwriYfZAHYW9topADA8GWeN_KS3qKmeu3JAA7L316UVVZjtbXjBkXg8F2RBd2KzyWjQTPluzkccrvRShObLzukRF0Dh1qb9Xs9ctMCt8kVi1XVhM25Lz4IMeDCcp9" alt="Delegates seated in the SRMMUN diplomatic assembly hall" class="w-full h-full object-cover object-center hero-bg-img">
+          <div class="absolute inset-0 bg-midnight-navy/80"></div>
+        </div>
+
+        <div class="relative z-10 max-w-[1360px] mx-auto px-gutter-lg py-section-lg grid grid-cols-12 gap-gutter-xl items-end">
+          <div class="col-span-12 lg:col-span-8 flex flex-col gap-gutter-lg">
+            <div class="flex flex-wrap items-center gap-gutter-md hero-stagger">
+              <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-antique-gold border border-antique-gold/60 px-3 py-1 rounded-sm">
+                Inaugural Edition • [Year Placeholder]
+              </span>
+              <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-ice-blue">
+                [Conference Dates Placeholder]
+              </span>
+              <span class="text-antique-gold" aria-hidden="true">•</span>
+              <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-ice-blue">
+                SRMIST Delhi-NCR • [Venue Placeholder]
+              </span>
+            </div>
+
+            <h1 data-design-text-token="display-lg" class="font-display text-display-lg text-pure-white text-balance uppercase hero-stagger">
+              Where Diplomacy Meets Ideas.
+            </h1>
+
+            <p data-design-text-token="body-lg" class="font-body text-body-lg text-ice-blue max-w-prose text-pretty hero-stagger">
+              SRMMUN — An Initiative by SRMIST Delhi-NCR. An academic assembly dedicated to multilateral negotiation, rigorous policy research, and international diplomacy.
+            </p>
+
+            <div class="flex flex-wrap items-center gap-gutter-md pt-gutter-sm hero-stagger">
+              <a href="../srmmun-register-desktop/SrmmunRegisterDesktop.html" data-component-id="button-primary-lg" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-3.5 bg-antique-gold text-midnight-navy border border-antique-gold rounded-sm hover:bg-gold-tint transition-colors duration-state-change">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg uppercase">Register as a Delegate</span>
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+              </a>
+              <a href="#committees" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-3.5 bg-transparent text-pure-white border border-antique-gold rounded-sm hover:bg-navy-80 transition-colors duration-state-change">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg uppercase">Explore Committees</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="col-span-12 lg:col-span-4 flex flex-col items-end justify-end gap-gutter-lg">
+            <div class="bg-pure-white p-gutter-lg rounded-sm border border-antique-gold flex flex-col items-center text-center gap-gutter-sm max-w-[260px] hero-stagger">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDP7EZpdEpKpYOkOuXULZ7JaFmpyQ9m4bIK5xVKlBMPFidXBHMecoNFxTg-BWVORwOvWcV3LtXZSNHEfzr9qbYvQ8dy39gbnVedHjTPvtD1RRCn_mhIbW9AGIh0AI9-vbUoqopmMoYjkJ9pzCq8yfKOQUT5dRvG4ISjgSriJrymBRxgOV0ynIjThkmgjkIR3diWIlDd8z7zLu-qvqRxy_MbzQkhDW7fVuakpfUGgd3h-JiC2CNr3IY600I" alt="Official SRMMUN Logo" class="w-32 h-32 object-contain">
+              <div class="border-t border-border-hairline pt-gutter-sm w-full">
+                <p data-design-text-token="label-md" class="font-label text-label-md uppercase text-midnight-navy">Official Conference Crest</p>
+                <p data-design-text-token="label-md" class="font-body text-label-md text-slate-accessible">SRMIST Delhi-NCR</p>
+              </div>
+            </div>
+            <a href="#about" class="inline-flex items-center gap-2 font-label text-label-sm uppercase text-antique-gold/90 hover:text-antique-gold">
+              <span>Scroll to Explore</span>
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">south</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- 01 / About SRMMUN -->
+      <section id="about" class="py-section-lg border-b border-border-hairline">
+        <div class="max-w-[1360px] mx-auto px-gutter-lg grid grid-cols-12 gap-gutter-xl items-center">
+          <div class="col-span-12 lg:col-span-5 flex flex-col gap-gutter-md">
+            <div class="flex items-center gap-gutter-md">
+              <span data-design-text-token="headline-lg" class="font-display text-headline-lg text-navy-70">01</span>
+              <span class="h-px w-12 bg-antique-gold" aria-hidden="true"></span>
+              <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-navy-70">About SRMMUN</span>
+            </div>
+            <h2 data-design-text-token="display-md" class="font-headline text-display-md text-midnight-navy text-balance">
+              A Forum Built for Deliberate Statesmanship.
+            </h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface max-w-prose text-pretty">
+              [Editorial Overview Placeholder] Hosted under the aegis of SRMIST Delhi-NCR, SRMMUN convenes student diplomats across structured United Nations councils and specialized crisis bodies to examine global governance challenges.
+            </p>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant max-w-prose text-pretty">
+              [Conference Mandate Placeholder] Every session prioritizes substantive parliamentary procedure, evidence-backed position papers, and constructive multilateral consensus.
+            </p>
+            <div class="pt-gutter-sm">
+              <a href="#overview" class="inline-flex items-center gap-gutter-sm font-label text-label-lg uppercase text-midnight-navy border-b border-antique-gold pb-1 hover:text-navy-70 transition-colors">
+                <span data-design-text-token="label-lg">Read Conference Mandate</span>
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">north_east</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="col-span-12 lg:col-span-7">
+            <figure class="border border-antique-gold/60 p-gutter-sm bg-pure-white rounded-sm">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrB68xyGtLfg16Rdj9QG8Ie97SqSVGRe6jC_OQboiW6Yb9nBGIRkLZAK8O8MqLk54B-ioMF08M4CRy2v5t-Aar1j1exoSl3G_5-BMN8qGtWnm5LdVwbpwMOsK9QK_LNZlo_jwNoRyAiDW_ZvLwPWT4H3jViydgrA88AgM62BSxX-AsP7bKJuv1xLu5FOGNOpA4GWIMgpQPpz7w2XfYbUmTmVlyJOQSOhZEGvx2ts6rQ8buO-VTY2NL08gQ" alt="Diplomatic gavel, conference dossier, and fountain pen on committee desk" class="w-full h-[440px] object-cover rounded-none">
+              <figcaption class="pt-gutter-sm flex items-center justify-between text-slate-accessible">
+                <span data-design-text-token="label-md" class="font-label text-label-md uppercase">Parliamentary Procedure &amp; Documentation</span>
+                <span data-design-text-token="label-md" class="font-label text-label-md">[Edition Placeholder]</span>
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <!-- 02 / Conference Overview & Highlights -->
+      <section id="overview" class="py-section bg-ice-blue/40 border-b border-border-hairline">
+        <div class="max-w-[1360px] mx-auto px-gutter-lg">
+          <div class="grid grid-cols-12 gap-gutter-lg mb-gutter-xl items-end">
+            <div class="col-span-12 lg:col-span-6 flex items-center gap-gutter-md">
+              <span data-design-text-token="headline-lg" class="font-display text-headline-lg text-navy-70">02</span>
+              <span class="h-px w-12 bg-antique-gold" aria-hidden="true"></span>
+              <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-navy-70">Conference Overview &amp; Highlights</span>
+            </div>
+            <div class="col-span-12 lg:col-span-6">
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface max-w-prose">
+                All official delegate counts, committee capacities, and award tiers remain editable placeholders until confirmed by the Secretariat.
+              </p>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
+            <article class="bg-pure-white border border-border-hairline p-gutter-xl rounded-sm flex flex-col justify-between gap-gutter-lg">
+              <div class="flex flex-col gap-gutter-sm">
+                <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-navy-70">Pillar I</span>
+                <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-midnight-navy">[Councils &amp; Agendas Placeholder]</h3>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Structured United Nations organs and regional blocs with curated background guides.</p>
+              </div>
+              <div class="border-t border-border-hairline pt-gutter-md flex items-baseline justify-between">
+                <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-slate-accessible">Format</span>
+                <span data-design-text-token="title-md" class="font-title text-title-md text-midnight-navy">Individual Delegate</span>
+              </div>
+            </article>
+
+            <article class="bg-pure-white border border-border-hairline p-gutter-xl rounded-sm flex flex-col justify-between gap-gutter-lg">
+              <div class="flex flex-col gap-gutter-sm">
+                <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-navy-70">Pillar II</span>
+                <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-midnight-navy">[Executive Board Placeholder]</h3>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Experienced chairpersons guiding substantive debate, drafting, and formal evaluation.</p>
+              </div>
+              <div class="border-t border-border-hairline pt-gutter-md flex items-baseline justify-between">
+                <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-slate-accessible">Duration</span>
+                <span data-design-text-token="title-md" class="font-title text-title-md text-midnight-navy">[Days Placeholder]</span>
+              </div>
+            </article>
+
+            <article class="bg-pure-white border border-border-hairline p-gutter-xl rounded-sm flex flex-col justify-between gap-gutter-lg">
+              <div class="flex flex-col gap-gutter-sm">
+                <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-navy-70">Pillar III</span>
+                <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-midnight-navy">[Diplomatic Recognition Placeholder]</h3>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Official delegate credentials, verified check-in, and formal conference citations.</p>
+              </div>
+              <div class="border-t border-border-hairline pt-gutter-md flex items-baseline justify-between">
+                <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-slate-accessible">Venue</span>
+                <span data-design-text-token="title-md" class="font-title text-title-md text-midnight-navy">SRMIST Delhi-NCR</span>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 03 / Committee Explorer (Signature Interactive Section) -->
+      <section id="committees" class="py-section-lg bg-midnight-navy text-pure-white border-b border-antique-gold/40">
+        <div class="max-w-[1360px] mx-auto px-gutter-lg">
+          <div class="flex flex-wrap items-end justify-between gap-gutter-lg pb-gutter-xl border-b border-antique-gold/30">
+            <div class="flex flex-col gap-gutter-sm">
+              <div class="flex items-center gap-gutter-md">
+                <span data-design-text-token="headline-lg" class="font-display text-headline-lg text-antique-gold">03</span>
+                <span class="h-px w-12 bg-antique-gold" aria-hidden="true"></span>
+                <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-antique-gold">Committee Explorer</span>
+              </div>
+              <h2 data-design-text-token="display-md" class="font-headline text-display-md text-pure-white">
+                Councils &amp; Assemblies
+              </h2>
+            </div>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-ice-blue max-w-md">
+              Hover any council row to inspect its briefing preview. All committee titles, agendas, and background guides are editable placeholders.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-12 gap-gutter-xl pt-gutter-xl items-start">
+            <!-- Editorial Committee Rows -->
+            <div class="col-span-12 lg:col-span-7 divide-y divide-antique-gold/25 border-b border-antique-gold/25" id="committee-rows">
+              <button type="button" data-preview="../../images/committee_session_1.jpg" data-agenda="[Agenda Placeholder: International Peace &amp; Security Mandate]" data-guide="[Background Guide Link Placeholder]" class="committee-row w-full text-left py-gutter-lg px-gutter-md hover:bg-navy-80 transition-colors flex items-center justify-between gap-gutter-md group">
+                <div class="flex items-baseline gap-gutter-lg">
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg text-antique-gold tabular-nums">01</span>
+                  <div>
+                    <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-pure-white group-hover:text-antique-gold transition-colors">[Committee 01 Placeholder]</h3>
+                    <p data-design-text-token="body-md" class="font-body text-body-md text-ice-blue">[Agenda Topic Placeholder — Editable]</p>
+                  </div>
+                </div>
+                <span class="material-symbols-outlined text-antique-gold" aria-hidden="true">arrow_forward</span>
+              </button>
+
+              <button type="button" data-preview="../../images/committee_session_2.jpg" data-agenda="[Agenda Placeholder: Global Economic &amp; Social Policy]" data-guide="[Background Guide Link Placeholder]" class="committee-row w-full text-left py-gutter-lg px-gutter-md hover:bg-navy-80 transition-colors flex items-center justify-between gap-gutter-md group">
+                <div class="flex items-baseline gap-gutter-lg">
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg text-antique-gold tabular-nums">02</span>
+                  <div>
+                    <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-pure-white group-hover:text-antique-gold transition-colors">[Committee 02 Placeholder]</h3>
+                    <p data-design-text-token="body-md" class="font-body text-body-md text-ice-blue">[Agenda Topic Placeholder — Editable]</p>
+                  </div>
+                </div>
+                <span class="material-symbols-outlined text-antique-gold" aria-hidden="true">arrow_forward</span>
+              </button>
+
+              <button type="button" data-preview="../../images/about_diplomacy.jpg" data-agenda="[Agenda Placeholder: Human Rights &amp; Humanitarian Law]" data-guide="[Background Guide Link Placeholder]" class="committee-row w-full text-left py-gutter-lg px-gutter-md hover:bg-navy-80 transition-colors flex items-center justify-between gap-gutter-md group">
+                <div class="flex items-baseline gap-gutter-lg">
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg text-antique-gold tabular-nums">03</span>
+                  <div>
+                    <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-pure-white group-hover:text-antique-gold transition-colors">[Committee 03 Placeholder]</h3>
+                    <p data-design-text-token="body-md" class="font-body text-body-md text-ice-blue">[Agenda Topic Placeholder — Editable]</p>
+                  </div>
+                </div>
+                <span class="material-symbols-outlined text-antique-gold" aria-hidden="true">arrow_forward</span>
+              </button>
+
+              <button type="button" data-preview="../../images/gallery_negotiation.jpg" data-agenda="[Agenda Placeholder: Specialized Crisis Simulation]" data-guide="[Background Guide Link Placeholder]" class="committee-row w-full text-left py-gutter-lg px-gutter-md hover:bg-navy-80 transition-colors flex items-center justify-between gap-gutter-md group">
+                <div class="flex items-baseline gap-gutter-lg">
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg text-antique-gold tabular-nums">04</span>
+                  <div>
+                    <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-pure-white group-hover:text-antique-gold transition-colors">[Committee 04 Placeholder]</h3>
+                    <p data-design-text-token="body-md" class="font-body text-body-md text-ice-blue">[Agenda Topic Placeholder — Editable]</p>
+                  </div>
+                </div>
+                <span class="material-symbols-outlined text-antique-gold" aria-hidden="true">arrow_forward</span>
+              </button>
+            </div>
+
+            <!-- Dynamic Preview Panel (Sticky on Desktop) -->
+            <div class="col-span-12 lg:col-span-5 lg:sticky lg:top-28">
+              <div class="border border-antique-gold/50 bg-navy-80 p-gutter-md rounded-sm flex flex-col gap-gutter-md">
+                <div class="overflow-hidden">
+                  <img id="committee-preview-img" src="https://lh3.googleusercontent.com/aida/ALJJyrD4Ogir_J57CuSql1iIMp-ocjXuW2Lu9Gru9AbXe5AZh2raNl8eqFHcLZqbefabpePLOltUCVTGVQPF5j-ARAfAijbC6APHVC2FBTL9JpcIe0caNYpRCQmkGQcqtHrYUx6LzN94gPBqntgbRFuRJxCch5oJed8NcCWtSlRhxona2qSu72B9mKnVnrLa1v-TovTTgDiP_7p7CWxM6JspHXQl01Ss1_VNBAFT9r9iVCFmcyTIGdZi8dFyJZRoXA" alt="Selected committee session preview" class="w-full h-72 object-cover">
+                </div>
+                <div class="flex flex-col gap-gutter-xs">
+                  <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-antique-gold">Council Briefing</span>
+                  <p id="committee-preview-agenda" data-design-text-token="body-md" class="font-body text-body-md text-pure-white">[Agenda Placeholder: International Peace &amp; Security Mandate]</p>
+                  <div class="pt-gutter-sm flex items-center justify-between border-t border-antique-gold/25">
+                    <span id="committee-preview-guide" data-design-text-token="label-md" class="font-label text-label-md text-ice-blue">[Background Guide Link Placeholder]</span>
+                    <a href="#register-cta" class="font-label text-label-md uppercase text-antique-gold hover:underline">Apply →</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 04 & 05 / Why Participate & Conference Journey -->
+      <section id="journey" class="py-section-lg border-b border-border-hairline">
+        <div class="max-w-[1360px] mx-auto px-gutter-lg grid grid-cols-12 gap-gutter-xl">
+          <!-- Why Participate -->
+          <div class="col-span-12 lg:col-span-5 flex flex-col gap-gutter-md">
+            <div class="flex items-center gap-gutter-md">
+              <span data-design-text-token="headline-lg" class="font-display text-headline-lg text-navy-70">04</span>
+              <span class="h-px w-12 bg-antique-gold" aria-hidden="true"></span>
+              <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-navy-70">Why Participate</span>
+            </div>
+            <h2 data-design-text-token="display-md" class="font-headline text-display-md text-midnight-navy text-balance">
+              Precision in Debate, Clarity in Procedure.
+            </h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant max-w-prose">
+              SRMMUN offers delegates a structured academic environment to sharpen public speaking, multilateral drafting, and diplomatic negotiation under SRMIST Delhi-NCR.
+            </p>
+            <ul class="flex flex-col gap-gutter-md pt-gutter-sm border-t border-border-hairline">
+              <li class="flex items-start gap-gutter-md">
+                <span class="material-symbols-outlined text-navy-70 mt-0.5" aria-hidden="true">gavel</span>
+                <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">Formal Rules of Procedure modeled on international diplomatic assemblies.</span>
+              </li>
+              <li class="flex items-start gap-gutter-md">
+                <span class="material-symbols-outlined text-navy-70 mt-0.5" aria-hidden="true">verified_user</span>
+                <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">Verified individual delegate registration with opaque QR conference credentials.</span>
+              </li>
+              <li class="flex items-start gap-gutter-md">
+                <span class="material-symbols-outlined text-navy-70 mt-0.5" aria-hidden="true">menu_book</span>
+                <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">Curated committee background guides and pre-conference research dossiers.</span>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Conference Journey -->
+          <div class="col-span-12 lg:col-span-7 flex flex-col gap-gutter-lg">
+            <div class="flex items-center gap-gutter-md">
+              <span data-design-text-token="headline-lg" class="font-display text-headline-lg text-navy-70">05</span>
+              <span class="h-px w-12 bg-antique-gold" aria-hidden="true"></span>
+              <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-navy-70">Delegate Journey</span>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg items-stretch">
+              <div class="bg-pure-white border border-border-hairline p-gutter-lg rounded-sm flex flex-col gap-gutter-sm">
+                <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-navy-70">Step 01</span>
+                <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-midnight-navy">Institution &amp; Council</h3>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Select SRM or Non-SRM delegate track and enter verified academic credentials.</p>
+              </div>
+              <div class="bg-pure-white border border-border-hairline p-gutter-lg rounded-sm flex flex-col gap-gutter-sm">
+                <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-navy-70">Step 02</span>
+                <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-midnight-navy">Email OTP Gate</h3>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Verify your 6-digit email passcode before proceeding to fee settlement.</p>
+              </div>
+              <div class="bg-pure-white border border-border-hairline p-gutter-lg rounded-sm flex flex-col gap-gutter-sm">
+                <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-navy-70">Step 03</span>
+                <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-midnight-navy">Razorpay Settlement</h3>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Complete delegate fee payment in INR via server-verified Razorpay checkout.</p>
+              </div>
+              <div class="bg-pure-white border border-border-hairline p-gutter-lg rounded-sm flex flex-col gap-gutter-sm">
+                <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-navy-70">Step 04</span>
+                <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-midnight-navy">QR Entry Pass</h3>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Access your confirmation, schedule, and opaque QR pass in the Delegate Dashboard.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 06 / Schedule Preview -->
+      <section id="schedule" class="py-section bg-pure-white border-b border-border-hairline">
+        <div class="max-w-[1360px] mx-auto px-gutter-lg">
+          <div class="flex flex-wrap items-end justify-between gap-gutter-lg mb-gutter-xl">
+            <div class="flex flex-col gap-gutter-xs">
+              <div class="flex items-center gap-gutter-md">
+                <span data-design-text-token="headline-lg" class="font-display text-headline-lg text-navy-70">06</span>
+                <span class="h-px w-12 bg-antique-gold" aria-hidden="true"></span>
+                <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-navy-70">Schedule Preview</span>
+              </div>
+              <h2 data-design-text-token="display-md" class="font-headline text-display-md text-midnight-navy">Conference Timetable</h2>
+            </div>
+            <div class="flex items-center gap-gutter-sm" role="tablist" aria-label="Schedule Days">
+              <button type="button" role="tab" aria-selected="true" data-day="day1" class="schedule-tab px-gutter-md py-2 bg-midnight-navy text-pure-white rounded-sm font-label text-label-md uppercase">Day 01</button>
+              <button type="button" role="tab" aria-selected="false" data-day="day2" class="schedule-tab px-gutter-md py-2 bg-light-surface text-midnight-navy border border-border-hairline rounded-sm font-label text-label-md uppercase">Day 02</button>
+              <button type="button" role="tab" aria-selected="false" data-day="day3" class="schedule-tab px-gutter-md py-2 bg-light-surface text-midnight-navy border border-border-hairline rounded-sm font-label text-label-md uppercase">Day 03</button>
+            </div>
+          </div>
+
+          <div id="schedule-day1" class="schedule-panel divide-y divide-border-hairline border-y border-border-hairline">
+            <div class="py-gutter-md grid grid-cols-12 gap-gutter-md items-center">
+              <span data-design-text-token="label-lg" class="col-span-3 font-label text-label-lg text-navy-70 tabular-nums">[08:30 – 10:00]</span>
+              <span data-design-text-token="title-md" class="col-span-5 font-title text-title-md text-midnight-navy">Delegate Check-In &amp; Opening Ceremony</span>
+              <span data-design-text-token="body-md" class="col-span-4 font-body text-body-md text-slate-accessible text-right">[Main Auditorium Placeholder]</span>
+            </div>
+            <div class="py-gutter-md grid grid-cols-12 gap-gutter-md items-center">
+              <span data-design-text-token="label-lg" class="col-span-3 font-label text-label-lg text-navy-70 tabular-nums">[10:30 – 13:30]</span>
+              <span data-design-text-token="title-md" class="col-span-5 font-title text-title-md text-midnight-navy">Committee Session I — Roll Call &amp; Agenda Setting</span>
+              <span data-design-text-token="body-md" class="col-span-4 font-body text-body-md text-slate-accessible text-right">[Council Halls Placeholder]</span>
+            </div>
+            <div class="py-gutter-md grid grid-cols-12 gap-gutter-md items-center">
+              <span data-design-text-token="label-lg" class="col-span-3 font-label text-label-lg text-navy-70 tabular-nums">[14:30 – 17:30]</span>
+              <span data-design-text-token="title-md" class="col-span-5 font-title text-title-md text-midnight-navy">Committee Session II — General Speakers&#39; List</span>
+              <span data-design-text-token="body-md" class="col-span-4 font-body text-body-md text-slate-accessible text-right">[Council Halls Placeholder]</span>
+            </div>
+          </div>
+
+          <div id="schedule-day2" class="schedule-panel hidden divide-y divide-border-hairline border-y border-border-hairline">
+            <div class="py-gutter-md grid grid-cols-12 gap-gutter-md items-center">
+              <span data-design-text-token="label-lg" class="col-span-3 font-label text-label-lg text-navy-70 tabular-nums">[09:30 – 13:00]</span>
+              <span data-design-text-token="title-md" class="col-span-5 font-title text-title-md text-midnight-navy">Committee Session III — Moderated &amp; Unmoderated Caucuses</span>
+              <span data-design-text-token="body-md" class="col-span-4 font-body text-body-md text-slate-accessible text-right">[Council Halls Placeholder]</span>
+            </div>
+            <div class="py-gutter-md grid grid-cols-12 gap-gutter-md items-center">
+              <span data-design-text-token="label-lg" class="col-span-3 font-label text-label-lg text-navy-70 tabular-nums">[14:00 – 17:30]</span>
+              <span data-design-text-token="title-md" class="col-span-5 font-title text-title-md text-midnight-navy">Committee Session IV — Working Paper Drafting</span>
+              <span data-design-text-token="body-md" class="col-span-4 font-body text-body-md text-slate-accessible text-right">[Council Halls Placeholder]</span>
+            </div>
+          </div>
+
+          <div id="schedule-day3" class="schedule-panel hidden divide-y divide-border-hairline border-y border-border-hairline">
+            <div class="py-gutter-md grid grid-cols-12 gap-gutter-md items-center">
+              <span data-design-text-token="label-lg" class="col-span-3 font-label text-label-lg text-navy-70 tabular-nums">[09:30 – 13:30]</span>
+              <span data-design-text-token="title-md" class="col-span-5 font-title text-title-md text-midnight-navy">Committee Session V — Draft Resolution Voting</span>
+              <span data-design-text-token="body-md" class="font-body text-body-md text-slate-accessible col-span-4 text-right">[Council Halls Placeholder]</span>
+            </div>
+            <div class="py-gutter-md grid grid-cols-12 gap-gutter-md items-center">
+              <span data-design-text-token="label-lg" class="col-span-3 font-label text-label-lg text-navy-70 tabular-nums">[15:00 – 17:00]</span>
+              <span data-design-text-token="title-md" class="col-span-5 font-title text-title-md text-midnight-navy">Closing Plenary &amp; Valedictory</span>
+              <span data-design-text-token="body-md" class="col-span-4 font-body text-body-md text-slate-accessible text-right">[Main Auditorium Placeholder]</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 07 & 08 / Secretariat & Sponsors -->
+      <section id="secretariat" class="py-section-lg border-b border-border-hairline">
+        <div class="max-w-[1360px] mx-auto px-gutter-lg grid grid-cols-12 gap-gutter-xl">
+          <div class="col-span-12 lg:col-span-6 flex flex-col gap-gutter-lg">
+            <div class="flex items-center gap-gutter-md">
+              <span data-design-text-token="headline-lg" class="font-display text-headline-lg text-navy-70">07</span>
+              <span class="h-px w-12 bg-antique-gold" aria-hidden="true"></span>
+              <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-navy-70">Secretariat &amp; Organising Team</span>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+              <div class="bg-pure-white border border-border-hairline p-gutter-lg rounded-sm">
+                <p data-design-text-token="label-md" class="font-label text-label-md uppercase text-navy-70">Secretary-General</p>
+                <p data-design-text-token="headline-md" class="font-headline text-headline-md text-midnight-navy mt-1">[Name Placeholder]</p>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-slate-accessible mt-1">SRMIST Delhi-NCR</p>
+              </div>
+              <div class="bg-pure-white border border-border-hairline p-gutter-lg rounded-sm">
+                <p data-design-text-token="label-md" class="font-label text-label-md uppercase text-navy-70">Director-General</p>
+                <p data-design-text-token="headline-md" class="font-headline text-headline-md text-midnight-navy mt-1">[Name Placeholder]</p>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-slate-accessible mt-1">SRMIST Delhi-NCR</p>
+              </div>
+              <div class="bg-pure-white border border-border-hairline p-gutter-lg rounded-sm">
+                <p data-design-text-token="label-md" class="font-label text-label-md uppercase text-navy-70">USG Delegate Affairs</p>
+                <p data-design-text-token="headline-md" class="font-headline text-headline-md text-midnight-navy mt-1">[Name Placeholder]</p>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-slate-accessible mt-1">Registrations &amp; Allocations</p>
+              </div>
+              <div class="bg-pure-white border border-border-hairline p-gutter-lg rounded-sm">
+                <p data-design-text-token="label-md" class="font-label text-label-md uppercase text-navy-70">USG Conference Services</p>
+                <p data-design-text-token="headline-md" class="font-headline text-headline-md text-midnight-navy mt-1">[Name Placeholder]</p>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-slate-accessible mt-1">Logistics &amp; Hospitality</p>
+              </div>
+            </div>
+          </div>
+
+          <div id="sponsors" class="col-span-12 lg:col-span-6 flex flex-col gap-gutter-lg">
+            <div class="flex items-center gap-gutter-md">
+              <span data-design-text-token="headline-lg" class="font-display text-headline-lg text-navy-70">08</span>
+              <span class="h-px w-12 bg-antique-gold" aria-hidden="true"></span>
+              <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-navy-70">Sponsors &amp; Institutional Partners</span>
+            </div>
+            <div class="bg-pure-white border border-border-hairline p-gutter-xl rounded-sm flex flex-col justify-between gap-gutter-lg h-full">
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+                Partner organizations and institutional patrons supporting SRMMUN will appear here once finalized.
+              </p>
+              <div class="grid grid-cols-2 gap-gutter-md">
+                <div class="border border-dashed border-border-hairline p-gutter-lg text-center rounded-sm">
+                  <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-slate-accessible">[Title Partner Slot]</span>
+                </div>
+                <div class="border border-dashed border-border-hairline p-gutter-lg text-center rounded-sm">
+                  <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-slate-accessible">[Knowledge Partner Slot]</span>
+                </div>
+                <div class="border border-dashed border-border-hairline p-gutter-lg text-center rounded-sm">
+                  <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-slate-accessible">[Partner Slot 03]</span>
+                </div>
+                <div class="border border-dashed border-border-hairline p-gutter-lg text-center rounded-sm">
+                  <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-slate-accessible">[Associate Sponsor Slot]</span>
+                </div>
+              </div>
+              <a href="#contact" class="inline-flex items-center gap-gutter-sm font-label text-label-md uppercase text-midnight-navy border-b border-antique-gold pb-1 self-start">
+                <span data-design-text-token="label-md">Request Sponsorship Prospectus</span>
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 09 / Registration CTA -->
+      <section id="register-cta" class="py-section-lg bg-midnight-navy text-pure-white">
+        <div class="max-w-[1360px] mx-auto px-gutter-lg text-center flex flex-col items-center gap-gutter-lg reveal-section">
+          <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-antique-gold">09 / Delegate Applications</span>
+          <h2 data-design-text-token="display-md" class="font-headline text-display-md text-pure-white max-w-3xl text-balance">
+            Reserve Your Seat in the Assembly.
+          </h2>
+          <p data-design-text-token="body-lg" class="font-body text-body-lg text-ice-blue max-w-2xl text-pretty">
+            Individual delegate registration with SRMIST and Non-SRM institutional verification, mandatory Email OTP gate, and Razorpay checkout.
+          </p>
+          <div class="flex flex-wrap items-center justify-center gap-gutter-md pt-gutter-sm">
+            <a href="#register" data-component-id="button-primary-lg" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-3.5 bg-antique-gold text-midnight-navy border border-antique-gold rounded-sm hover:bg-gold-tint transition-colors">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg uppercase">Begin Delegate Registration</span>
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+            </a>
+            <a href="#participant-login" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-3.5 bg-transparent text-pure-white border border-antique-gold/60 rounded-sm hover:bg-navy-80 transition-colors">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg uppercase">Returning Delegate Login</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer id="contact" class="bg-midnight-navy text-ice-blue border-t border-antique-gold/40 py-section">
+      <div class="max-w-[1360px] mx-auto px-gutter-lg grid grid-cols-12 gap-gutter-xl">
+        <div class="col-span-12 lg:col-span-4 flex flex-col gap-gutter-md">
+          <div class="flex items-center gap-gutter-md">
+            <div class="bg-pure-white p-1.5 rounded-sm shrink-0">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDP7EZpdEpKpYOkOuXULZ7JaFmpyQ9m4bIK5xVKlBMPFidXBHMecoNFxTg-BWVORwOvWcV3LtXZSNHEfzr9qbYvQ8dy39gbnVedHjTPvtD1RRCn_mhIbW9AGIh0AI9-vbUoqopmMoYjkJ9pzCq8yfKOQUT5dRvG4ISjgSriJrymBRxgOV0ynIjThkmgjkIR3diWIlDd8z7zLu-qvqRxy_MbzQkhDW7fVuakpfUGgd3h-JiC2CNr3IY600I" alt="SRMMUN Official Crest" class="h-12 w-12 object-contain">
+            </div>
+            <div>
+              <p data-design-text-token="headline-md" class="font-headline text-headline-md text-pure-white">SRMMUN</p>
+              <p data-design-text-token="label-md" class="font-label text-label-md uppercase text-antique-gold">An Initiative by SRMIST Delhi-NCR</p>
+            </div>
+          </div>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-ice-blue/80 max-w-sm">
+            [Campus Address Placeholder], SRM Institute of Science and Technology, Delhi-NCR Campus.
+          </p>
+        </div>
+
+        <div class="col-span-6 lg:col-span-2 flex flex-col gap-gutter-sm">
+          <p data-design-text-token="label-md" class="font-label text-label-md uppercase text-antique-gold mb-1">Conference</p>
+          <a href="#about" class="text-body-md hover:text-pure-white">About</a>
+          <a href="#committees" class="text-body-md hover:text-pure-white">Committees</a>
+          <a href="#schedule" class="text-body-md hover:text-pure-white">Schedule</a>
+          <a href="#secretariat" class="text-body-md hover:text-pure-white">Secretariat</a>
+        </div>
+
+        <div class="col-span-6 lg:col-span-3 flex flex-col gap-gutter-sm">
+          <p data-design-text-token="label-md" class="font-label text-label-md uppercase text-antique-gold mb-1">Portals</p>
+          <a href="#register-cta" class="text-body-md hover:text-pure-white">Delegate Registration</a>
+          <a href="#participant-login" class="text-body-md hover:text-pure-white">Participant OTP Login (/login)</a>
+          <a href="#dashboard" class="text-body-md hover:text-pure-white">Delegate Dashboard (/dashboard)</a>
+          <a href="#admin-login" class="text-body-md hover:text-pure-white">Staff &amp; Admin Portal (/admin/login)</a>
+        </div>
+
+        <div class="col-span-12 lg:col-span-3 flex flex-col gap-gutter-sm">
+          <p data-design-text-token="label-md" class="font-label text-label-md uppercase text-antique-gold mb-1">Enquiries</p>
+          <p data-design-text-token="body-md" class="text-body-md">[secretariat-email-placeholder]</p>
+          <p data-design-text-token="body-md" class="text-body-md">[contact-phone-placeholder]</p>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      var prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var hasAnime = typeof anime === 'function';
+      var easeEditorial = 'cubicBezier(0.22, 1, 0.36, 1)';
+
+      // 1. Word-by-word Hero Typography & Background Image Reveal
+      if (!prefersReduced && hasAnime) {
+        var heroH1 = document.querySelector('#hero h1');
+        if (heroH1) {
+          var rawText = heroH1.textContent.trim();
+          heroH1.setAttribute('aria-label', rawText);
+          heroH1.innerHTML = rawText.split(/\s+/).map(function (w) {
+            return '<span class="hero-word inline-block" aria-hidden="true">' + w + '</span>';
+          }).join(' ');
+          anime({
+            targets: '#hero h1 .hero-word',
+            translateY: [26, 0],
+            opacity: [0.15, 1],
+            duration: 750,
+            delay: anime.stagger(85, { start: 120 }),
+            easing: easeEditorial
+          });
+        }
+
+        anime({
+          targets: '.hero-bg-img',
+          scale: [1.08, 1],
+          duration: 900,
+          easing: easeEditorial
+        });
+
+        anime({
+          targets: '.hero-stagger:not(h1)',
+          translateY: [20, 0],
+          opacity: [0.4, 1],
+          duration: 700,
+          delay: anime.stagger(95, { start: 180 }),
+          easing: easeEditorial
+        });
+
+        // Subtle passive parallax on hero background image (no scroll hijacking)
+        var heroImg = document.querySelector('.hero-bg-img');
+        var heroSec = document.getElementById('hero');
+        if (heroImg && heroSec) {
+          var ticking = false;
+          window.addEventListener('scroll', function () {
+            if (ticking) return;
+            ticking = true;
+            window.requestAnimationFrame(function () {
+              var rect = heroSec.getBoundingClientRect();
+              if (rect.bottom > 0) {
+                var offset = Math.min(48, Math.max(0, -rect.top * 0.14));
+                heroImg.style.transform = 'translate3d(0,' + offset + 'px,0) scale(1.02)';
+              }
+              ticking = false;
+            });
+          }, { passive: true });
+        }
+      }
+
+      // 2. Navigation active-state transitions with animated underline
+      var navLinks = document.querySelectorAll('header nav a');
+      function setActiveNav(targetLink) {
+        navLinks.forEach(function (l) {
+          l.classList.remove('is-active', 'text-antique-gold');
+          l.classList.add('text-ice-blue');
+        });
+        if (targetLink) {
+          targetLink.classList.remove('text-ice-blue');
+          targetLink.classList.add('is-active', 'text-antique-gold');
+        }
+      }
+      navLinks.forEach(function (link) {
+        link.addEventListener('click', function () { setActiveNav(link); });
+      });
+
+      // 3. Viewport-triggered Editorial Scroll Animations (Headings, Paragraphs, Clip-Path Images, Cards, Counters)
+      if (!prefersReduced && hasAnime && 'IntersectionObserver' in window) {
+        var io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            var el = entry.target;
+            if (!entry.isIntersecting) return;
+
+            var matchingNav = document.querySelector('header nav a[href="#' + el.id + '"]');
+            if (matchingNav) setActiveNav(matchingNav);
+
+            if (el.dataset.animated === '1') return;
+            el.dataset.animated = '1';
+
+            // Section headings upward reveal
+            var headings = el.querySelectorAll('h2, h3');
+            if (headings.length) {
+              anime({
+                targets: headings,
+                translateY: [22, 0],
+                opacity: [0.3, 1],
+                duration: 700,
+                delay: anime.stagger(80),
+                easing: easeEditorial
+              });
+            }
+
+            // Paragraphs staggered reveal
+            var paragraphs = el.querySelectorAll('p');
+            if (paragraphs.length) {
+              anime({
+                targets: paragraphs,
+                translateY: [16, 0],
+                opacity: [0.4, 1],
+                duration: 620,
+                delay: anime.stagger(90, { start: 100 }),
+                easing: easeEditorial
+              });
+            }
+
+            // Images smooth clip-path + scale reveal
+            var imgs = el.querySelectorAll('figure img');
+            if (imgs.length) {
+              anime({
+                targets: imgs,
+                clipPath: ['inset(10% 0% 10% 0%)', 'inset(0% 0% 0% 0%)'],
+                scale: [1.06, 1],
+                duration: 850,
+                easing: easeEditorial
+              });
+            }
+
+            // Cards & editorial rows sequential reveal
+            var cards = el.querySelectorAll('article, .committee-row, .grid > div.bg-pure-white');
+            if (cards.length) {
+              anime({
+                targets: cards,
+                translateY: [20, 0],
+                opacity: [0.45, 1],
+                duration: 650,
+                delay: anime.stagger(90),
+                easing: easeEditorial
+              });
+            }
+
+            // Section numbers count-up (01..08)
+            var numEl = el.querySelector('span.font-display');
+            if (numEl) {
+              var targetNum = parseInt(numEl.textContent.trim(), 10);
+              if (!isNaN(targetNum) && targetNum > 0) {
+                var counter = { val: 0 };
+                anime({
+                  targets: counter,
+                  val: targetNum,
+                  round: 1,
+                  duration: 600,
+                  easing: easeEditorial,
+                  update: function () {
+                    numEl.textContent = (counter.val < 10 ? '0' : '') + counter.val;
+                  }
+                });
+              }
+            }
+          });
+        }, { threshold: 0.14 });
+
+        document.querySelectorAll('main > section:not(#hero)').forEach(function (sec) {
+          io.observe(sec);
+        });
+      }
+
+      // 4. Committee Explorer: dynamic preview + desktop cursor-following image preview
+      var previewImg = document.getElementById('committee-preview-img');
+      var previewAgenda = document.getElementById('committee-preview-agenda');
+      var previewGuide = document.getElementById('committee-preview-guide');
+      var rows = document.querySelectorAll('.committee-row');
+      var rowsContainer = document.getElementById('committee-rows');
+      var isFinePointer = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+      var floatWrap = null;
+      var floatImg = null;
+
+      if (!prefersReduced && isFinePointer && rowsContainer) {
+        floatWrap = document.createElement('div');
+        floatWrap.className = 'fixed pointer-events-none z-30 hidden w-44 h-28 border border-antique-gold bg-midnight-navy overflow-hidden rounded-sm';
+        floatWrap.style.transition = 'opacity 220ms cubic-bezier(0.22, 1, 0.36, 1)';
+        floatImg = document.createElement('img');
+        floatImg.className = 'w-full h-full object-cover';
+        floatImg.alt = '';
+        floatWrap.appendChild(floatImg);
+        document.body.appendChild(floatWrap);
+
+        rowsContainer.addEventListener('mousemove', function (e) {
+          floatWrap.style.transform = 'translate3d(' + (e.clientX + 20) + 'px,' + (e.clientY - 56) + 'px,0)';
+        });
+        rowsContainer.addEventListener('mouseleave', function () {
+          floatWrap.classList.add('hidden');
+        });
+      }
+
+      rows.forEach(function (row) {
+        function activateRow() {
+          var src = row.getAttribute('data-preview');
+          var agenda = row.getAttribute('data-agenda');
+          var guide = row.getAttribute('data-guide');
+          if (previewImg && src) {
+            previewImg.src = src;
+            if (!prefersReduced && hasAnime) {
+              anime({ targets: previewImg, opacity: [0.55, 1], scale: [1.03, 1], duration: 500, easing: easeEditorial });
+            }
+          }
+          if (floatWrap && floatImg && src) {
+            floatImg.src = src;
+            floatWrap.classList.remove('hidden');
+          }
+          if (previewAgenda && agenda) previewAgenda.textContent = agenda;
+          if (previewGuide && guide) previewGuide.textContent = guide;
+        }
+        row.addEventListener('mouseenter', activateRow);
+        row.addEventListener('click', activateRow);
+      });
+
+      // 5. Schedule day tabs with smooth panel transition
+      var tabs = document.querySelectorAll('.schedule-tab');
+      var panels = document.querySelectorAll('.schedule-panel');
+      tabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          var targetId = 'schedule-' + tab.getAttribute('data-day');
+          tabs.forEach(function (t) {
+            t.setAttribute('aria-selected', 'false');
+            t.className = 'schedule-tab px-gutter-md py-2 bg-light-surface text-midnight-navy border border-border-hairline rounded-sm font-label text-label-md uppercase';
+          });
+          tab.setAttribute('aria-selected', 'true');
+          tab.className = 'schedule-tab px-gutter-md py-2 bg-midnight-navy text-pure-white rounded-sm font-label text-label-md uppercase';
+          panels.forEach(function (p) { p.classList.add('hidden'); });
+          var activePanel = document.getElementById(targetId);
+          if (activePanel) {
+            activePanel.classList.remove('hidden');
+            if (!prefersReduced && hasAnime) {
+              anime({ targets: activePanel, opacity: [0.4, 1], translateY: [12, 0], duration: 500, easing: easeEditorial });
+            }
+          }
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

@@ -1,0 +1,538 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Committees &amp; Councils — SRMMUN | SRMIST Delhi-NCR</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'midnight-navy': '#071D33',
+        'antique-gold': '#C5A052',
+        'warm-ivory': '#F7F5EF',
+        'ice-blue': '#DCEBF1',
+        'deep-charcoal': '#202A35',
+        'slate-grey': '#737C86',
+        'pure-white': '#FFFFFF',
+        'navy-80': '#1E3248',
+        'navy-70': '#354860',
+        'gold-tint': '#FFEFD5',
+        'slate-accessible': '#565F69',
+        'border-hairline': '#D6D2C8',
+        'success': '#1B5E3A',
+        'on-success': '#FFFFFF',
+        'warning': '#8A5A00',
+        'on-warning': '#FFFFFF',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'light-primary': '#071D33',
+        'light-on-primary': '#FFFFFF',
+        'light-secondary': '#C5A052',
+        'light-on-secondary': '#071D33',
+        'light-tertiary': '#DCEBF1',
+        'light-on-tertiary': '#071D33',
+        'light-surface': '#F7F5EF',
+        'light-on-surface': '#202A35',
+        'light-surface-variant': '#DCEBF1',
+        'light-on-surface-variant': '#354860',
+        'light-surface-card': '#FFFFFF',
+        'light-on-surface-card': '#202A35',
+        'light-outline': '#C5A052',
+        'light-outline-variant': '#D6D2C8',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '2px',
+        'DEFAULT': '4px',
+        'md': '6px',
+        'lg': '8px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'section-lg': '96px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Cormorant Garamond"', 'sans-serif'],
+        'headline': ['"Cormorant Garamond"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['64px', { lineHeight: '68px', letterSpacing: '-1.2px', fontWeight: '500' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-md': ['48px', { lineHeight: '54px', letterSpacing: '-0.8px', fontWeight: '500' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-md': ['28px', { lineHeight: '34px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.1px', fontWeight: '500' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '1.2px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.8px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.6px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '180ms',
+        'surface-enter': '420ms',
+        'hero-reveal': '650ms',
+        'menu-expand': '320ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'hero-reveal': '80ms',
+        'menu-expand': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'surface-enter': 'cubic-bezier(0.16, 1, 0.3, 1)',
+        'hero-reveal': 'cubic-bezier(0.16, 1, 0.3, 1)',
+        'menu-expand': 'cubic-bezier(0.22, 1, 0.36, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.2/anime.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    .editorial-nav-link { position: relative; padding-bottom: 4px; }
+    .editorial-nav-link::after { content: ''; position: absolute; left: 0; bottom: 0; width: 100%; height: 1px; background-color: #C5A052; transform: scaleX(0); transform-origin: left; transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1); }
+    .editorial-nav-link:hover::after, .editorial-nav-link.is-active::after { transform: scaleX(1); }
+    [data-component-type="button"] { transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1), background-color 180ms cubic-bezier(0.22, 1, 0.36, 1), border-color 180ms cubic-bezier(0.22, 1, 0.36, 1); }
+    [data-component-type="button"]:active { transform: scale(0.98); }
+    @media (prefers-reduced-motion: reduce) {
+      .editorial-nav-link::after, [data-component-type="button"] { transition: none; }
+    }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased selection:bg-antique-gold selection:text-midnight-navy">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Global Public Navigation (Shell Parity) -->
+    <header class="sticky top-0 z-40 bg-midnight-navy text-pure-white border-b border-antique-gold/40">
+      <div class="max-w-[1360px] mx-auto px-gutter-lg h-20 flex items-center justify-between gap-gutter-lg">
+        <a href="../srmmun-home-desktop/SrmmunHomeDesktop.html" class="flex items-center gap-gutter-md shrink-0">
+          <div class="bg-pure-white p-1 rounded-sm shrink-0">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrAOCJL-Jhjxbr-QNQjEVUl4efVhYh0boyFOY6Mma8dT5Z64y1iVni8hAlKU9vqbQt1UcEZdf9qOy2EdnHXce9sq1uDxZMZNZay6H_8gLlA9dVHPYz_Xw-AVuZswpAjdUiKIyu_G_DWAXj6qchntChnSi39zPQ0jJp02PTVt4a3VWIuO-U1CXlQC0D9UqsHnU8fQRrfcvgEEA9ImP8kiGcw8lauPcJZqQHgQ_ZZWyb_OIQUcg4vsJOiMddo" alt="SRMMUN Official Crest" class="h-11 w-11 object-contain">
+          </div>
+          <div class="flex flex-col">
+            <span data-design-text-token="title-lg" class="font-headline text-title-lg text-pure-white tracking-wide">SRMMUN</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-antique-gold">SRMIST Delhi-NCR</span>
+          </div>
+        </a>
+
+        <nav aria-label="Primary Navigation" class="hidden lg:flex items-center gap-gutter-lg">
+          <a href="../srmmun-home-desktop/SrmmunHomeDesktop.html" data-design-text-token="label-md" class="editorial-nav-link font-label text-label-md uppercase text-ice-blue hover:text-antique-gold transition-colors duration-state-change">Home</a>
+          <a href="../srmmun-home-desktop/SrmmunHomeDesktop.html#about" data-design-text-token="label-md" class="editorial-nav-link font-label text-label-md uppercase text-ice-blue hover:text-antique-gold transition-colors duration-state-change">About</a>
+          <a href="#directory" data-design-text-token="label-md" class="editorial-nav-link is-active font-label text-label-md uppercase text-antique-gold">Committees</a>
+          <a href="../srmmun-schedule-desktop/SrmmunScheduleDesktop.html" data-design-text-token="label-md" class="editorial-nav-link font-label text-label-md uppercase text-ice-blue hover:text-antique-gold transition-colors duration-state-change">Schedule</a>
+          <a href="../srmmun-home-desktop/SrmmunHomeDesktop.html#secretariat" data-design-text-token="label-md" class="editorial-nav-link font-label text-label-md uppercase text-ice-blue hover:text-antique-gold transition-colors duration-state-change">Secretariat</a>
+          <a href="../srmmun-home-desktop/SrmmunHomeDesktop.html#sponsors" data-design-text-token="label-md" class="editorial-nav-link font-label text-label-md uppercase text-ice-blue hover:text-antique-gold transition-colors duration-state-change">Sponsors</a>
+          <a href="../srmmun-home-desktop/SrmmunHomeDesktop.html#contact" data-design-text-token="label-md" class="editorial-nav-link font-label text-label-md uppercase text-ice-blue hover:text-antique-gold transition-colors duration-state-change">Contact</a>
+        </nav>
+
+        <div class="flex items-center gap-gutter-md shrink-0">
+          <a href="../srmmun-dashboard-desktop/SrmmunDashboardDesktop.html" data-design-text-token="label-md" class="hidden xl:inline-flex font-label text-label-md uppercase text-ice-blue hover:text-antique-gold transition-colors duration-state-change">
+            Delegate Login
+          </a>
+          <a href="../srmmun-register-desktop/SrmmunRegisterDesktop.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-2.5 bg-antique-gold text-midnight-navy border border-antique-gold rounded-sm hover:bg-gold-tint transition-colors duration-state-change">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg uppercase">Register Now</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1">
+
+      <!-- Editorial Page Header -->
+      <section class="bg-midnight-navy text-pure-white border-b border-antique-gold/40">
+        <div class="max-w-[1360px] mx-auto px-gutter-lg py-section grid grid-cols-12 gap-gutter-xl items-end">
+          <div class="col-span-12 lg:col-span-8 flex flex-col gap-gutter-md">
+            <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-antique-gold hero-stagger">
+              Inaugural Edition • Council Directory
+            </span>
+            <h1 data-design-text-token="display-lg" class="font-display text-display-lg text-pure-white uppercase text-balance hero-stagger">
+              Committees &amp; Mandates
+            </h1>
+            <p data-design-text-token="body-lg" class="font-body text-body-lg text-ice-blue max-w-prose text-pretty hero-stagger">
+              Inspect committee mandates, rules of procedure, seat availability, and delegate fees before selecting your council during registration.
+            </p>
+          </div>
+          <div class="col-span-12 lg:col-span-4 flex lg:justify-end hero-stagger">
+            <div class="bg-navy-80 border border-antique-gold/40 p-gutter-lg rounded-sm flex flex-col gap-1">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-antique-gold">Allotment Policy</span>
+              <span data-design-text-token="body-md" class="font-body text-body-md text-pure-white">Individual Delegate Registrations Only</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-ice-blue">Server-enforced seat capacity per council</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Directory & Split Detail Inspector -->
+      <section id="directory" class="max-w-[1360px] mx-auto px-gutter-lg py-section flex flex-col gap-gutter-xl">
+
+        <!-- Category Filter Bar -->
+        <div class="flex flex-wrap items-center justify-between gap-gutter-md pb-gutter-md border-b border-border-hairline">
+          <div class="flex flex-wrap items-center gap-gutter-sm" role="tablist" aria-label="Filter committees by organ type">
+            <button type="button" data-filter="ALL" class="filter-tab px-gutter-md py-2 bg-midnight-navy text-pure-white border border-midnight-navy rounded-sm font-label text-label-md uppercase">All Councils (4)</button>
+            <button type="button" data-filter="UN" class="filter-tab px-gutter-md py-2 bg-pure-white text-navy-70 border border-border-hairline rounded-sm font-label text-label-md uppercase hover:border-antique-gold">UN Organs (2)</button>
+            <button type="button" data-filter="CRISIS" class="filter-tab px-gutter-md py-2 bg-pure-white text-navy-70 border border-border-hairline rounded-sm font-label text-label-md uppercase hover:border-antique-gold">Specialized &amp; Crisis (1)</button>
+            <button type="button" data-filter="NATIONAL" class="filter-tab px-gutter-md py-2 bg-pure-white text-navy-70 border border-border-hairline rounded-sm font-label text-label-md uppercase hover:border-antique-gold">National (1)</button>
+          </div>
+          <span id="council-count" data-design-text-token="label-md" class="font-label text-label-md uppercase text-slate-accessible tabular-nums">Showing 4 Councils</span>
+        </div>
+
+        <div class="grid grid-cols-12 gap-gutter-xl items-start">
+
+          <!-- Left 7 cols: Staggered Committee Cards -->
+          <div id="committee-list" class="col-span-12 lg:col-span-7 flex flex-col gap-gutter-lg">
+
+            <!-- Council 1 -->
+            <article data-committee-id="unsc" data-category="UN" data-preview="../../images/committee_session_1.jpg" class="committee-card bg-pure-white border-2 border-midnight-navy rounded-sm p-gutter-lg flex flex-col gap-gutter-md cursor-pointer transition-colors duration-state-change">
+              <div class="flex items-start justify-between gap-gutter-md">
+                <div class="flex flex-col gap-1">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-navy-70">UN Organ • Double/Single Delegate</span>
+                  <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-midnight-navy">United Nations Security Council (UNSC)</h2>
+                </div>
+                <span data-design-text-token="label-md" class="font-label text-label-md uppercase px-2.5 py-1 bg-ice-blue text-midnight-navy rounded-sm shrink-0 tabular-nums">18 / 30 Seats</span>
+              </div>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+                [Agenda Placeholder: Maritime Security &amp; Critical Infrastructure Resilience in Multipolar Corridors]
+              </p>
+              <div class="flex flex-wrap items-center justify-between gap-gutter-md pt-gutter-sm border-t border-border-hairline">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-midnight-navy tabular-nums">Fee: INR [Placeholder] • Rules: UNA-USA</span>
+                <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-navy-70 inline-flex items-center gap-1">
+                  <span>Inspect Mandate</span>
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+                </span>
+              </div>
+            </article>
+
+            <!-- Council 2 -->
+            <article data-committee-id="ungadisec" data-category="UN" data-preview="../../images/committee_session_2.jpg" class="committee-card bg-pure-white border border-border-hairline hover:border-antique-gold rounded-sm p-gutter-lg flex flex-col gap-gutter-md cursor-pointer transition-colors duration-state-change">
+              <div class="flex items-start justify-between gap-gutter-md">
+                <div class="flex flex-col gap-1">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-navy-70">UN General Assembly • First Committee</span>
+                  <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-midnight-navy">UNGA DISEC — Disarmament &amp; International Security</h2>
+                </div>
+                <span data-design-text-token="label-md" class="font-label text-label-md uppercase px-2.5 py-1 bg-ice-blue text-midnight-navy rounded-sm shrink-0 tabular-nums">42 / 65 Seats</span>
+              </div>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+                [Agenda Placeholder: Governance of Autonomous Defense Systems &amp; Non-Proliferation Treaties]
+              </p>
+              <div class="flex flex-wrap items-center justify-between gap-gutter-md pt-gutter-sm border-t border-border-hairline">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-midnight-navy tabular-nums">Fee: INR [Placeholder] • Rules: UNA-USA</span>
+                <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-navy-70 inline-flex items-center gap-1">
+                  <span>Inspect Mandate</span>
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+                </span>
+              </div>
+            </article>
+
+            <!-- Council 3 -->
+            <article data-committee-id="crisis" data-category="CRISIS" data-preview="../../images/gallery_negotiation.jpg" class="committee-card bg-pure-white border border-border-hairline hover:border-antique-gold rounded-sm p-gutter-lg flex flex-col gap-gutter-md cursor-pointer transition-colors duration-state-change">
+              <div class="flex items-start justify-between gap-gutter-md">
+                <div class="flex flex-col gap-1">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-navy-70">Specialized • Continuous Crisis</span>
+                  <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-midnight-navy">Joint Crisis Cabinet (JCC)</h2>
+                </div>
+                <span data-design-text-token="label-md" class="font-label text-label-md uppercase px-2.5 py-1 bg-ice-blue text-midnight-navy rounded-sm shrink-0 tabular-nums">12 / 24 Seats</span>
+              </div>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+                [Agenda Placeholder: Real-Time Diplomatic Directives &amp; Escalation Management Simulation]
+              </p>
+              <div class="flex flex-wrap items-center justify-between gap-gutter-md pt-gutter-sm border-t border-border-hairline">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-midnight-navy tabular-nums">Fee: INR [Placeholder] • Rules: Crisis</span>
+                <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-navy-70 inline-flex items-center gap-1">
+                  <span>Inspect Mandate</span>
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+                </span>
+              </div>
+            </article>
+
+            <!-- Council 4 -->
+            <article data-committee-id="aippm" data-category="NATIONAL" data-preview="../../images/about_diplomacy.jpg" class="committee-card bg-pure-white border border-border-hairline hover:border-antique-gold rounded-sm p-gutter-lg flex flex-col gap-gutter-md cursor-pointer transition-colors duration-state-change">
+              <div class="flex items-start justify-between gap-gutter-md">
+                <div class="flex flex-col gap-1">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-navy-70">National Committee • Parliamentary</span>
+                  <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-midnight-navy">All India Political Parties Meet (AIPPM)</h2>
+                </div>
+                <span data-design-text-token="label-md" class="font-label text-label-md uppercase px-2.5 py-1 bg-ice-blue text-midnight-navy rounded-sm shrink-0 tabular-nums">28 / 50 Seats</span>
+              </div>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+                [Agenda Placeholder: National Constitutional Framework &amp; Digital Public Infrastructure Policy]
+              </p>
+              <div class="flex flex-wrap items-center justify-between gap-gutter-md pt-gutter-sm border-t border-border-hairline">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-midnight-navy tabular-nums">Fee: INR [Placeholder] • Rules: Indian Parliamentary</span>
+                <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-navy-70 inline-flex items-center gap-1">
+                  <span>Inspect Mandate</span>
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+                </span>
+              </div>
+            </article>
+
+          </div>
+
+          <!-- Right 5 cols: Sticky Council Detail Inspector -->
+          <aside class="col-span-12 lg:col-span-5 lg:sticky lg:top-28 bg-midnight-navy text-pure-white border border-antique-gold/50 rounded-sm overflow-hidden">
+            <div class="relative h-56 overflow-hidden border-b border-antique-gold/40">
+              <img id="detail-img" src="https://lh3.googleusercontent.com/aida/ALJJyrBWF2DUC-9DnOVzBBykTu0zvs6yzSJf-OJ3dFiVVBGHeKPmkrDw8HLssRUHNzqBVNKKiHgrTL4kXxJZPsg6lwkzYxbRzV160HzfqVOw-1kAY6JsEU5m-4tSzZVBY1LWSjDfOI5IZebOZlUPRuZJteBJcuiHzmUCgYlFNd2a_5kbeizXdMgUVzh8_EBiAm2wQxu1x2_BzRVvtlOMmxORvbd7oE8I2ew8VUZxUWYjKyLYv88UIlrZvFQ-JamQYQ" alt="Selected committee chamber preview" class="w-full h-full object-cover">
+              <div class="absolute inset-0 bg-midnight-navy/35"></div>
+              <span id="detail-badge" data-design-text-token="label-sm" class="absolute bottom-4 left-4 bg-midnight-navy/90 border border-antique-gold/60 px-3 py-1 font-label text-label-sm uppercase text-antique-gold">
+                UN Organ • Active Selection
+              </span>
+            </div>
+
+            <div id="detail-body" class="p-gutter-xl flex flex-col gap-gutter-md">
+              <h3 id="detail-title" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-pure-white">United Nations Security Council (UNSC)</h3>
+              <p id="detail-agenda" data-design-text-token="body-md" class="font-body text-body-md text-ice-blue text-pretty">
+                [Agenda Placeholder: Maritime Security &amp; Critical Infrastructure Resilience in Multipolar Corridors]
+              </p>
+
+              <div class="grid grid-cols-2 gap-gutter-md py-gutter-md border-y border-antique-gold/30">
+                <div>
+                  <span data-design-text-token="label-sm" class="block font-label text-label-sm uppercase text-antique-gold">Available Seats</span>
+                  <span id="detail-seats" data-design-text-token="title-lg" class="font-headline text-title-lg text-pure-white tabular-nums">18 / 30 Open</span>
+                </div>
+                <div>
+                  <span data-design-text-token="label-sm" class="block font-label text-label-sm uppercase text-antique-gold">Delegate Fee</span>
+                  <span id="detail-fee" data-design-text-token="title-lg" class="font-headline text-title-lg text-pure-white tabular-nums">INR [Placeholder]</span>
+                </div>
+                <div>
+                  <span data-design-text-token="label-sm" class="block font-label text-label-sm uppercase text-antique-gold">Procedure</span>
+                  <span id="detail-rules" data-design-text-token="body-md" class="font-body text-body-md text-ice-blue">UNA-USA Standard</span>
+                </div>
+                <div>
+                  <span data-design-text-token="label-sm" class="block font-label text-label-sm uppercase text-antique-gold">Executive Board</span>
+                  <span id="detail-eb" data-design-text-token="body-md" class="font-body text-body-md text-ice-blue">[Chair Placeholder]</span>
+                </div>
+              </div>
+
+              <div class="flex flex-col gap-gutter-sm">
+                <a href="../srmmun-register-desktop/SrmmunRegisterDesktop.html" data-component-id="button-primary-lg" data-component-type="button" data-component-variant="primary" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-3.5 bg-antique-gold text-midnight-navy border border-antique-gold rounded-sm hover:bg-gold-tint">
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg uppercase">Register for This Council</span>
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+                </a>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-ice-blue text-center">
+                  Background guide dossier unlocked upon Email OTP verification.
+                </span>
+              </div>
+            </div>
+          </aside>
+
+        </div>
+      </section>
+    </main>
+
+    <!-- Floating Desktop Cursor Preview (Pointer-fine only) -->
+    <div id="cursor-preview" class="pointer-events-none fixed z-50 hidden w-56 h-36 rounded-sm overflow-hidden border border-antique-gold shadow-lg opacity-0">
+      <img id="cursor-preview-img" src="https://lh3.googleusercontent.com/aida/ALJJyrBWF2DUC-9DnOVzBBykTu0zvs6yzSJf-OJ3dFiVVBGHeKPmkrDw8HLssRUHNzqBVNKKiHgrTL4kXxJZPsg6lwkzYxbRzV160HzfqVOw-1kAY6JsEU5m-4tSzZVBY1LWSjDfOI5IZebOZlUPRuZJteBJcuiHzmUCgYlFNd2a_5kbeizXdMgUVzh8_EBiAm2wQxu1x2_BzRVvtlOMmxORvbd7oE8I2ew8VUZxUWYjKyLYv88UIlrZvFQ-JamQYQ" alt class="w-full h-full object-cover">
+    </div>
+
+    <!-- Global Footer -->
+    <footer class="bg-midnight-navy text-pure-white border-t border-antique-gold/40">
+      <div class="max-w-[1360px] mx-auto px-gutter-lg py-gutter-xl flex flex-wrap items-center justify-between gap-gutter-md">
+        <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-antique-gold">SRMMUN — An Initiative by SRMIST Delhi-NCR</span>
+        <div class="flex items-center gap-gutter-lg">
+          <a href="../srmmun-schedule-desktop/SrmmunScheduleDesktop.html" data-design-text-token="label-md" class="font-label text-label-md uppercase text-ice-blue hover:text-antique-gold">Schedule</a>
+          <a href="../srmmun-register-desktop/SrmmunRegisterDesktop.html" data-design-text-token="label-md" class="font-label text-label-md uppercase text-ice-blue hover:text-antique-gold">Register</a>
+          <a href="../srmmun-admin-desktop/SrmmunAdminDesktop.html" data-design-text-token="label-md" class="font-label text-label-md uppercase text-ice-blue hover:text-antique-gold">Staff Portal</a>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script data-stitch-original-script="4a19d2687414d67b===../../images/committee_session_1.jpg|||581f4befc2c5bc74===../../images/committee_session_2.jpg|||b3728462862b4f8d===../../images/gallery_negotiation.jpg|||b93589c0bf518074===../../images/about_diplomacy.jpg|||4a19d2687414d67b===../../images/committee_session_1.jpg">
+    (function () {
+      var MOTION = {
+        reduced: window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches,
+        micro: 180,
+        reveal: 520,
+        typography: 700,
+        image: 820,
+        easeOut: 'easeOutExpo',
+        easeSmooth: 'easeOutCubic'
+      };
+
+      var COUNCILS = {
+        unsc: {
+          badge: 'UN Organ • Active Selection',
+          title: 'United Nations Security Council (UNSC)',
+          agenda: '[Agenda Placeholder: Maritime Security & Critical Infrastructure Resilience in Multipolar Corridors]',
+          seats: '18 / 30 Open',
+          fee: 'INR [Placeholder]',
+          rules: 'UNA-USA Standard',
+          eb: '[Chair Placeholder]',
+          img: 'https://lh3.googleusercontent.com/aida/ALJJyrBWF2DUC-9DnOVzBBykTu0zvs6yzSJf-OJ3dFiVVBGHeKPmkrDw8HLssRUHNzqBVNKKiHgrTL4kXxJZPsg6lwkzYxbRzV160HzfqVOw-1kAY6JsEU5m-4tSzZVBY1LWSjDfOI5IZebOZlUPRuZJteBJcuiHzmUCgYlFNd2a_5kbeizXdMgUVzh8_EBiAm2wQxu1x2_BzRVvtlOMmxORvbd7oE8I2ew8VUZxUWYjKyLYv88UIlrZvFQ-JamQYQ'
+        },
+        ungadisec: {
+          badge: 'UN General Assembly • Active Selection',
+          title: 'UNGA DISEC — Disarmament & International Security',
+          agenda: '[Agenda Placeholder: Governance of Autonomous Defense Systems & Non-Proliferation Treaties]',
+          seats: '42 / 65 Open',
+          fee: 'INR [Placeholder]',
+          rules: 'UNA-USA Standard',
+          eb: '[Chair Placeholder]',
+          img: 'https://lh3.googleusercontent.com/aida/ALJJyrDrpjMjJUK7vR7wL1g5Wei-O4gqeVE8vZ4ha3QVaXe2tGlaPMuggz9d2_rs7PNESRAxCYOCWvs1pKvGoOBwCo59_FSGetVUjXlMa_KXTiwvo2boMgNQ0JKwvyZSvmU_qY-DV10fmp9YC3IBMq_VtJE83tPd4OMxC9XUlcWI0ejal9uV30Q2L4SORG32OYiYX6V6wd4dulSaIakxcu-mpo3Mld1_l-35kqqOQok-BfmqoNeAP8Je3EreCy5CjlQ'
+        },
+        crisis: {
+          badge: 'Specialized Crisis • Active Selection',
+          title: 'Joint Crisis Cabinet (JCC)',
+          agenda: '[Agenda Placeholder: Real-Time Diplomatic Directives & Escalation Management Simulation]',
+          seats: '12 / 24 Open',
+          fee: 'INR [Placeholder]',
+          rules: 'Continuous Crisis',
+          eb: '[Chair Placeholder]',
+          img: 'https://lh3.googleusercontent.com/aida/ALJJyrD5GKo21v_XUrABaWRjZM-TDwgnra-6uamZoIeUQaPr4K00wthVKai-8DigTZ2LuRPBtGRss6g1eYmfW0p6K8hHsi6li6EkU0sw2gq_Xn_l7ul2et_wS4w93JlM9UOcVw4sRvp5jen5uLLCn8SfNjLWhCWEjRhKSGueWeLGIlv9Spo0fxjIlaZQ-riKwf2DyUZ4FPoQ0XcD3XfkgYJQjvLbk7MAfDUL3nBrtLSWNlcv1o5ll3rh9Dkd0BFA21o'
+        },
+        aippm: {
+          badge: 'National Committee • Active Selection',
+          title: 'All India Political Parties Meet (AIPPM)',
+          agenda: '[Agenda Placeholder: National Constitutional Framework & Digital Public Infrastructure Policy]',
+          seats: '28 / 50 Open',
+          fee: 'INR [Placeholder]',
+          rules: 'Indian Parliamentary',
+          eb: '[Chair Placeholder]',
+          img: 'https://lh3.googleusercontent.com/aida/ALJJyrBzdwzopHtXaINZfWIVjx_nRHh0HqkRbk3Sw6Pf_QmeVzozXq7-hEUG5cOv4yeDR8yh7aiskW2hWJE-69dcd5WTun_L2k2eDJyNXL8vq-hYG78FO3rdpu5Uxd_xQsB2h17_ND89awqH4C__XOaDppVwgs4JoKsrwC0a_7oN65AbgY_LjS3jvgLnduVg3rjb1Yp-tqhP5gJS4JTgIc996Yjol1JeatFDVkE9mzb5JzrqKOEe0fc1DXL78Q'
+        }
+      };
+
+      // Entrance choreography
+      if (!MOTION.reduced && typeof anime === 'function') {
+        anime({
+          targets: '.hero-stagger',
+          translateY: [20, 0],
+          opacity: [0, 1],
+          duration: MOTION.typography,
+          delay: anime.stagger(80),
+          easing: MOTION.easeOut
+        });
+        anime({
+          targets: '.committee-card',
+          translateY: [24, 0],
+          opacity: [0, 1],
+          duration: MOTION.reveal,
+          delay: anime.stagger(75, { start: 180 }),
+          easing: MOTION.easeOut
+        });
+      }
+
+      // Filter tabs
+      var filterTabs = document.querySelectorAll('.filter-tab');
+      var cards = document.querySelectorAll('.committee-card');
+      var countEl = document.getElementById('council-count');
+
+      filterTabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          var filter = tab.getAttribute('data-filter');
+          filterTabs.forEach(function (t) {
+            t.className = 'filter-tab px-gutter-md py-2 bg-pure-white text-navy-70 border border-border-hairline rounded-sm font-label text-label-md uppercase hover:border-antique-gold';
+          });
+          tab.className = 'filter-tab px-gutter-md py-2 bg-midnight-navy text-pure-white border border-midnight-navy rounded-sm font-label text-label-md uppercase';
+
+          var visible = [];
+          cards.forEach(function (card) {
+            var match = filter === 'ALL' || card.getAttribute('data-category') === filter;
+            card.classList.toggle('hidden', !match);
+            if (match) visible.push(card);
+          });
+          countEl.textContent = 'Showing ' + visible.length + (visible.length === 1 ? ' Council' : ' Councils');
+
+          if (!MOTION.reduced && typeof anime === 'function' && visible.length) {
+            anime({
+              targets: visible,
+              translateY: [16, 0],
+              opacity: [0, 1],
+              duration: MOTION.reveal,
+              delay: anime.stagger(60),
+              easing: MOTION.easeOut
+            });
+          }
+        });
+      });
+
+      // Detail inspector selection
+      function selectCouncil(id) {
+        var data = COUNCILS[id];
+        if (!data) return;
+        cards.forEach(function (c) {
+          var active = c.getAttribute('data-committee-id') === id;
+          c.classList.toggle('border-2', active);
+          c.classList.toggle('border-midnight-navy', active);
+          c.classList.toggle('border', !active);
+          c.classList.toggle('border-border-hairline', !active);
+        });
+
+        document.getElementById('detail-badge').textContent = data.badge;
+        document.getElementById('detail-title').textContent = data.title;
+        document.getElementById('detail-agenda').textContent = data.agenda;
+        document.getElementById('detail-seats').textContent = data.seats;
+        document.getElementById('detail-fee').textContent = data.fee;
+        document.getElementById('detail-rules').textContent = data.rules;
+        document.getElementById('detail-eb').textContent = data.eb;
+        document.getElementById('detail-img').src = data.img;
+
+        if (!MOTION.reduced && typeof anime === 'function') {
+          anime({
+            targets: '#detail-body > *',
+            translateY: [10, 0],
+            opacity: [0.3, 1],
+            duration: 380,
+            delay: anime.stagger(40),
+            easing: MOTION.easeSmooth
+          });
+        }
+      }
+
+      cards.forEach(function (card) {
+        card.addEventListener('click', function () {
+          selectCouncil(card.getAttribute('data-committee-id'));
+        });
+      });
+
+      // Pointer-fine desktop cursor-following preview
+      var isPointerFine = window.matchMedia && window.matchMedia('(pointer: fine)').matches;
+      var preview = document.getElementById('cursor-preview');
+      var previewImg = document.getElementById('cursor-preview-img');
+      if (isPointerFine && !MOTION.reduced && preview && previewImg) {
+        cards.forEach(function (card) {
+          card.addEventListener('mouseenter', function () {
+            previewImg.src = card.getAttribute('data-preview') || 'https://lh3.googleusercontent.com/aida/ALJJyrBWF2DUC-9DnOVzBBykTu0zvs6yzSJf-OJ3dFiVVBGHeKPmkrDw8HLssRUHNzqBVNKKiHgrTL4kXxJZPsg6lwkzYxbRzV160HzfqVOw-1kAY6JsEU5m-4tSzZVBY1LWSjDfOI5IZebOZlUPRuZJteBJcuiHzmUCgYlFNd2a_5kbeizXdMgUVzh8_EBiAm2wQxu1x2_BzRVvtlOMmxORvbd7oE8I2ew8VUZxUWYjKyLYv88UIlrZvFQ-JamQYQ';
+            preview.classList.remove('hidden');
+            if (typeof anime === 'function') {
+              anime({ targets: preview, opacity: [0, 1], scale: [0.94, 1], duration: 220, easing: MOTION.easeSmooth });
+            } else {
+              preview.style.opacity = '1';
+            }
+          });
+          card.addEventListener('mousemove', function (e) {
+            preview.style.transform = 'translate3d(' + (e.clientX + 20) + 'px,' + (e.clientY - 72) + 'px,0)';
+          });
+          card.addEventListener('mouseleave', function () {
+            preview.classList.add('hidden');
+            preview.style.opacity = '0';
+          });
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

@@ -1,0 +1,558 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Delegate Registration (Mobile) — SRMMUN</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'midnight-navy': '#071D33',
+        'antique-gold': '#C5A052',
+        'warm-ivory': '#F7F5EF',
+        'ice-blue': '#DCEBF1',
+        'deep-charcoal': '#202A35',
+        'slate-grey': '#737C86',
+        'pure-white': '#FFFFFF',
+        'navy-80': '#1E3248',
+        'navy-70': '#354860',
+        'gold-tint': '#FFEFD5',
+        'slate-accessible': '#565F69',
+        'border-hairline': '#D6D2C8',
+        'success': '#1B5E3A',
+        'on-success': '#FFFFFF',
+        'warning': '#8A5A00',
+        'on-warning': '#FFFFFF',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'light-primary': '#071D33',
+        'light-on-primary': '#FFFFFF',
+        'light-secondary': '#C5A052',
+        'light-on-secondary': '#071D33',
+        'light-tertiary': '#DCEBF1',
+        'light-on-tertiary': '#071D33',
+        'light-surface': '#F7F5EF',
+        'light-on-surface': '#202A35',
+        'light-surface-variant': '#DCEBF1',
+        'light-on-surface-variant': '#354860',
+        'light-surface-card': '#FFFFFF',
+        'light-on-surface-card': '#202A35',
+        'light-outline': '#C5A052',
+        'light-outline-variant': '#D6D2C8',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '2px',
+        'DEFAULT': '4px',
+        'md': '6px',
+        'lg': '8px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'section-lg': '96px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Cormorant Garamond"', 'sans-serif'],
+        'headline': ['"Cormorant Garamond"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['64px', { lineHeight: '68px', letterSpacing: '-1.2px', fontWeight: '500' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-md': ['48px', { lineHeight: '54px', letterSpacing: '-0.8px', fontWeight: '500' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-md': ['28px', { lineHeight: '34px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.1px', fontWeight: '500' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '1.2px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.8px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.6px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '180ms',
+        'surface-enter': '420ms',
+        'hero-reveal': '650ms',
+        'menu-expand': '320ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'hero-reveal': '80ms',
+        'menu-expand': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'surface-enter': 'cubic-bezier(0.16, 1, 0.3, 1)',
+        'hero-reveal': 'cubic-bezier(0.16, 1, 0.3, 1)',
+        'menu-expand': 'cubic-bezier(0.22, 1, 0.36, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.2/anime.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased overflow-x-hidden">
+  <div class="min-h-[884px] flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <header class="sticky top-0 z-40 bg-midnight-navy text-pure-white border-b border-antique-gold/40">
+      <div class="px-gutter-md h-16 flex items-center justify-between gap-gutter-sm">
+        <a href="../srmmun-home-mobile/SrmmunHomeMobile.html" class="flex items-center gap-gutter-sm">
+          <div class="bg-pure-white p-1 rounded-sm shrink-0">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDP7EZpdEpKpYOkOuXULZ7JaFmpyQ9m4bIK5xVKlBMPFidXBHMecoNFxTg-BWVORwOvWcV3LtXZSNHEfzr9qbYvQ8dy39gbnVedHjTPvtD1RRCn_mhIbW9AGIh0AI9-vbUoqopmMoYjkJ9pzCq8yfKOQUT5dRvG4ISjgSriJrymBRxgOV0ynIjThkmgjkIR3diWIlDd8z7zLu-qvqRxy_MbzQkhDW7fVuakpfUGgd3h-JiC2CNr3IY600I" alt="SRMMUN Crest" class="h-9 w-9 object-contain">
+          </div>
+          <div class="flex flex-col">
+            <span data-design-text-token="title-md" class="font-headline text-title-md text-pure-white">SRMMUN</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-antique-gold">SRMIST Delhi-NCR</span>
+          </div>
+        </a>
+
+        <div class="flex items-center gap-gutter-sm">
+          <span id="m-step-badge" data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-ice-blue tabular-nums">Step 01 / 05</span>
+          <button id="m-reg-menu-btn" type="button" aria-label="Open navigation menu" aria-expanded="false" class="w-10 h-10 border border-antique-gold/60 text-pure-white rounded-sm flex items-center justify-center">
+            <span class="material-symbols-outlined" aria-hidden="true">menu</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Animated Mobile Menu Drawer -->
+      <nav id="m-reg-nav-drawer" aria-label="Mobile Navigation" class="hidden bg-midnight-navy border-t border-antique-gold/30 px-gutter-md py-gutter-lg flex-col gap-gutter-md">
+        <a href="../srmmun-home-mobile/SrmmunHomeMobile.html" class="font-label text-label-lg uppercase text-ice-blue py-1 border-b border-antique-gold/20">Home</a>
+        <a href="../srmmun-about-mobile/SrmmunAboutMobile.html" class="font-label text-label-lg uppercase text-ice-blue py-1 border-b border-antique-gold/20">About</a>
+        <a href="../srmmun-committees-mobile/SrmmunCommitteesMobile.html" class="font-label text-label-lg uppercase text-ice-blue py-1 border-b border-antique-gold/20">Committees</a>
+        <a href="../srmmun-schedule-mobile/SrmmunScheduleMobile.html" class="font-label text-label-lg uppercase text-ice-blue py-1 border-b border-antique-gold/20">Schedule</a>
+        <a href="../srmmun-about-mobile/SrmmunAboutMobile.html" class="font-label text-label-lg uppercase text-ice-blue py-1 border-b border-antique-gold/20">Secretariat</a>
+        <a href="../srmmun-sponsors-mobile/SrmmunSponsorsMobile.html" class="font-label text-label-lg uppercase text-ice-blue py-1 border-b border-antique-gold/20">Sponsors</a>
+        <a href="../srmmun-contact-mobile/SrmmunContactMobile.html" class="font-label text-label-lg uppercase text-ice-blue py-1 border-b border-antique-gold/20">Contact</a>
+        <a href="../srmmun-dashboard-mobile/SrmmunDashboardMobile.html" class="font-label text-label-md uppercase text-antique-gold pt-gutter-sm">Delegate Portal (/dashboard)</a>
+      </nav>
+    </header>
+
+    <!-- Compact 5-Step Progress Strip -->
+    <div class="bg-midnight-navy/95 border-b border-antique-gold/25 px-gutter-md py-2">
+      <div class="grid grid-cols-5 gap-1.5" aria-label="Registration Progress">
+        <div data-m-bar="1" class="m-bar h-1 bg-antique-gold rounded-none"></div>
+        <div data-m-bar="2" class="m-bar h-1 bg-antique-gold/25 rounded-none"></div>
+        <div data-m-bar="3" class="m-bar h-1 bg-antique-gold/25 rounded-none"></div>
+        <div data-m-bar="4" class="m-bar h-1 bg-antique-gold/25 rounded-none"></div>
+        <div data-m-bar="5" class="m-bar h-1 bg-antique-gold/25 rounded-none"></div>
+      </div>
+    </div>
+
+    <main class="flex-1 px-gutter-md py-gutter-lg flex flex-col gap-gutter-lg">
+
+      <!-- STAGE 1: Delegate Form & Institution Branching -->
+      <section id="m-stage-1" class="m-reg-stage bg-pure-white border border-border-hairline p-gutter-md rounded-sm flex flex-col gap-gutter-md">
+        <div class="border-b border-border-hairline pb-gutter-sm flex items-baseline justify-between gap-2">
+          <div>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-navy-70">Step 01 / Application</span>
+            <h1 data-design-text-token="headline-lg-mobile" class="font-headline text-headline-lg-mobile text-midnight-navy">Individual Delegate Form</h1>
+          </div>
+          <span id="m-inst-badge" class="font-label text-label-sm uppercase text-midnight-navy bg-ice-blue px-2 py-0.5 rounded-sm">SRM</span>
+        </div>
+
+        <label class="flex flex-col gap-1">
+          <span class="font-label text-label-md text-midnight-navy">Committee / Council Preference</span>
+          <select id="m-reg-committee" class="w-full px-3 py-2.5 bg-light-surface-card border border-light-outline-variant rounded-sm text-body-md text-light-on-surface">
+            <option value="[Committee 01 Placeholder]">[Committee 01 Placeholder] — [Fee Placeholder INR]</option>
+            <option value="[Committee 02 Placeholder]">[Committee 02 Placeholder] — [Fee Placeholder INR]</option>
+            <option value="[Committee 03 Placeholder]">[Committee 03 Placeholder] — [Fee Placeholder INR]</option>
+            <option value="[Committee 04 Placeholder]">[Committee 04 Placeholder] — [Fee Placeholder INR]</option>
+          </select>
+        </label>
+
+        <!-- Dynamic Branching -->
+        <div class="flex flex-col gap-1">
+          <span class="font-label text-label-md text-midnight-navy">Institution Category</span>
+          <div class="grid grid-cols-2 gap-gutter-sm">
+            <button type="button" id="m-btn-srm" class="py-2.5 px-3 border-2 border-midnight-navy bg-ice-blue/40 rounded-sm font-label text-label-sm uppercase text-midnight-navy">SRMIST</button>
+            <button type="button" id="m-btn-non" class="py-2.5 px-3 border border-border-hairline bg-pure-white rounded-sm font-label text-label-sm uppercase text-slate-accessible">Non-SRM</button>
+          </div>
+        </div>
+
+        <label class="flex flex-col gap-1">
+          <span class="font-label text-label-md text-midnight-navy">Full Name</span>
+          <input id="m-reg-name" type="text" placeholder="Delegate full legal name" class="w-full px-3 py-2.5 border border-light-outline-variant rounded-sm text-body-md">
+        </label>
+
+        <label class="flex flex-col gap-1">
+          <span class="font-label text-label-md text-midnight-navy">Email (OTP Verified)</span>
+          <input id="m-reg-email" type="email" placeholder="delegate@institution.edu" class="w-full px-3 py-2.5 border border-light-outline-variant rounded-sm text-body-md">
+        </label>
+
+        <div class="grid grid-cols-2 gap-gutter-sm">
+          <label class="flex flex-col gap-1">
+            <span class="font-label text-label-md text-midnight-navy">Phone</span>
+            <input id="m-reg-phone" type="tel" placeholder="+91 9XXXXXXXXX" class="w-full px-3 py-2.5 border border-light-outline-variant rounded-sm text-body-md">
+          </label>
+          <label class="flex flex-col gap-1">
+            <span class="font-label text-label-md text-midnight-navy">Dept &amp; Year</span>
+            <input id="m-reg-dept" type="text" placeholder="CSE • Year II" class="w-full px-3 py-2.5 border border-light-outline-variant rounded-sm text-body-md">
+          </label>
+        </div>
+
+        <div id="m-branch-srm" class="flex flex-col gap-1 border-t border-border-hairline pt-gutter-sm">
+          <span class="font-label text-label-md text-midnight-navy">SRM Registration Number *</span>
+          <input id="m-srm-reg-no" type="text" placeholder="Configurable campus format" class="w-full px-3 py-2.5 border border-light-outline-variant rounded-sm text-body-md uppercase">
+          <span id="m-srm-reg-msg" class="font-body text-label-sm text-slate-accessible">Min 8 alphanumeric chars • College ID upload hidden for SRM delegates.</span>
+        </div>
+
+        <div id="m-branch-non" class="hidden flex flex-col gap-2 border-t border-border-hairline pt-gutter-sm">
+          <span class="font-label text-label-md text-midnight-navy">College Name &amp; Private ID Upload *</span>
+          <input id="m-nonsrm-college" type="text" placeholder="College / University name" class="w-full px-3 py-2.5 border border-light-outline-variant rounded-sm text-body-md">
+          <input id="m-nonsrm-id-file" type="file" accept=".jpg,.jpeg,.png" class="text-label-md text-midnight-navy">
+          <div id="m-upload-wrap" class="hidden flex flex-col gap-1">
+            <div class="w-full h-1.5 bg-border-hairline overflow-hidden">
+              <div id="m-upload-bar" class="h-full bg-antique-gold w-0"></div>
+            </div>
+            <span class="font-label text-label-sm text-success">Uploaded to private verification queue.</span>
+          </div>
+          <span class="font-body text-label-sm text-slate-accessible">JPG/PNG ≤ 5 MB • Private bucket only.</span>
+        </div>
+
+        <label class="flex items-start gap-2 pt-1">
+          <input id="m-reg-consent" type="checkbox" checked class="mt-1 rounded-sm border-midnight-navy text-midnight-navy focus:ring-antique-gold">
+          <span class="font-body text-label-sm text-light-on-surface-variant">
+            I agree to the SRMMUN Rules of Procedure and individual delegate verification terms.
+          </span>
+        </label>
+
+        <div id="m-stage1-error" class="hidden p-3 bg-error/10 border border-error text-error rounded-sm font-body text-label-md" role="alert"></div>
+
+        <button id="m-btn-send-otp" type="button" class="w-full py-3 bg-midnight-navy text-pure-white rounded-sm font-label text-label-lg uppercase flex items-center justify-center gap-2">
+          <span>Send 6-Digit Email OTP</span>
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+        </button>
+      </section>
+
+      <!-- STAGE 2: Mandatory Email OTP Gate -->
+      <section id="m-stage-2" class="m-reg-stage hidden bg-pure-white border border-border-hairline p-gutter-md rounded-sm flex flex-col gap-gutter-md">
+        <div class="border-b border-border-hairline pb-gutter-sm">
+          <span class="font-label text-label-sm uppercase text-navy-70">Step 02 / Verification Gate</span>
+          <h2 class="font-headline text-headline-lg-mobile text-midnight-navy">Verify Email Identity</h2>
+          <p class="font-body text-body-md text-light-on-surface-variant mt-1">
+            Enter the 6-digit code sent to <strong id="m-masked-email" class="text-midnight-navy">d***@institution.edu</strong>.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-6 gap-2" aria-label="6-digit OTP Input">
+          <input type="text" maxlength="1" inputmode="numeric" value="4" class="m-otp-box h-12 text-center font-headline text-title-lg border border-midnight-navy rounded-sm">
+          <input type="text" maxlength="1" inputmode="numeric" value="8" class="m-otp-box h-12 text-center font-headline text-title-lg border border-midnight-navy rounded-sm">
+          <input type="text" maxlength="1" inputmode="numeric" value="2" class="m-otp-box h-12 text-center font-headline text-title-lg border border-midnight-navy rounded-sm">
+          <input type="text" maxlength="1" inputmode="numeric" value="9" class="m-otp-box h-12 text-center font-headline text-title-lg border border-midnight-navy rounded-sm">
+          <input type="text" maxlength="1" inputmode="numeric" value="1" class="m-otp-box h-12 text-center font-headline text-title-lg border border-midnight-navy rounded-sm">
+          <input type="text" maxlength="1" inputmode="numeric" value="6" class="m-otp-box h-12 text-center font-headline text-title-lg border border-midnight-navy rounded-sm">
+        </div>
+
+        <div class="flex items-center justify-between gap-2 bg-light-surface p-2.5 rounded-sm border border-border-hairline">
+          <span class="font-label text-label-sm text-navy-70 tabular-nums">Expires 04:58 • Max 5 tries</span>
+          <button id="m-btn-resend-otp" type="button" class="font-label text-label-sm uppercase text-midnight-navy underline">Resend (60s)</button>
+        </div>
+
+        <div id="m-otp-feedback" class="hidden p-3 rounded-sm font-body text-label-md"></div>
+
+        <div class="flex flex-col gap-2">
+          <button id="m-btn-verify-otp" type="button" class="w-full py-3 bg-antique-gold text-midnight-navy rounded-sm font-label text-label-lg uppercase">
+            Verify &amp; Unlock Payment
+          </button>
+          <button type="button" onclick="mShowStage(1)" class="w-full py-2 font-label text-label-sm uppercase text-slate-accessible">
+            ← Edit Details
+          </button>
+        </div>
+      </section>
+
+      <!-- STAGE 3: Pending Application Review -->
+      <section id="m-stage-3" class="m-reg-stage hidden bg-pure-white border border-border-hairline p-gutter-md rounded-sm flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between border-b border-border-hairline pb-gutter-sm">
+          <div>
+            <span class="font-label text-label-sm uppercase text-success">Email Verified • PENDING</span>
+            <h2 class="font-headline text-headline-lg-mobile text-midnight-navy">Application Summary</h2>
+          </div>
+          <span class="material-symbols-outlined text-success text-headline-md" aria-hidden="true">verified</span>
+        </div>
+
+        <dl class="flex flex-col gap-2 bg-light-surface p-3 rounded-sm border border-border-hairline">
+          <div class="flex justify-between gap-2"><dt class="font-label text-label-sm uppercase text-slate-accessible">Delegate</dt><dd id="m-rev-name" class="font-title text-label-md text-midnight-navy text-right">—</dd></div>
+          <div class="flex justify-between gap-2"><dt class="font-label text-label-sm uppercase text-slate-accessible">Institution</dt><dd id="m-rev-inst" class="font-title text-label-md text-midnight-navy text-right">—</dd></div>
+          <div class="flex justify-between gap-2"><dt class="font-label text-label-sm uppercase text-slate-accessible">Credential</dt><dd id="m-rev-cred" class="font-title text-label-md text-midnight-navy text-right">—</dd></div>
+          <div class="flex justify-between gap-2"><dt class="font-label text-label-sm uppercase text-slate-accessible">Council</dt><dd id="m-rev-comm" class="font-title text-label-md text-midnight-navy text-right">—</dd></div>
+          <div class="flex justify-between gap-2 border-t border-border-hairline pt-2 mt-1"><dt class="font-label text-label-sm uppercase text-slate-accessible">Payable</dt><dd class="font-headline text-title-lg text-midnight-navy tabular-nums">INR [Fee Placeholder]</dd></div>
+        </dl>
+
+        <button type="button" onclick="mShowStage(4)" class="w-full py-3 bg-antique-gold text-midnight-navy rounded-sm font-label text-label-lg uppercase">
+          Proceed to Razorpay Checkout →
+        </button>
+        <button type="button" onclick="mShowStage(1)" class="w-full py-2 font-label text-label-sm uppercase text-slate-accessible">
+          ← Modify Before Payment
+        </button>
+      </section>
+
+      <!-- STAGE 4: Razorpay Checkout Simulation -->
+      <section id="m-stage-4" class="m-reg-stage hidden bg-midnight-navy text-pure-white border border-antique-gold/50 p-gutter-md rounded-sm flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between border-b border-antique-gold/25 pb-gutter-sm">
+          <div>
+            <span class="font-label text-label-sm uppercase text-antique-gold">Step 04 / Razorpay (Simulated)</span>
+            <h2 class="font-headline text-headline-lg-mobile text-pure-white">Fee Settlement</h2>
+          </div>
+          <span class="material-symbols-outlined text-antique-gold text-headline-md" aria-hidden="true">lock</span>
+        </div>
+
+        <p class="font-body text-body-md text-ice-blue">
+          Server-verified order in integer paise. No real card or UPI details are collected in this prototype.
+        </p>
+
+        <div id="m-pay-status" class="hidden p-3 rounded-sm border font-body text-label-md"></div>
+
+        <div class="flex flex-col gap-2">
+          <button id="m-btn-sim-success" type="button" class="w-full py-3 bg-antique-gold text-midnight-navy rounded-sm font-label text-label-lg uppercase">
+            Simulate Captured Payment
+          </button>
+          <button id="m-btn-sim-fail" type="button" class="w-full py-3 bg-transparent text-pure-white border border-error rounded-sm font-label text-label-lg uppercase">
+            Simulate Failed Checkout
+          </button>
+        </div>
+      </section>
+
+      <!-- STAGE 5: Confirmation & Opaque QR Pass -->
+      <section id="m-stage-5" class="m-reg-stage hidden bg-pure-white border-2 border-antique-gold p-gutter-md rounded-sm flex flex-col gap-gutter-md items-center text-center">
+        <span class="font-label text-label-sm uppercase text-success">Payment Captured • CONFIRMED</span>
+        <h2 class="font-headline text-headline-lg-mobile text-midnight-navy">Official Delegate Pass Issued</h2>
+        <span class="font-label text-label-md text-midnight-navy border border-antique-gold px-3 py-1 rounded-sm tabular-nums">[REG-CODE-PLACEHOLDER]</span>
+
+        <div class="w-28 h-28 bg-midnight-navy text-pure-white flex items-center justify-center rounded-sm my-1">
+          <span class="material-symbols-outlined text-display-md" aria-hidden="true">qr_code_2</span>
+        </div>
+        <p class="font-body text-label-md text-light-on-surface-variant">
+          Opaque QR pass contains zero personal data and validates atomically at venue check-in.
+        </p>
+
+        <a href="../srmmun-dashboard-mobile/SrmmunDashboardMobile.html" class="w-full py-3 bg-midnight-navy text-pure-white rounded-sm font-label text-label-lg uppercase text-center">
+          Open Delegate Dashboard →
+        </a>
+      </section>
+
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      var prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var hasAnime = typeof window.anime === 'function' && !prefersReduced;
+
+      var regMenuBtn = document.getElementById('m-reg-menu-btn');
+      var regNavDrawer = document.getElementById('m-reg-nav-drawer');
+      if (regMenuBtn && regNavDrawer) {
+        regMenuBtn.addEventListener('click', function () {
+          var isHidden = regNavDrawer.classList.contains('hidden');
+          regNavDrawer.classList.toggle('hidden', !isHidden);
+          regNavDrawer.classList.toggle('flex', isHidden);
+          regMenuBtn.setAttribute('aria-expanded', String(isHidden));
+          if (isHidden && hasAnime) {
+            anime({ targets: regNavDrawer, opacity: [0, 1], translateY: [-6, 0], duration: 240, easing: 'easeOutCubic' });
+          }
+        });
+      }
+
+      var instType = 'SRM';
+      var srmBtn = document.getElementById('m-btn-srm');
+      var nonBtn = document.getElementById('m-btn-non');
+      var srmBox = document.getElementById('m-branch-srm');
+      var nonBox = document.getElementById('m-branch-non');
+      var instBadge = document.getElementById('m-inst-badge');
+      var regNoInput = document.getElementById('m-srm-reg-no');
+      var regNoMsg = document.getElementById('m-srm-reg-msg');
+      var idFile = document.getElementById('m-nonsrm-id-file');
+      var uploadWrap = document.getElementById('m-upload-wrap');
+      var uploadBar = document.getElementById('m-upload-bar');
+
+      if (hasAnime) {
+        anime({
+          targets: '#m-stage-1',
+          opacity: [0, 1],
+          translateY: [14, 0],
+          duration: 420,
+          easing: 'easeOutCubic'
+        });
+      }
+
+      function setInstitution(type) {
+        if (instType === type) return;
+        instType = type;
+        if (instBadge) instBadge.textContent = type === 'SRM' ? 'SRM' : 'NON-SRM';
+        var showEl = type === 'SRM' ? srmBox : nonBox;
+        var hideEl = type === 'SRM' ? nonBox : srmBox;
+        hideEl.classList.add('hidden');
+        showEl.classList.remove('hidden');
+        if (type === 'SRM') {
+          srmBtn.className = 'py-2.5 px-3 border-2 border-midnight-navy bg-ice-blue/40 rounded-sm font-label text-label-sm uppercase text-midnight-navy';
+          nonBtn.className = 'py-2.5 px-3 border border-border-hairline bg-pure-white rounded-sm font-label text-label-sm uppercase text-slate-accessible';
+        } else {
+          nonBtn.className = 'py-2.5 px-3 border-2 border-midnight-navy bg-ice-blue/40 rounded-sm font-label text-label-sm uppercase text-midnight-navy';
+          srmBtn.className = 'py-2.5 px-3 border border-border-hairline bg-pure-white rounded-sm font-label text-label-sm uppercase text-slate-accessible';
+        }
+        if (hasAnime) {
+          anime({ targets: showEl, opacity: [0, 1], translateY: [8, 0], duration: 280, easing: 'easeOutCubic' });
+        }
+      }
+      srmBtn.addEventListener('click', function () { setInstitution('SRM'); });
+      nonBtn.addEventListener('click', function () { setInstitution('NON_SRM'); });
+
+      if (regNoInput) {
+        regNoInput.addEventListener('input', function () {
+          var val = regNoInput.value.trim();
+          if (val.length > 0 && val.length < 8) {
+            regNoInput.classList.add('border-error');
+            regNoMsg.className = 'font-body text-label-sm text-error';
+            regNoMsg.textContent = 'Enter at least 8 alphanumeric characters.';
+          } else {
+            regNoInput.classList.remove('border-error');
+            regNoMsg.className = val.length >= 8 ? 'font-body text-label-sm text-success' : 'font-body text-label-sm text-slate-accessible';
+            regNoMsg.textContent = val.length >= 8 ? 'Format accepted under SRM rule.' : 'Min 8 alphanumeric chars • College ID upload hidden for SRM delegates.';
+          }
+        });
+      }
+
+      if (idFile) {
+        idFile.addEventListener('change', function () {
+          if (idFile.files && idFile.files[0]) {
+            uploadWrap.classList.remove('hidden');
+            if (hasAnime) {
+              uploadBar.style.width = '0%';
+              anime({ targets: uploadBar, width: '100%', duration: 550, easing: 'easeOutCubic' });
+            } else {
+              uploadBar.style.width = '100%';
+            }
+          }
+        });
+      }
+
+      window.mShowStage = function (num) {
+        document.querySelectorAll('.m-reg-stage').forEach(function (s) { s.classList.add('hidden'); });
+        var target = document.getElementById('m-stage-' + num);
+        if (target) {
+          target.classList.remove('hidden');
+          if (hasAnime) {
+            anime({ targets: target, opacity: [0, 1], translateY: [12, 0], duration: 340, easing: 'easeOutCubic' });
+          }
+        }
+        var badge = document.getElementById('m-step-badge');
+        if (badge) badge.textContent = 'Step 0' + num + ' / 05';
+        document.querySelectorAll('.m-bar').forEach(function (bar) {
+          var s = parseInt(bar.getAttribute('data-m-bar'), 10);
+          bar.className = s <= num ? 'm-bar h-1 bg-antique-gold rounded-none' : 'm-bar h-1 bg-antique-gold/25 rounded-none';
+        });
+        window.scrollTo({ top: 0, behavior: prefersReduced ? 'auto' : 'smooth' });
+      };
+
+      var otpBoxes = Array.prototype.slice.call(document.querySelectorAll('.m-otp-box'));
+      otpBoxes.forEach(function (box, idx) {
+        box.addEventListener('input', function () {
+          box.value = box.value.replace(/[^0-9]/g, '').slice(0, 1);
+          if (box.value && idx < otpBoxes.length - 1) otpBoxes[idx + 1].focus();
+        });
+        box.addEventListener('keydown', function (e) {
+          if (e.key === 'Backspace' && !box.value && idx > 0) otpBoxes[idx - 1].focus();
+        });
+      });
+
+      var resendBtn = document.getElementById('m-btn-resend-otp');
+      var resendTimer = null;
+      function startCooldown() {
+        if (!resendBtn) return;
+        var secs = 60;
+        resendBtn.disabled = true;
+        resendBtn.classList.add('opacity-50');
+        if (resendTimer) clearInterval(resendTimer);
+        resendTimer = setInterval(function () {
+          secs -= 1;
+          if (secs <= 0) {
+            clearInterval(resendTimer);
+            resendBtn.disabled = false;
+            resendBtn.classList.remove('opacity-50');
+            resendBtn.textContent = 'Resend Now';
+          } else {
+            resendBtn.textContent = 'Resend (' + secs + 's)';
+          }
+        }, 1000);
+      }
+      if (resendBtn) {
+        resendBtn.addEventListener('click', function () {
+          if (resendBtn.disabled) return;
+          var fb = document.getElementById('m-otp-feedback');
+          fb.className = 'p-3 rounded-sm border border-antique-gold bg-light-surface font-body text-label-md text-midnight-navy';
+          fb.textContent = 'Fresh 6-digit OTP sent to your email.';
+          fb.classList.remove('hidden');
+          startCooldown();
+        });
+      }
+
+      document.getElementById('m-btn-send-otp').addEventListener('click', function () {
+        var err = document.getElementById('m-stage1-error');
+        if (instType === 'SRM' && regNoInput.value.trim().length < 8) {
+          err.textContent = 'Please enter a valid SRM Registration Number (min 8 chars).';
+          err.classList.remove('hidden');
+          if (hasAnime) anime({ targets: err, translateX: [-5, 5, -3, 3, 0], duration: 300, easing: 'easeOutSine' });
+          return;
+        }
+        err.classList.add('hidden');
+        var emailVal = document.getElementById('m-reg-email').value.trim() || 'delegate@institution.edu';
+        document.getElementById('m-masked-email').textContent = emailVal.replace(/(^.).*(@.*$)/, '$1***$2');
+        window.mShowStage(2);
+        startCooldown();
+      });
+
+      document.getElementById('m-btn-verify-otp').addEventListener('click', function () {
+        var code = otpBoxes.map(function (b) { return b.value.trim(); }).join('');
+        var fb = document.getElementById('m-otp-feedback');
+        if (code.length < 6) {
+          fb.className = 'p-3 rounded-sm border border-error bg-error/10 font-body text-label-md text-error';
+          fb.textContent = 'Enter all 6 digits from your verification email.';
+          fb.classList.remove('hidden');
+          if (hasAnime) anime({ targets: otpBoxes, translateX: [-4, 4, -2, 2, 0], duration: 280, easing: 'easeOutSine' });
+          return;
+        }
+        fb.classList.add('hidden');
+        document.getElementById('m-rev-name').textContent = document.getElementById('m-reg-name').value.trim() || '[Delegate Name]';
+        document.getElementById('m-rev-inst').textContent = instType;
+        document.getElementById('m-rev-cred').textContent = instType === 'SRM' ? (regNoInput.value.trim().toUpperCase() || '[SRM-REG-NO]') : 'Private ID Uploaded';
+        document.getElementById('m-rev-comm').textContent = document.getElementById('m-reg-committee').value;
+        window.mShowStage(3);
+      });
+
+      var payBox = document.getElementById('m-pay-status');
+      document.getElementById('m-btn-sim-fail').addEventListener('click', function () {
+        payBox.className = 'p-3 rounded-sm border border-error bg-error/20 text-pure-white font-body text-label-md';
+        payBox.textContent = 'Payment failed or abandoned. Registration remains PENDING — retry safely.';
+        payBox.classList.remove('hidden');
+      });
+      document.getElementById('m-btn-sim-success').addEventListener('click', function () {
+        window.mShowStage(5);
+      });
+    })();
+  </script>
+
+
+</body></html>

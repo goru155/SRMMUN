@@ -1,0 +1,748 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Staff Admin Console — SRMMUN</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'midnight-navy': '#071D33',
+        'antique-gold': '#C5A052',
+        'warm-ivory': '#F7F5EF',
+        'ice-blue': '#DCEBF1',
+        'deep-charcoal': '#202A35',
+        'slate-grey': '#737C86',
+        'pure-white': '#FFFFFF',
+        'navy-80': '#1E3248',
+        'navy-70': '#354860',
+        'gold-tint': '#FFEFD5',
+        'slate-accessible': '#565F69',
+        'border-hairline': '#D6D2C8',
+        'success': '#1B5E3A',
+        'on-success': '#FFFFFF',
+        'warning': '#8A5A00',
+        'on-warning': '#FFFFFF',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'light-primary': '#071D33',
+        'light-on-primary': '#FFFFFF',
+        'light-secondary': '#C5A052',
+        'light-on-secondary': '#071D33',
+        'light-tertiary': '#DCEBF1',
+        'light-on-tertiary': '#071D33',
+        'light-surface': '#F7F5EF',
+        'light-on-surface': '#202A35',
+        'light-surface-variant': '#DCEBF1',
+        'light-on-surface-variant': '#354860',
+        'light-surface-card': '#FFFFFF',
+        'light-on-surface-card': '#202A35',
+        'light-outline': '#C5A052',
+        'light-outline-variant': '#D6D2C8',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '2px',
+        'DEFAULT': '4px',
+        'md': '6px',
+        'lg': '8px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'section-lg': '96px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Cormorant Garamond"', 'sans-serif'],
+        'headline': ['"Cormorant Garamond"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['64px', { lineHeight: '68px', letterSpacing: '-1.2px', fontWeight: '500' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-md': ['48px', { lineHeight: '54px', letterSpacing: '-0.8px', fontWeight: '500' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-md': ['28px', { lineHeight: '34px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.1px', fontWeight: '500' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '1.2px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.8px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.6px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '180ms',
+        'surface-enter': '420ms',
+        'hero-reveal': '650ms',
+        'menu-expand': '320ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'hero-reveal': '80ms',
+        'menu-expand': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'surface-enter': 'cubic-bezier(0.16, 1, 0.3, 1)',
+        'hero-reveal': 'cubic-bezier(0.16, 1, 0.3, 1)',
+        'menu-expand': 'cubic-bezier(0.22, 1, 0.36, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.2/anime.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..600&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased selection:bg-antique-gold selection:text-midnight-navy">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Staff Authenticated Header -->
+    <header class="sticky top-0 z-40 bg-midnight-navy text-pure-white border-b border-antique-gold/40">
+      <div class="max-w-[1440px] mx-auto px-gutter-lg h-20 flex items-center justify-between gap-gutter-lg">
+        <div class="flex items-center gap-gutter-md">
+          <div class="bg-pure-white p-1 rounded-sm shrink-0">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrAr1VLiQTNaWbXQBCmiGT8BNbA2NF4X1Q9AzlyxX_JPrafwvan3kFC1ueWDRQZ3dbSnH43qUR879ApmwsMwDq9U9CNMf8jvTNUrwi8T15_-9MNExpiHPYuof8CP8ISnRDyzTheVeH6p67QttpirBmWpQpSVJFroU46Qgpj5InMLfN5Na8OVv0OS-01YL2pBapL2_oq1CpypXNZ9IBKOnEdslhIBLAfPy171TL4hDz7timCLlKupYNpdfWY" alt="SRMMUN Official Crest" class="h-11 w-11 object-contain">
+          </div>
+          <div class="flex flex-col">
+            <span data-design-text-token="title-lg" class="font-headline text-title-lg text-pure-white">SRMMUN Staff Console</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-antique-gold">Role-Based Access • Supabase Auth (MFA)</span>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-gutter-md">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase px-3 py-1 bg-navy-80 border border-antique-gold/50 text-ice-blue rounded-sm">
+            Role: Super Admin
+          </span>
+          <a href="../srmmun-dashboard-desktop/SrmmunDashboardDesktop.html" data-design-text-token="label-md" class="font-label text-label-md uppercase text-ice-blue hover:text-antique-gold">
+            Delegate Pass
+          </a>
+          <a href="../srmmun-home-desktop/SrmmunHomeDesktop.html" data-design-text-token="label-md" class="font-label text-label-md uppercase text-ice-blue hover:text-antique-gold">
+            Public Site
+          </a>
+          <a href="../srmmun-admin-login-desktop/SrmmunAdminLoginDesktop.html" data-design-text-token="label-md" class="font-label text-label-md uppercase px-3 py-1.5 border border-antique-gold/60 text-antique-gold rounded-sm hover:bg-navy-80">
+            Sign Out
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <div class="flex-1 max-w-[1440px] w-full mx-auto flex flex-col lg:flex-row">
+      <!-- Persistent Sidebar Navigation (10 Admin Modules) -->
+      <aside class="w-full lg:w-64 shrink-0 bg-pure-white border-b lg:border-b-0 lg:border-r border-border-hairline p-gutter-md flex flex-col gap-1.5" aria-label="Admin Console Modules">
+        <span class="px-3 py-1 font-label text-label-sm uppercase text-slate-accessible">Operations</span>
+        <button type="button" data-admin-tab="overview" class="admin-tab w-full flex items-center gap-2.5 px-3 py-2 bg-midnight-navy text-pure-white rounded-sm font-label text-label-md text-left">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">dashboard</span>
+          <span>Overview</span>
+        </button>
+        <button type="button" data-admin-tab="registrations" class="admin-tab w-full flex items-center gap-2.5 px-3 py-2 text-navy-70 hover:bg-light-surface rounded-sm font-label text-label-md text-left">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">badge</span>
+          <span>Registrations / ID Review</span>
+        </button>
+        <button type="button" data-admin-tab="payments" class="admin-tab w-full flex items-center gap-2.5 px-3 py-2 text-navy-70 hover:bg-light-surface rounded-sm font-label text-label-md text-left">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">payments</span>
+          <span>Payments</span>
+        </button>
+        <button type="button" data-admin-tab="committees" class="admin-tab w-full flex items-center gap-2.5 px-3 py-2 text-navy-70 hover:bg-light-surface rounded-sm font-label text-label-md text-left">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">account_balance</span>
+          <span>Committees / Events</span>
+        </button>
+
+        <span class="px-3 pt-3 pb-1 font-label text-label-sm uppercase text-slate-accessible">Content &amp; Comms</span>
+        <button type="button" data-admin-tab="sponsors" class="admin-tab w-full flex items-center gap-2.5 px-3 py-2 text-navy-70 hover:bg-light-surface rounded-sm font-label text-label-md text-left">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">handshake</span>
+          <span>Sponsors / Ads</span>
+        </button>
+        <button type="button" data-admin-tab="announcements" class="admin-tab w-full flex items-center gap-2.5 px-3 py-2 text-navy-70 hover:bg-light-surface rounded-sm font-label text-label-md text-left">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">campaign</span>
+          <span>Announcements</span>
+        </button>
+        <button type="button" data-admin-tab="enquiries" class="admin-tab w-full flex items-center gap-2.5 px-3 py-2 text-navy-70 hover:bg-light-surface rounded-sm font-label text-label-md text-left">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">inbox</span>
+          <span>Enquiries</span>
+        </button>
+
+        <span class="px-3 pt-3 pb-1 font-label text-label-sm uppercase text-slate-accessible">Governance</span>
+        <button type="button" data-admin-tab="team" class="admin-tab w-full flex items-center gap-2.5 px-3 py-2 text-navy-70 hover:bg-light-surface rounded-sm font-label text-label-md text-left">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">admin_panel_settings</span>
+          <span>Team Access</span>
+        </button>
+        <button type="button" data-admin-tab="settings" class="admin-tab w-full flex items-center gap-2.5 px-3 py-2 text-navy-70 hover:bg-light-surface rounded-sm font-label text-label-md text-left">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">tune</span>
+          <span>Site Settings</span>
+        </button>
+        <button type="button" data-admin-tab="audit" class="admin-tab w-full flex items-center gap-2.5 px-3 py-2 text-navy-70 hover:bg-light-surface rounded-sm font-label text-label-md text-left">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">history</span>
+          <span>Audit Logs</span>
+        </button>
+      </aside>
+
+      <!-- Main Workspace -->
+      <main class="flex-1 p-gutter-xl flex flex-col gap-gutter-xl">
+
+        <!-- 1. OVERVIEW (Metrics + QR Check-In Scanner) -->
+        <section id="tab-overview" class="admin-panel flex flex-col gap-gutter-xl">
+          <div class="grid grid-cols-1 md:grid-cols-4 gap-gutter-lg" aria-label="Conference Operational Metrics">
+            <div class="stat-card bg-pure-white border border-border-hairline p-gutter-lg rounded-sm flex flex-col gap-1">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-navy-70">Confirmed Delegates</span>
+              <span data-design-text-token="headline-md" class="font-headline text-headline-md text-midnight-navy tabular-nums">142 / 300</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-slate-accessible">Atomic capacity active</span>
+            </div>
+            <div class="stat-card bg-pure-white border border-border-hairline p-gutter-lg rounded-sm flex flex-col gap-1">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-navy-70">Non-SRM IDs Pending</span>
+              <span id="pending-id-count" data-design-text-token="headline-md" class="font-headline text-headline-md text-midnight-navy tabular-nums">7</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-slate-accessible">Private bucket signed preview</span>
+            </div>
+            <div class="stat-card bg-pure-white border border-border-hairline p-gutter-lg rounded-sm flex flex-col gap-1">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-navy-70">QR Checked-In</span>
+              <span id="checked-in-count" data-design-text-token="headline-md" class="font-headline text-headline-md text-midnight-navy tabular-nums">84</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-slate-accessible">Single-use opaque tokens</span>
+            </div>
+            <div class="stat-card bg-pure-white border border-border-hairline p-gutter-lg rounded-sm flex flex-col gap-1">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-navy-70">Captured Revenue</span>
+              <span data-design-text-token="headline-md" class="font-headline text-headline-md text-midnight-navy tabular-nums">INR [Ledger]</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-slate-accessible">Razorpay webhook verified</span>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-12 gap-gutter-xl items-start">
+            <div class="col-span-12 lg:col-span-6 bg-pure-white border border-border-hairline p-gutter-xl rounded-sm flex flex-col gap-gutter-lg">
+              <div class="flex items-center justify-between border-b border-border-hairline pb-gutter-md">
+                <div>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-navy-70">Edge Function: validate-qr-checkin</span>
+                  <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-midnight-navy">Gate QR Verification</h1>
+                </div>
+                <span class="material-symbols-outlined text-headline-lg text-navy-70" aria-hidden="true">qr_code_scanner</span>
+              </div>
+
+              <label class="flex flex-col gap-1.5">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-midnight-navy">Opaque Pass Token (or Scan Input)</span>
+                <div class="flex items-center gap-gutter-sm">
+                  <input id="qr-token-input" type="text" value="SRMMUN-PASS-8F3A9C" class="flex-1 px-3 py-2.5 border border-light-outline-variant rounded-sm text-body-md uppercase tabular-nums">
+                  <button id="btn-verify-qr" type="button" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="px-gutter-lg py-2.5 bg-midnight-navy text-pure-white rounded-sm font-label text-label-lg uppercase hover:bg-navy-80">
+                    Verify Pass
+                  </button>
+                </div>
+              </label>
+
+              <div class="flex items-center justify-between gap-2 pt-1">
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+                  Tokens are validated server-side against <code class="text-midnight-navy font-medium">participant_passes</code>. Duplicate scans are flagged immediately.
+                </p>
+                <button id="btn-reset-qr" type="button" class="shrink-0 font-label text-label-sm uppercase text-navy-70 hover:text-midnight-navy underline">
+                  Reset Gate
+                </button>
+              </div>
+            </div>
+
+            <div class="col-span-12 lg:col-span-6 flex flex-col gap-gutter-md">
+              <div class="bg-midnight-navy text-pure-white border border-antique-gold/50 p-gutter-xl rounded-sm flex flex-col gap-gutter-md">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-antique-gold">Verification Result</span>
+                <div id="qr-result-card" class="flex flex-col gap-gutter-sm border-t border-antique-gold/30 pt-gutter-md">
+                  <div class="flex items-center justify-between">
+                    <span id="qr-status-pill" data-design-text-token="label-md" class="font-label text-label-md uppercase px-3 py-1 bg-success text-on-success rounded-sm">READY TO VERIFY</span>
+                    <span id="qr-token-echo" data-design-text-token="label-md" class="font-label text-label-md text-ice-blue tabular-nums">SRMMUN-PASS-8F3A9C</span>
+                  </div>
+                  <h2 id="qr-delegate-name" data-design-text-token="headline-md" class="font-headline text-headline-md text-pure-white">[Delegate Name] • [Council]</h2>
+                  <p id="qr-delegate-meta" data-design-text-token="body-md" class="font-body text-body-md text-ice-blue">SRMIST Delhi-NCR • Payment: CAPTURED • Entry: Not Yet Checked In</p>
+                </div>
+              </div>
+
+              <div class="bg-pure-white border border-border-hairline p-gutter-md rounded-sm flex flex-col gap-2">
+                <span class="font-label text-label-sm uppercase text-navy-70">Recent Gate Scan Feed</span>
+                <ul id="qr-scan-feed" class="divide-y divide-border-hairline text-body-md">
+                  <li class="py-1.5 flex items-center justify-between gap-2">
+                    <span class="text-midnight-navy tabular-nums">SRMMUN-PASS-7D11B0</span>
+                    <span class="font-label text-label-sm uppercase text-success">Checked In • Gate A</span>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 2. REGISTRATIONS / ID REVIEW -->
+        <section id="tab-registrations" class="admin-panel hidden bg-pure-white border border-border-hairline rounded-sm overflow-hidden">
+          <div class="p-gutter-lg border-b border-border-hairline flex flex-wrap items-center justify-between gap-gutter-md">
+            <div>
+              <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-midnight-navy">Registrations &amp; Private Non-SRM ID Review</h2>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Private college IDs are served only via short-lived staff-authorized signed URLs.</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2" role="group" aria-label="Filter Registration Queue">
+              <button type="button" data-reg-filter="all" class="reg-filter-btn px-3 py-1.5 bg-midnight-navy text-pure-white rounded-sm font-label text-label-sm uppercase">All</button>
+              <button type="button" data-reg-filter="pending" class="reg-filter-btn px-3 py-1.5 bg-light-surface text-navy-70 border border-border-hairline rounded-sm font-label text-label-sm uppercase">ID Pending</button>
+              <button type="button" data-reg-filter="reissue" class="reg-filter-btn px-3 py-1.5 bg-light-surface text-navy-70 border border-border-hairline rounded-sm font-label text-label-sm uppercase">Pass Re-Issue</button>
+            </div>
+          </div>
+
+          <div id="signed-preview-panel" class="hidden mx-gutter-lg mt-gutter-md p-gutter-md bg-light-surface border border-antique-gold rounded-sm flex flex-wrap items-center justify-between gap-gutter-md">
+            <div class="flex items-center gap-3">
+              <span class="material-symbols-outlined text-headline-md text-midnight-navy" aria-hidden="true">verified_user</span>
+              <div>
+                <span class="block font-label text-label-sm uppercase text-navy-70">Signed Bucket URL (Expires 60s)</span>
+                <span id="signed-preview-label" class="font-body text-body-md text-midnight-navy font-medium">college-ids/non-srm-meera-nair.png • Verified readable</span>
+              </div>
+            </div>
+            <button id="btn-close-preview" type="button" class="px-3 py-1.5 border border-border-hairline bg-pure-white rounded-sm font-label text-label-sm uppercase text-navy-70">Close Preview</button>
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="bg-light-surface border-b border-border-hairline">
+                  <th class="p-gutter-md font-label text-label-md uppercase text-navy-70">Delegate</th>
+                  <th class="p-gutter-md font-label text-label-md uppercase text-navy-70">Institution</th>
+                  <th class="p-gutter-md font-label text-label-md uppercase text-navy-70">Council</th>
+                  <th class="p-gutter-md font-label text-label-md uppercase text-navy-70">Verification</th>
+                  <th class="p-gutter-md font-label text-label-md uppercase text-navy-70">Staff Action</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-border-hairline">
+                <tr data-reg-type="pending">
+                  <td class="p-gutter-md font-body text-body-md text-midnight-navy">Meera Nair</td>
+                  <td class="p-gutter-md font-body text-body-md text-light-on-surface-variant">NON_SRM • Delhi University</td>
+                  <td class="p-gutter-md font-body text-body-md text-midnight-navy">UNGA DISEC</td>
+                  <td class="p-gutter-md"><span class="id-status px-2.5 py-1 bg-warning text-on-warning rounded-sm font-label text-label-sm uppercase">ID Pending</span></td>
+                  <td class="p-gutter-md flex flex-wrap items-center gap-2">
+                    <button type="button" data-preview-doc="college-ids/non-srm-meera-nair.png" class="btn-preview-id px-3 py-1.5 bg-pure-white border border-antique-gold text-midnight-navy rounded-sm font-label text-label-sm uppercase hover:bg-ice-blue/40">View Signed ID</button>
+                    <button type="button" class="btn-approve-id px-3 py-1.5 bg-midnight-navy text-pure-white rounded-sm font-label text-label-sm uppercase hover:bg-navy-80">Approve ID</button>
+                  </td>
+                </tr>
+                <tr data-reg-type="reissue">
+                  <td class="p-gutter-md font-body text-body-md text-midnight-navy">Rohan Verma</td>
+                  <td class="p-gutter-md font-body text-body-md text-light-on-surface-variant">SRM • RA24****042</td>
+                  <td class="p-gutter-md font-body text-body-md text-midnight-navy">AIPPM</td>
+                  <td class="p-gutter-md"><span class="id-status px-2.5 py-1 bg-ice-blue text-midnight-navy rounded-sm font-label text-label-sm uppercase">Re-Issue Requested</span></td>
+                  <td class="p-gutter-md flex flex-wrap items-center gap-2">
+                    <button type="button" class="btn-dispatch-pass px-3 py-1.5 bg-midnight-navy text-pure-white rounded-sm font-label text-label-sm uppercase hover:bg-navy-80">Dispatch Pass Email</button>
+                  </td>
+                </tr>
+                <tr data-reg-type="confirmed">
+                  <td class="p-gutter-md font-body text-body-md text-midnight-navy">Aarav Sharma</td>
+                  <td class="p-gutter-md font-body text-body-md text-light-on-surface-variant">SRM • Reg Verified</td>
+                  <td class="p-gutter-md font-body text-body-md text-midnight-navy">UNSC</td>
+                  <td class="p-gutter-md"><span class="px-2.5 py-1 bg-success text-on-success rounded-sm font-label text-label-sm uppercase">Confirmed</span></td>
+                  <td class="p-gutter-md font-label text-label-sm text-slate-accessible">Auto-verified</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- 3. PAYMENTS -->
+        <section id="tab-payments" class="admin-panel hidden bg-pure-white border border-border-hairline rounded-sm overflow-hidden">
+          <div class="p-gutter-lg border-b border-border-hairline flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-midnight-navy">Payments &amp; Razorpay Settlement Ledger</h2>
+              <p class="font-body text-body-md text-light-on-surface-variant">Webhook-verified delegate fee captures and idempotent reconciliation.</p>
+            </div>
+            <span class="px-3 py-1 bg-success text-on-success rounded-sm font-label text-label-sm uppercase">Webhook Active</span>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="bg-light-surface border-b border-border-hairline">
+                  <th class="p-gutter-md font-label text-label-md uppercase text-navy-70">Order ID</th>
+                  <th class="p-gutter-md font-label text-label-md uppercase text-navy-70">Delegate</th>
+                  <th class="p-gutter-md font-label text-label-md uppercase text-navy-70">Amount</th>
+                  <th class="p-gutter-md font-label text-label-md uppercase text-navy-70">Status</th>
+                  <th class="p-gutter-md font-label text-label-md uppercase text-navy-70">Action</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-border-hairline">
+                <tr>
+                  <td class="p-gutter-md font-label text-label-md text-midnight-navy tabular-nums">order_sim_9021</td>
+                  <td class="p-gutter-md font-body text-body-md text-midnight-navy">Aarav Sharma</td>
+                  <td class="p-gutter-md font-body text-body-md text-midnight-navy tabular-nums">INR [Fee Placeholder]</td>
+                  <td class="p-gutter-md"><span class="px-2.5 py-1 bg-success text-on-success rounded-sm font-label text-label-sm uppercase">Captured</span></td>
+                  <td class="p-gutter-md"><button type="button" class="btn-reconcile px-3 py-1.5 border border-antique-gold text-midnight-navy rounded-sm font-label text-label-sm uppercase">Verify Receipt</button></td>
+                </tr>
+                <tr>
+                  <td class="p-gutter-md font-label text-label-md text-midnight-navy tabular-nums">order_sim_9022</td>
+                  <td class="p-gutter-md font-body text-body-md text-midnight-navy">Meera Nair</td>
+                  <td class="p-gutter-md font-body text-body-md text-midnight-navy tabular-nums">INR [Fee Placeholder]</td>
+                  <td class="p-gutter-md"><span class="px-2.5 py-1 bg-warning text-on-warning rounded-sm font-label text-label-sm uppercase">Pending Capture</span></td>
+                  <td class="p-gutter-md"><button type="button" class="btn-reconcile px-3 py-1.5 bg-midnight-navy text-pure-white rounded-sm font-label text-label-sm uppercase">Re-check Webhook</button></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- 4. COMMITTEES / EVENTS -->
+        <section id="tab-committees" class="admin-panel hidden bg-pure-white border border-border-hairline p-gutter-xl rounded-sm flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between border-b border-border-hairline pb-gutter-md">
+            <div>
+              <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-midnight-navy">Committees &amp; Conference Events</h2>
+              <p class="font-body text-body-md text-light-on-surface-variant">Manage atomic seat caps and council availability.</p>
+            </div>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+            <div class="border border-border-hairline p-gutter-md rounded-sm flex items-center justify-between gap-4">
+              <div>
+                <h3 class="font-headline text-title-lg text-midnight-navy">UNSC — Security Council</h3>
+                <p class="font-body text-label-md text-slate-accessible tabular-nums">42 / 60 Seats Filled • [Venue Placeholder]</p>
+              </div>
+              <button type="button" class="toggle-pill px-3 py-1.5 bg-success text-on-success rounded-sm font-label text-label-sm uppercase">Open</button>
+            </div>
+            <div class="border border-border-hairline p-gutter-md rounded-sm flex items-center justify-between gap-4">
+              <div>
+                <h3 class="font-headline text-title-lg text-midnight-navy">UNGA DISEC</h3>
+                <p class="font-body text-label-md text-slate-accessible tabular-nums">58 / 80 Seats Filled • [Venue Placeholder]</p>
+              </div>
+              <button type="button" class="toggle-pill px-3 py-1.5 bg-success text-on-success rounded-sm font-label text-label-sm uppercase">Open</button>
+            </div>
+            <div class="border border-border-hairline p-gutter-md rounded-sm flex items-center justify-between gap-4">
+              <div>
+                <h3 class="font-headline text-title-lg text-midnight-navy">AIPPM</h3>
+                <p class="font-body text-label-md text-slate-accessible tabular-nums">26 / 60 Seats Filled • [Venue Placeholder]</p>
+              </div>
+              <button type="button" class="toggle-pill px-3 py-1.5 bg-success text-on-success rounded-sm font-label text-label-sm uppercase">Open</button>
+            </div>
+            <div class="border border-border-hairline p-gutter-md rounded-sm flex items-center justify-between gap-4">
+              <div>
+                <h3 class="font-headline text-title-lg text-midnight-navy">UNHRC</h3>
+                <p class="font-body text-label-md text-slate-accessible tabular-nums">16 / 50 Seats Filled • [Venue Placeholder]</p>
+              </div>
+              <button type="button" class="toggle-pill px-3 py-1.5 bg-warning text-on-warning rounded-sm font-label text-label-sm uppercase">Paused</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- 5. SPONSORS / ADS -->
+        <section id="tab-sponsors" class="admin-panel hidden bg-pure-white border border-border-hairline p-gutter-xl rounded-sm flex flex-col gap-gutter-md">
+          <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-midnight-navy">Sponsors &amp; Placement Slots</h2>
+          <div class="divide-y divide-border-hairline">
+            <div class="py-3 flex items-center justify-between gap-4">
+              <div>
+                <p class="font-title text-title-md text-midnight-navy">[Title Partner Placeholder]</p>
+                <p class="font-body text-label-md text-slate-accessible">Tier: Title Sponsor • Slot: Homepage &amp; Pass Footer</p>
+              </div>
+              <button type="button" class="toggle-pill px-3 py-1.5 bg-success text-on-success rounded-sm font-label text-label-sm uppercase">Active</button>
+            </div>
+            <div class="py-3 flex items-center justify-between gap-4">
+              <div>
+                <p class="font-title text-title-md text-midnight-navy">[Knowledge Partner Placeholder]</p>
+                <p class="font-body text-label-md text-slate-accessible">Tier: Gold Partner • Slot: Sponsors Page</p>
+              </div>
+              <button type="button" class="toggle-pill px-3 py-1.5 bg-warning text-on-warning rounded-sm font-label text-label-sm uppercase">Draft</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- 6. ANNOUNCEMENTS -->
+        <section id="tab-announcements" class="admin-panel hidden bg-pure-white border border-border-hairline p-gutter-xl rounded-sm flex flex-col gap-gutter-lg">
+          <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-midnight-navy">Delegate Announcements &amp; Bulletins</h2>
+          <div class="flex flex-col sm:flex-row gap-2">
+            <input id="ann-input" type="text" placeholder="Publish a new conference bulletin..." class="flex-1 px-3 py-2.5 border border-light-outline-variant rounded-sm text-body-md">
+            <button id="btn-publish-ann" type="button" class="px-gutter-lg py-2.5 bg-midnight-navy text-pure-white rounded-sm font-label text-label-md uppercase hover:bg-navy-80">Publish</button>
+          </div>
+          <ul id="ann-list" class="divide-y divide-border-hairline">
+            <li class="py-3 flex items-center justify-between gap-2">
+              <span class="font-body text-body-md text-midnight-navy">Study guides for UNSC &amp; UNGA DISEC are now live on the Committees page.</span>
+              <span class="px-2.5 py-0.5 bg-success text-on-success rounded-sm font-label text-label-sm uppercase">Live</span>
+            </li>
+          </ul>
+        </section>
+
+        <!-- 7. ENQUIRIES -->
+        <section id="tab-enquiries" class="admin-panel hidden bg-pure-white border border-border-hairline p-gutter-xl rounded-sm flex flex-col gap-gutter-md">
+          <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-midnight-navy">Delegate &amp; Faculty Enquiries</h2>
+          <div class="divide-y divide-border-hairline">
+            <div class="py-3 flex flex-wrap items-center justify-between gap-4">
+              <div>
+                <p class="font-title text-title-md text-midnight-navy">Delegation Fee Waiver Query — [University Placeholder]</p>
+                <p class="font-body text-label-md text-slate-accessible">From: faculty.advisor@university.edu • Received [UTC Placeholder]</p>
+              </div>
+              <button type="button" class="btn-resolve-enq px-3 py-1.5 bg-midnight-navy text-pure-white rounded-sm font-label text-label-sm uppercase">Mark Resolved</button>
+            </div>
+            <div class="py-3 flex flex-wrap items-center justify-between gap-4">
+              <div>
+                <p class="font-title text-title-md text-midnight-navy">Non-SRM ID Upload Format Question</p>
+                <p class="font-body text-label-md text-slate-accessible">From: delegate@college.edu • Received [UTC Placeholder]</p>
+              </div>
+              <span class="px-2.5 py-1 bg-success text-on-success rounded-sm font-label text-label-sm uppercase">Resolved</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- 8. TEAM ACCESS -->
+        <section id="tab-team" class="admin-panel hidden bg-pure-white border border-border-hairline p-gutter-xl rounded-sm flex flex-col gap-gutter-md">
+          <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-midnight-navy">Team Access &amp; Staff RBAC</h2>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="bg-light-surface border-b border-border-hairline">
+                  <th class="p-gutter-md font-label text-label-md uppercase text-navy-70">Staff Member</th>
+                  <th class="p-gutter-md font-label text-label-md uppercase text-navy-70">Role</th>
+                  <th class="p-gutter-md font-label text-label-md uppercase text-navy-70">MFA</th>
+                  <th class="p-gutter-md font-label text-label-md uppercase text-navy-70">Status</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-border-hairline">
+                <tr>
+                  <td class="p-gutter-md font-body text-body-md text-midnight-navy">secretariat@srmmun.org</td>
+                  <td class="p-gutter-md font-label text-label-sm uppercase text-navy-70">Super Admin</td>
+                  <td class="p-gutter-md"><span class="px-2 py-0.5 bg-success text-on-success rounded-sm font-label text-label-sm uppercase">TOTP Active</span></td>
+                  <td class="p-gutter-md"><span class="font-label text-label-sm uppercase text-midnight-navy">Active</span></td>
+                </tr>
+                <tr>
+                  <td class="p-gutter-md font-body text-body-md text-midnight-navy">gate.desk@srmmun.org</td>
+                  <td class="p-gutter-md font-label text-label-sm uppercase text-navy-70">Gate Officer</td>
+                  <td class="p-gutter-md"><span class="px-2 py-0.5 bg-success text-on-success rounded-sm font-label text-label-sm uppercase">TOTP Active</span></td>
+                  <td class="p-gutter-md"><span class="font-label text-label-sm uppercase text-midnight-navy">Active</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- 9. SITE SETTINGS -->
+        <section id="tab-settings" class="admin-panel hidden bg-pure-white border border-border-hairline p-gutter-xl rounded-sm flex flex-col gap-gutter-lg">
+          <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-midnight-navy">Conference Site Settings</h2>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+            <label class="flex flex-col gap-1.5">
+              <span class="font-label text-label-sm uppercase text-navy-70">Conference Edition</span>
+              <input type="text" value="SRMMUN [Year Placeholder]" class="px-3 py-2 border border-light-outline-variant rounded-sm text-body-md">
+            </label>
+            <label class="flex flex-col gap-1.5">
+              <span class="font-label text-label-sm uppercase text-navy-70">Conference Dates</span>
+              <input type="text" value="[Conference Dates Placeholder]" class="px-3 py-2 border border-light-outline-variant rounded-sm text-body-md">
+            </label>
+            <label class="flex flex-col gap-1.5">
+              <span class="font-label text-label-sm uppercase text-navy-70">Primary Venue</span>
+              <input type="text" value="[Venue Placeholder], SRMIST Delhi-NCR" class="px-3 py-2 border border-light-outline-variant rounded-sm text-body-md">
+            </label>
+            <label class="flex flex-col gap-1.5">
+              <span class="font-label text-label-sm uppercase text-navy-70">Delegate Fee</span>
+              <input type="text" value="INR [Fee Placeholder]" class="px-3 py-2 border border-light-outline-variant rounded-sm text-body-md">
+            </label>
+          </div>
+          <div class="flex items-center gap-gutter-md">
+            <button id="btn-save-settings" type="button" class="px-gutter-lg py-2.5 bg-midnight-navy text-pure-white rounded-sm font-label text-label-md uppercase hover:bg-navy-80">Save Settings</button>
+            <span id="settings-saved-msg" class="hidden font-body text-label-md text-success">Settings updated and synced.</span>
+          </div>
+        </section>
+
+        <!-- 10. AUDIT LOGS -->
+        <section id="tab-audit" class="admin-panel hidden bg-pure-white border border-border-hairline p-gutter-xl rounded-sm flex flex-col gap-gutter-md">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-midnight-navy">Immutable Staff Audit Trail</h2>
+            <div class="flex flex-wrap items-center gap-2">
+              <button type="button" data-audit-filter="all" class="audit-filter-btn px-3 py-1 bg-midnight-navy text-pure-white rounded-sm font-label text-label-sm uppercase">All</button>
+              <button type="button" data-audit-filter="webhook" class="audit-filter-btn px-3 py-1 bg-light-surface text-navy-70 border border-border-hairline rounded-sm font-label text-label-sm uppercase">Webhooks</button>
+              <button type="button" data-audit-filter="rbac" class="audit-filter-btn px-3 py-1 bg-light-surface text-navy-70 border border-border-hairline rounded-sm font-label text-label-sm uppercase">Staff RBAC</button>
+            </div>
+          </div>
+          <div class="divide-y divide-border-hairline">
+            <div data-audit-cat="webhook" class="audit-row py-3 flex flex-wrap items-center justify-between gap-2">
+              <span data-design-text-token="body-md" class="font-body text-body-md text-midnight-navy">Webhook <code class="text-navy-70">payment.captured</code> reconciled idempotently</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-slate-accessible tabular-nums">UTC [Timestamp] • System</span>
+            </div>
+            <div data-audit-cat="rbac" class="audit-row py-3 flex flex-wrap items-center justify-between gap-2">
+              <span data-design-text-token="body-md" class="font-body text-body-md text-midnight-navy">Signed URL issued for private College ID inspection</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-slate-accessible tabular-nums">UTC [Timestamp] • Staff RBAC</span>
+            </div>
+            <div data-audit-cat="rbac" class="audit-row py-3 flex flex-wrap items-center justify-between gap-2">
+              <span data-design-text-token="body-md" class="font-body text-body-md text-midnight-navy">Participant Pass re-issue request queued for delegate email dispatch</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-slate-accessible tabular-nums">UTC [Timestamp] • Pass Service</span>
+            </div>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (!reduced && typeof anime === 'function') {
+        anime({ targets: '.stat-card', translateY: [16, 0], opacity: [0, 1], duration: 480, delay: anime.stagger(70), easing: 'easeOutExpo' });
+      }
+
+      // Sidebar Navigation across all 10 Admin Modules
+      var tabs = document.querySelectorAll('.admin-tab');
+      var panels = document.querySelectorAll('.admin-panel');
+      tabs.forEach(function (t) {
+        t.addEventListener('click', function () {
+          var key = t.getAttribute('data-admin-tab');
+          tabs.forEach(function (x) {
+            var active = x.getAttribute('data-admin-tab') === key;
+            x.className = active
+              ? 'admin-tab w-full flex items-center gap-2.5 px-3 py-2 bg-midnight-navy text-pure-white rounded-sm font-label text-label-md text-left'
+              : 'admin-tab w-full flex items-center gap-2.5 px-3 py-2 text-navy-70 hover:bg-light-surface rounded-sm font-label text-label-md text-left';
+          });
+          panels.forEach(function (p) { p.classList.toggle('hidden', p.id !== 'tab-' + key); });
+        });
+      });
+
+      // QR Check-in simulation
+      var checkedCount = 84;
+      var checkedOnce = false;
+      var scanFeed = document.getElementById('qr-scan-feed');
+      document.getElementById('btn-verify-qr').addEventListener('click', function () {
+        var tok = (document.getElementById('qr-token-input').value || '').trim().toUpperCase() || 'SRMMUN-PASS-8F3A9C';
+        document.getElementById('qr-token-echo').textContent = tok;
+        var pill = document.getElementById('qr-status-pill');
+        var meta = document.getElementById('qr-delegate-meta');
+        var li = document.createElement('li');
+        li.className = 'py-1.5 flex items-center justify-between gap-2';
+
+        if (!checkedOnce) {
+          checkedOnce = true;
+          checkedCount += 1;
+          document.getElementById('checked-in-count').textContent = String(checkedCount);
+          pill.className = 'font-label text-label-md uppercase px-3 py-1 bg-success text-on-success rounded-sm';
+          pill.textContent = 'CHECK-IN CONFIRMED';
+          meta.textContent = 'SRMIST Delhi-NCR • Payment: CAPTURED • Checked in just now';
+          li.innerHTML = '<span class="text-midnight-navy tabular-nums">' + tok + '</span><span class="font-label text-label-sm uppercase text-success">Checked In • Just Now</span>';
+        } else {
+          pill.className = 'font-label text-label-md uppercase px-3 py-1 bg-warning text-on-warning rounded-sm';
+          pill.textContent = 'ALREADY CHECKED IN';
+          meta.textContent = 'Duplicate scan blocked • Single-use pass already redeemed';
+          li.innerHTML = '<span class="text-midnight-navy tabular-nums">' + tok + '</span><span class="font-label text-label-sm uppercase text-warning">Duplicate Blocked</span>';
+        }
+        scanFeed.insertBefore(li, scanFeed.firstChild);
+      });
+
+      document.getElementById('btn-reset-qr').addEventListener('click', function () {
+        checkedOnce = false;
+        var pill = document.getElementById('qr-status-pill');
+        pill.className = 'font-label text-label-md uppercase px-3 py-1 bg-success text-on-success rounded-sm';
+        pill.textContent = 'READY TO VERIFY';
+        document.getElementById('qr-delegate-meta').textContent = 'SRMIST Delhi-NCR • Payment: CAPTURED • Entry: Not Yet Checked In';
+      });
+
+      // Registration Queue Filters & Actions
+      document.querySelectorAll('.reg-filter-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var filter = btn.getAttribute('data-reg-filter');
+          document.querySelectorAll('.reg-filter-btn').forEach(function (b) {
+            var active = b.getAttribute('data-reg-filter') === filter;
+            b.className = active
+              ? 'reg-filter-btn px-3 py-1.5 bg-midnight-navy text-pure-white rounded-sm font-label text-label-sm uppercase'
+              : 'reg-filter-btn px-3 py-1.5 bg-light-surface text-navy-70 border border-border-hairline rounded-sm font-label text-label-sm uppercase';
+          });
+          document.querySelectorAll('#tab-registrations tbody tr').forEach(function (row) {
+            row.classList.toggle('hidden', filter !== 'all' && row.getAttribute('data-reg-type') !== filter);
+          });
+        });
+      });
+
+      var previewPanel = document.getElementById('signed-preview-panel');
+      document.querySelectorAll('.btn-preview-id').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          document.getElementById('signed-preview-label').textContent = btn.getAttribute('data-preview-doc') + ' • Verified readable';
+          previewPanel.classList.remove('hidden');
+        });
+      });
+      document.getElementById('btn-close-preview').addEventListener('click', function () {
+        previewPanel.classList.add('hidden');
+      });
+
+      var pendingCount = 7;
+      document.querySelectorAll('.btn-approve-id').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var badge = btn.closest('tr').querySelector('.id-status');
+          badge.className = 'id-status px-2.5 py-1 bg-success text-on-success rounded-sm font-label text-label-sm uppercase';
+          badge.textContent = 'ID Approved';
+          btn.disabled = true;
+          btn.textContent = 'Approved';
+          btn.className = 'px-3 py-1.5 bg-border-hairline text-slate-accessible rounded-sm font-label text-label-sm uppercase cursor-not-allowed';
+          pendingCount = Math.max(0, pendingCount - 1);
+          document.getElementById('pending-id-count').textContent = String(pendingCount);
+        });
+      });
+
+      document.querySelectorAll('.btn-dispatch-pass').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var badge = btn.closest('tr').querySelector('.id-status');
+          badge.className = 'id-status px-2.5 py-1 bg-success text-on-success rounded-sm font-label text-label-sm uppercase';
+          badge.textContent = 'Pass Dispatched';
+          btn.disabled = true;
+          btn.textContent = 'Dispatched';
+          btn.className = 'px-3 py-1.5 bg-border-hairline text-slate-accessible rounded-sm font-label text-label-sm uppercase cursor-not-allowed';
+        });
+      });
+
+      // Toggle pills for Committees & Sponsors
+      document.querySelectorAll('.toggle-pill').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var isOpen = btn.textContent.trim() === 'Open' || btn.textContent.trim() === 'Active';
+          if (btn.textContent.trim() === 'Open' || btn.textContent.trim() === 'Paused') {
+            btn.textContent = isOpen ? 'Paused' : 'Open';
+          } else {
+            btn.textContent = isOpen ? 'Draft' : 'Active';
+          }
+          btn.className = isOpen
+            ? 'toggle-pill px-3 py-1.5 bg-warning text-on-warning rounded-sm font-label text-label-sm uppercase'
+            : 'toggle-pill px-3 py-1.5 bg-success text-on-success rounded-sm font-label text-label-sm uppercase';
+        });
+      });
+
+      // Announcements
+      document.getElementById('btn-publish-ann').addEventListener('click', function () {
+        var inp = document.getElementById('ann-input');
+        var val = (inp.value || '').trim();
+        if (!val) return;
+        var li = document.createElement('li');
+        li.className = 'py-3 flex items-center justify-between gap-2';
+        li.innerHTML = '<span class="font-body text-body-md text-midnight-navy"></span><span class="px-2.5 py-0.5 bg-success text-on-success rounded-sm font-label text-label-sm uppercase">Live</span>';
+        li.firstChild.textContent = val;
+        document.getElementById('ann-list').insertBefore(li, document.getElementById('ann-list').firstChild);
+        inp.value = '';
+      });
+
+      // Enquiries
+      document.querySelectorAll('.btn-resolve-enq').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          btn.disabled = true;
+          btn.textContent = 'Resolved';
+          btn.className = 'px-2.5 py-1 bg-success text-on-success rounded-sm font-label text-label-sm uppercase cursor-default';
+        });
+      });
+
+      // Site Settings
+      document.getElementById('btn-save-settings').addEventListener('click', function () {
+        document.getElementById('settings-saved-msg').classList.remove('hidden');
+      });
+
+      // Audit Log Filters
+      document.querySelectorAll('.audit-filter-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var f = btn.getAttribute('data-audit-filter');
+          document.querySelectorAll('.audit-filter-btn').forEach(function (b) {
+            var active = b.getAttribute('data-audit-filter') === f;
+            b.className = active
+              ? 'audit-filter-btn px-3 py-1 bg-midnight-navy text-pure-white rounded-sm font-label text-label-sm uppercase'
+              : 'audit-filter-btn px-3 py-1 bg-light-surface text-navy-70 border border-border-hairline rounded-sm font-label text-label-sm uppercase';
+          });
+          document.querySelectorAll('.audit-row').forEach(function (row) {
+            row.classList.toggle('hidden', f !== 'all' && row.getAttribute('data-audit-cat') !== f);
+          });
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

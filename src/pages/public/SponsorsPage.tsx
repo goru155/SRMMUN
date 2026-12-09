@@ -9,11 +9,30 @@ import {
 } from '@/animations/motion';
 import { useDocumentTitle } from '@/hooks/useDocumentTitle';
 import { SEED_SITE_SETTINGS, SEED_SPONSORS } from '@/services/seedData';
+import { getActiveSponsors } from '@/services/public-data';
+import type { SponsorItem } from '@/types';
 
+// Lists active sponsors from Supabase, while keeping sample cards for an empty project.
 export function SponsorsPage() {
   useDocumentTitle('Sponsors & Partners');
   const rootRef = useRef<HTMLDivElement | null>(null);
   const [logoError, setLogoError] = useState(false);
+  const [sponsors, setSponsors] = useState<SponsorItem[]>(SEED_SPONSORS);
+
+  useEffect(() => {
+    // Inactive database entries are filtered by the public query and never shown here.
+    let active = true;
+    void getActiveSponsors()
+      .then((rows) => {
+        if (active && rows.length > 0) setSponsors(rows);
+      })
+      .catch((error: unknown) => {
+        console.error('Unable to load sponsors from Supabase; using sample content.', error);
+      });
+    return () => {
+      active = false;
+    };
+  }, []);
 
   useHeroEntrance(rootRef, '.hero-stagger');
 
@@ -33,8 +52,8 @@ export function SponsorsPage() {
     };
   }, []);
 
-  const titleSponsors = SEED_SPONSORS.filter((s) => s.tier === 'TITLE');
-  const associateSponsors = SEED_SPONSORS.filter((s) => s.tier === 'ASSOCIATE');
+  const titleSponsors = sponsors.filter((s) => s.tier === 'TITLE');
+  const associateSponsors = sponsors.filter((s) => s.tier === 'ASSOCIATE');
 
   return (
     <div ref={rootRef}>

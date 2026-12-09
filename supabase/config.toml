@@ -1,4 +1,4 @@
-# Supabase local configuration scaffold (Milestone 3 will populate project_id and function settings)
+# Supabase local configuration for the cultural fest project.
 [api]
 enabled = true
 port = 54321
@@ -14,3 +14,21 @@ major_version = 15
 enabled = true
 site_url = "http://localhost:5173"
 enable_signup = false
+
+[functions.send-email-otp]
+verify_jwt = false
+
+[functions.verify-email-otp]
+verify_jwt = false
+
+[functions.create-registration]
+verify_jwt = false
+
+[functions.get-registration-config]
+verify_jwt = false
+
+[functions.upload-college-id]
+verify_jwt = false
+
+[functions.submit-contact-enquiry]
+verify_jwt = false

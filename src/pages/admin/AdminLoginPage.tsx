@@ -1,20 +1,30 @@
-import { useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { useEffect, useState } from 'react';
+import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { useDocumentTitle } from '@/hooks/useDocumentTitle';
 import { isValidEmail } from '@/lib/validation';
 import { BRAND_ASSETS } from '@/services/seedData';
+import { supabase } from '@/services/supabase';
 
+// Staff accounts are created by the project owner; this page only signs them in.
 export function AdminLoginPage() {
   useDocumentTitle('Staff Admin Sign-In');
   const navigate = useNavigate();
+  const [searchParams] = useSearchParams();
 
-  const [email, setEmail] = useState('secretariat@srmmun.org');
+  const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
-  const [totpCode, setTotpCode] = useState('');
   const [error, setError] = useState<string | null>(null);
   const [crestError, setCrestError] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
 
-  const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
+  useEffect(() => {
+    // The route guard adds this hint when an authenticated account lacks a staff profile.
+    if (searchParams.get('error') === 'staff-access') {
+      setError('This account does not have a staff profile. Ask the project administrator to provision staff access.');
+    }
+  }, [searchParams]);
+
+  const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     setError(null);
 
@@ -22,13 +32,40 @@ export function AdminLoginPage() {
       setError('Enter a valid staff email address.');
       return;
     }
-    if (password.length < 6) {
-      setError('Enter your staff password (preview accepts any 6+ characters).');
+    if (!password) {
+      setError('Enter your staff password.');
+      return;
+    }
+    if (!supabase) {
+      setError('Supabase is not configured. Add the public project URL and publishable key to .env.local.');
       return;
     }
 
-    // Milestone 3 & 6 will authenticate via Supabase Auth + MFA + profiles RBAC.
-    navigate('/admin');
+    setSubmitting(true);
+    // Password authentication is handled by Supabase; no password is stored by this app.
+    const { data, error: authError } = await supabase.auth.signInWithPassword({
+      email: email.trim(),
+      password,
+    });
+    if (authError || !data.user) {
+      setError(authError?.message ?? 'Unable to sign in. Check your credentials.');
+      setSubmitting(false);
+      return;
+    }
+
+    // Check staff membership before showing the console; RLS applies the role checks too.
+    const { data: profile, error: profileError } = await supabase
+      .from('profiles')
+      .select('id')
+      .eq('id', data.user.id)
+      .maybeSingle();
+    if (profileError || !profile) {
+      await supabase.auth.signOut();
+      setError('This account does not have a staff profile. Ask the project administrator to provision staff access.');
+      setSubmitting(false);
+      return;
+    }
+    navigate('/admin', { replace: true });
   };
 
   return (
@@ -112,23 +149,6 @@ export function AdminLoginPage() {
               />
             </label>
 
-            <label className="flex flex-col gap-1.5">
-              <span className="font-label text-label-md text-midnight-navy">
-                Authenticator TOTP Code (If MFA Enabled)
-              </span>
-              <input
-                type="text"
-                inputMode="numeric"
-                maxLength={6}
-                value={totpCode}
-                onChange={(e) =>
-                  setTotpCode(e.target.value.replace(/[^0-9]/g, '').slice(0, 6))
-                }
-                placeholder="6-digit TOTP (optional in preview)"
-                className="rounded-sm border border-light-outline-variant bg-pure-white px-3 py-2.5 text-body-md tabular-nums text-midnight-navy"
-              />
-            </label>
-
             {error ? (
               <div
                 role="alert"
@@ -143,7 +163,7 @@ export function AdminLoginPage() {
               data-component-type="button"
               className="mt-1 inline-flex items-center justify-center gap-gutter-sm rounded-sm bg-midnight-navy px-gutter-xl py-3 font-label text-label-lg uppercase text-pure-white transition-colors hover:bg-navy-80"
             >
-              <span>Sign In to Staff Console</span>
+              <span>{submitting ? 'Signing In…' : 'Sign In to Staff Console'}</span>
               <span className="material-symbols-outlined text-title-md" aria-hidden="true">
                 login
               </span>

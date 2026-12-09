@@ -21,6 +21,8 @@ import {
   SEED_SITE_SETTINGS,
   SEED_SPONSORS,
 } from '@/services/seedData';
+import { getActiveSponsors, getPublicSchedule, getPublishedEvents, getSiteSettings } from '@/services/public-data';
+import type { CommitteeItem, ScheduleSession, SiteSettings, SponsorItem } from '@/types';
 
 export function HomePage() {
   useDocumentTitle('Where Diplomacy Meets Ideas | SRMIST Delhi-NCR');
@@ -41,12 +43,58 @@ export function HomePage() {
   const [activeScheduleDay, setActiveScheduleDay] = useState<1 | 2>(1);
   const [hoverPreviewSrc, setHoverPreviewSrc] = useState<string | null>(null);
   const [crestError, setCrestError] = useState(false);
+  const [siteSettings, setSiteSettings] = useState<SiteSettings>(SEED_SITE_SETTINGS);
+  const [committees, setCommittees] = useState<CommitteeItem[]>(SEED_COMMITTEES);
+  const [scheduleSessions, setScheduleSessions] = useState<ScheduleSession[]>(SEED_SCHEDULE_SESSIONS);
+  const [sponsors, setSponsors] = useState<SponsorItem[]>(SEED_SPONSORS);
+
+  useEffect(() => {
+    // Load each public data group independently; one failed query should not discard the others.
+    // Seed content remains in state unless Supabase returns actual rows.
+    let active = true;
+    void Promise.allSettled([
+      getSiteSettings(),
+      getPublishedEvents(),
+      getPublicSchedule(),
+      getActiveSponsors(),
+    ]).then(([settingsResult, eventsResult, scheduleResult, sponsorsResult]) => {
+      if (!active) return;
+      if (settingsResult.status === 'fulfilled') {
+        const live = settingsResult.value;
+        // Some settings start blank in a new database; fill those fields from sample content.
+        setSiteSettings({
+          ...SEED_SITE_SETTINGS,
+          ...live,
+          hostInstitution: live.hostInstitution || SEED_SITE_SETTINGS.hostInstitution,
+          campusAddress: live.campusAddress || SEED_SITE_SETTINGS.campusAddress,
+          editionLabel: live.editionLabel || SEED_SITE_SETTINGS.editionLabel,
+          tagline: live.tagline || SEED_SITE_SETTINGS.tagline,
+          datesLabel: live.datesLabel || SEED_SITE_SETTINGS.datesLabel,
+          venue: live.venue || SEED_SITE_SETTINGS.venue,
+          contactEmail: live.contactEmail || SEED_SITE_SETTINGS.contactEmail,
+          contactPhone: live.contactPhone || SEED_SITE_SETTINGS.contactPhone,
+          socialLinks: Object.keys(live.socialLinks).length ? live.socialLinks : SEED_SITE_SETTINGS.socialLinks,
+        });
+      } else {
+        console.error('Unable to load site settings from Supabase; using sample content.', settingsResult.reason);
+      }
+      if (eventsResult.status === 'fulfilled' && eventsResult.value.length) setCommittees(eventsResult.value);
+      else if (eventsResult.status === 'rejected') console.error('Unable to load events from Supabase; using sample content.', eventsResult.reason);
+      if (scheduleResult.status === 'fulfilled' && scheduleResult.value.length) setScheduleSessions(scheduleResult.value);
+      else if (scheduleResult.status === 'rejected') console.error('Unable to load schedule from Supabase; using sample content.', scheduleResult.reason);
+      if (sponsorsResult.status === 'fulfilled' && sponsorsResult.value.length) setSponsors(sponsorsResult.value);
+      else if (sponsorsResult.status === 'rejected') console.error('Unable to load sponsors from Supabase; using sample content.', sponsorsResult.reason);
+    });
+    return () => {
+      active = false;
+    };
+  }, []);
 
   const selectedCommittee =
-    SEED_COMMITTEES.find((c) => c.id === selectedCommitteeId) ??
-    SEED_COMMITTEES[0];
+    committees.find((c) => c.id === selectedCommitteeId) ??
+    committees[0];
 
-  const schedulePreviewSessions = SEED_SCHEDULE_SESSIONS.filter(
+  const schedulePreviewSessions = scheduleSessions.filter(
     (s) => s.dayNumber === activeScheduleDay,
   ).slice(0, 3);
 
@@ -302,7 +350,7 @@ export function HomePage() {
     event.currentTarget.style.setProperty('--journey-pointer-angle', '0deg');
   };
 
-  const heroTitleWords = SEED_SITE_SETTINGS.tagline.split(/\s+/);
+  const heroTitleWords = siteSettings.tagline.split(/\s+/);
 
   return (
     <div ref={rootRef} className="relative">
@@ -331,21 +379,21 @@ export function HomePage() {
           <div className="col-span-12 flex flex-col gap-gutter-md lg:col-span-8 lg:gap-gutter-lg">
             <div className="hero-stagger flex flex-wrap items-center gap-gutter-sm lg:gap-gutter-md">
               <span className="rounded-sm border border-antique-gold/60 px-3 py-1 font-label text-label-sm uppercase text-antique-gold lg:text-label-md">
-                {SEED_SITE_SETTINGS.editionLabel}
+                {siteSettings.editionLabel}
               </span>
               <span className="font-label text-label-sm uppercase text-ice-blue lg:text-label-md">
-                {SEED_SITE_SETTINGS.datesLabel}
+                {siteSettings.datesLabel}
               </span>
               <span className="hidden text-antique-gold sm:inline" aria-hidden="true">
                 •
               </span>
               <span className="font-label text-label-sm uppercase text-ice-blue lg:text-label-md">
-                {SEED_SITE_SETTINGS.hostInstitution} • {SEED_SITE_SETTINGS.venue}
+                {siteSettings.hostInstitution} • {siteSettings.venue}
               </span>
             </div>
 
             <h1
-              aria-label={SEED_SITE_SETTINGS.tagline}
+              aria-label={siteSettings.tagline}
               className="font-display text-display-lg text-balance uppercase text-pure-white"
             >
               {heroTitleWords.map((word, idx) => (
@@ -410,7 +458,7 @@ export function HomePage() {
                   Official Conference Crest
                 </p>
                 <p className="font-body text-label-md text-slate-accessible">
-                  {SEED_SITE_SETTINGS.hostInstitution}
+                  {siteSettings.hostInstitution}
                 </p>
               </div>
             </div>
@@ -583,7 +631,7 @@ export function HomePage() {
               onMouseLeave={() => setHoverPreviewSrc(null)}
               className="col-span-12 divide-y divide-antique-gold/25 border-b border-antique-gold/25 lg:col-span-7"
             >
-              {SEED_COMMITTEES.map((committee, index) => {
+              {committees.map((committee, index) => {
                 const isActive = committee.id === selectedCommittee.id;
                 const num = String(index + 1).padStart(2, '0');
                 return (
@@ -900,7 +948,7 @@ export function HomePage() {
                 will appear here once finalized.
               </p>
               <div className="grid grid-cols-1 gap-gutter-md sm:grid-cols-2">
-                {SEED_SPONSORS.slice(1, 5).map((slot) => (
+                {sponsors.slice(1, 5).map((slot) => (
                   <div
                     key={slot.id}
                     className="rounded-sm border border-dashed border-border-hairline p-gutter-lg text-center"

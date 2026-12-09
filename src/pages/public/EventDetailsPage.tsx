@@ -1,21 +1,39 @@
+import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { useDocumentTitle } from '@/hooks/useDocumentTitle';
 import { formatPaiseToINR } from '@/lib/format';
+import { getPublishedEvents } from '@/services/public-data';
 import { SEED_COMMITTEES, SEED_SITE_SETTINGS } from '@/services/seedData';
+import type { CommitteeItem } from '@/types';
 
 export function EventDetailsPage() {
   const { slug } = useParams<{ slug: string }>();
 
-  const committee =
+  const fallbackCommittee =
     SEED_COMMITTEES.find((c) => c.slug === slug || c.id === slug) ??
     SEED_COMMITTEES[0];
+  const [liveCommittee, setLiveCommittee] = useState<CommitteeItem | null>(null);
+
+  useEffect(() => {
+    let active = true;
+    void getPublishedEvents()
+      .then((events) => {
+        if (active) setLiveCommittee(events.find((event) => event.slug === slug || event.id === slug) ?? null);
+      })
+      .catch(() => {
+        if (active) setLiveCommittee(null);
+      });
+    return () => { active = false; };
+  }, [slug]);
+
+  const committee = liveCommittee ?? fallbackCommittee;
 
   useDocumentTitle(committee.title);
 
   const feeDisplay =
     committee.feePaise !== null
       ? formatPaiseToINR(committee.feePaise)
-      : 'INR [Placeholder]';
+      : 'Fee to be announced';
 
   return (
     <div>
@@ -34,7 +52,7 @@ export function EventDetailsPage() {
           <div className="mt-gutter-lg grid grid-cols-12 items-end gap-gutter-xl">
             <div className="col-span-12 flex flex-col gap-gutter-md lg:col-span-8">
               <span className="font-label text-label-md uppercase text-antique-gold">
-                {committee.categoryLabel} • {committee.delegationFormat}
+                {[committee.categoryLabel, committee.delegationFormat].filter(Boolean).join(' • ')}
               </span>
               <h1 className="font-display text-display-md text-balance uppercase text-pure-white lg:text-display-lg">
                 {committee.title}
@@ -63,13 +81,11 @@ export function EventDetailsPage() {
 
       <section className="mx-auto grid max-w-[1360px] grid-cols-12 gap-gutter-xl px-gutter-md py-section lg:px-gutter-lg">
         <div className="col-span-12 flex flex-col gap-gutter-lg lg:col-span-7">
-          <div className="overflow-hidden rounded-sm border border-border-hairline bg-pure-white p-gutter-sm">
-            <img
-              src={committee.bannerImageUrl}
-              alt={committee.title}
-              className="h-64 w-full object-cover lg:h-80"
-            />
-          </div>
+          {committee.bannerImageUrl ? (
+            <div className="overflow-hidden rounded-sm border border-border-hairline bg-pure-white p-gutter-sm">
+              <img src={committee.bannerImageUrl} alt={committee.title} className="h-64 w-full object-cover lg:h-80" />
+            </div>
+          ) : null}
 
           <div className="flex flex-col gap-gutter-md rounded-sm border border-border-hairline bg-pure-white p-gutter-xl">
             <span className="font-label text-label-sm uppercase text-navy-70">
@@ -82,9 +98,7 @@ export function EventDetailsPage() {
               {committee.shortDescription}
             </p>
             <p className="font-body text-body-md text-light-on-surface-variant">
-              All participants must register individually, verify their email
-              address via 6-digit Email OTP, and complete fee settlement prior to
-              receiving an opaque QR entry pass.
+              Participants register individually and verify their email through a 6-digit code. Payment and entry passes will be added in the next milestone.
             </p>
           </div>
         </div>
@@ -108,7 +122,7 @@ export function EventDetailsPage() {
                   Availability
                 </dt>
                 <dd className="font-title text-title-md tabular-nums text-midnight-navy">
-                  {committee.remainingSpots} / {committee.capacity} Seats
+                  {committee.capacity == null ? 'No seat limit' : `${committee.remainingSpots ?? committee.capacity} / ${committee.capacity} Seats`}
                 </dd>
               </div>
               <div className="flex justify-between py-3">
@@ -132,7 +146,7 @@ export function EventDetailsPage() {
                   Venue
                 </dt>
                 <dd className="font-body text-body-md text-midnight-navy">
-                  {SEED_SITE_SETTINGS.hostInstitution}
+                  {SEED_SITE_SETTINGS.venue.includes('Placeholder') ? 'To be announced' : SEED_SITE_SETTINGS.venue}
                 </dd>
               </div>
             </dl>

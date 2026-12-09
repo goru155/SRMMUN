@@ -9,6 +9,7 @@ import {
 import { useDocumentTitle } from '@/hooks/useDocumentTitle';
 import { isValidEmail } from '@/lib/validation';
 import { SEED_FAQS, SEED_SITE_SETTINGS } from '@/services/seedData';
+import { submitContactEnquiry } from '@/services/contact';
 
 const ENQUIRY_TOPICS = [
   'General Delegate Enquiry',
@@ -33,6 +34,8 @@ export function ContactPage() {
   const [message, setMessage] = useState('');
   const [formError, setFormError] = useState<string | null>(null);
   const [submitted, setSubmitted] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+  const [emailNotified, setEmailNotified] = useState(false);
   const [openFaqId, setOpenFaqId] = useState<string | null>(SEED_FAQS[0].id);
 
   useHeroEntrance(rootRef, '.hero-stagger');
@@ -50,9 +53,10 @@ export function ContactPage() {
     };
   }, [submitted]);
 
-  const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     setFormError(null);
+    const honeypotValue = (event.currentTarget.elements.namedItem('website') as HTMLInputElement).value;
 
     if (!fullName.trim()) {
       setFormError('Please enter your full name.');
@@ -67,8 +71,23 @@ export function ContactPage() {
       return;
     }
 
-    // Milestone 4 will persist to contact_enquiries & dispatch team email via Edge Function.
-    setSubmitted(true);
+    setSubmitting(true);
+    try {
+      const result = await submitContactEnquiry({
+        name: fullName.trim(),
+        email: email.trim(),
+        subject: topic,
+        message: message.trim(),
+        enquiry_type: topic,
+        website: honeypotValue,
+      });
+      setEmailNotified(result.emailNotified);
+      setSubmitted(true);
+    } catch (error) {
+      setFormError(error instanceof Error ? error.message : 'Unable to submit your enquiry.');
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   return (
@@ -117,6 +136,12 @@ export function ContactPage() {
           </div>
 
           <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-gutter-md">
+            <div aria-hidden="true" className="hidden">
+              <label>
+                Leave this field blank
+                <input name="website" type="text" tabIndex={-1} autoComplete="off" />
+              </label>
+            </div>
             <label className="flex flex-col gap-1.5">
               <span className="font-label text-label-md text-midnight-navy">
                 Full Name *
@@ -202,19 +227,18 @@ export function ContactPage() {
                 role="status"
                 className="rounded-sm border border-success bg-success/10 p-gutter-md font-body text-body-md text-success"
               >
-                Enquiry validated. Backend dispatch to{' '}
-                <code className="font-medium">contact_enquiries</code> and team
-                email alerts will be wired in Milestone 4.
+                Your enquiry has been recorded for the Secretariat.{emailNotified ? ' A notification email was sent to the team.' : ' Team email notifications are not configured yet; the enquiry is saved in the staff console.'}
               </div>
             ) : null}
 
             <button
               type="submit"
+              disabled={submitting}
               data-component-type="button"
               className="inline-flex items-center justify-center gap-gutter-sm rounded-sm bg-midnight-navy px-gutter-xl py-3.5 text-pure-white transition-colors hover:bg-navy-80 active:scale-[0.98]"
             >
               <span className="font-label text-label-lg uppercase">
-                Submit Enquiry
+                {submitting ? 'Sending…' : 'Submit Enquiry'}
               </span>
               <span className="material-symbols-outlined text-title-md" aria-hidden="true">
                 send

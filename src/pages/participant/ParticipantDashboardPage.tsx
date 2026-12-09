@@ -1,275 +1,144 @@
-import { useEffect, useRef, useState } from 'react';
-import { Link, useLocation } from 'react-router-dom';
-import {
-  animate,
-  EASE_EDITORIAL,
-  prefersReducedMotion,
-} from '@/animations/motion';
-import { ParticipantPassCard } from '@/components/dashboard/ParticipantPassCard';
-import { OtpInputGroup } from '@/components/registration/OtpInputGroup';
+import { useEffect, useState } from 'react';
+import { Link, useNavigate } from 'react-router-dom';
 import { useDocumentTitle } from '@/hooks/useDocumentTitle';
-import { isValidEmail } from '@/lib/validation';
-import type { ParticipantRegistrationView } from '@/types';
+import { formatPaiseToINR } from '@/lib/format';
+import { requireSupabase } from '@/services/supabase';
 
-const SAMPLE_REGISTRATION: ParticipantRegistrationView = {
-  id: 'seed-reg-1',
-  registrationCode: '[SRMMUN-2026-XXX]',
-  status: 'CONFIRMED',
-  fullName: '[Delegate Name]',
-  email: 'delegate@institution.edu',
-  phone: '+91 9XXXXXXXXX',
-  institutionType: 'SRM',
-  institutionName: 'SRMIST Delhi-NCR',
-  srmRegistrationNumber: 'RA24****019',
-  collegeIdUploaded: false,
-  emailVerifiedAt: '2026-12-06T09:00:00.000Z',
-  amountPaise: 0,
-  createdAt: '2026-12-06T08:55:00.000Z',
-  event: {
-    id: 'unsc',
-    title: 'United Nations Security Council (UNSC)',
-    slug: 'unsc',
-  },
-  payment: {
-    razorpayOrderId: 'order_sim_placeholder',
-    status: 'CAPTURED',
-    amountPaise: 0,
-    currency: 'INR',
-  },
-  pass: {
-    qrToken: 'SRMMUN-PASS-8F3A9C',
-    checkedIn: false,
-    checkedInAt: null,
-  },
+type DashboardRow = {
+  registration_id: string;
+  registration_code: string;
+  full_name: string;
+  email: string;
+  institution_type: 'SRM' | 'NON_SRM';
+  institution_name: string;
+  amount_paise: number | null;
+  registration_status: 'PENDING' | 'CONFIRMED' | 'FAILED' | 'CANCELLED' | 'REFUNDED';
+  created_at: string;
+  event_title: string;
+  event_slug: string;
+  venue: string | null;
+  starts_at: string | null;
+  ends_at: string | null;
+  payment_status: 'CREATED' | 'AUTHORIZED' | 'CAPTURED' | 'FAILED' | 'REFUNDED' | null;
+  payment_amount_paise: number | null;
+  payment_currency: string | null;
+  qr_token: string | null;
+  checked_in: boolean | null;
+  checked_in_at: string | null;
+  reservation_expires_at: string | null;
 };
 
 export function ParticipantDashboardPage() {
   useDocumentTitle('Delegate Dashboard');
-  const location = useLocation();
-  const state = location.state as { previewEmail?: string } | null;
-
-  const loginPanelRef = useRef<HTMLElement | null>(null);
-  const reqBoxRef = useRef<HTMLDivElement | null>(null);
-
-  const [showOtpLoginPanel, setShowOtpLoginPanel] = useState(false);
-  const [loginEmail, setLoginEmail] = useState(state?.previewEmail ?? '');
-  const [loginOtpSent, setLoginOtpSent] = useState(false);
-  const [loginDigits, setLoginDigits] = useState<string[]>([
-    '7',
-    '3',
-    '1',
-    '9',
-    '4',
-    '2',
-  ]);
-
-  const [showRequestBox, setShowRequestBox] = useState(false);
-  const [requestEmail, setRequestEmail] = useState(state?.previewEmail ?? '');
-  const [requestError, setRequestError] = useState<string | null>(null);
-  const [requestSent, setRequestSent] = useState(false);
+  const navigate = useNavigate();
+  const [rows, setRows] = useState<DashboardRow[]>([]);
+  const [email, setEmail] = useState('');
+  const [loading, setLoading] = useState(true);
+  const [signedIn, setSignedIn] = useState(false);
+  const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
-    if (!showOtpLoginPanel || !loginPanelRef.current || prefersReducedMotion()) {
-      return;
-    }
-    const anim = animate(loginPanelRef.current, {
-      opacity: [0, 1],
-      translateY: [-10, 0],
-      duration: 280,
-      ease: EASE_EDITORIAL,
-    });
-    return () => {
-      anim.revert();
-    };
-  }, [showOtpLoginPanel]);
+    let active = true;
+    const loadDashboard = async () => {
+      try {
+        const client = requireSupabase();
+        const { data: sessionData, error: sessionError } = await client.auth.getSession();
+        if (sessionError) throw sessionError;
+        const session = sessionData.session;
+        if (!session) {
+          if (active) setSignedIn(false);
+          return;
+        }
+        const { data: userData, error: userError } = await client.auth.getUser();
+        if (userError) throw userError;
+        if (active) {
+          setSignedIn(true);
+          setEmail(userData.user.email ?? '');
+        }
 
-  useEffect(() => {
-    if (!showRequestBox || !reqBoxRef.current || prefersReducedMotion()) return;
-    const anim = animate(reqBoxRef.current, {
-      opacity: [0, 1],
-      translateY: [-6, 0],
-      duration: 240,
-      ease: EASE_EDITORIAL,
-    });
-    return () => {
-      anim.revert();
+        // This security-invoker view and RLS return only this user's safe dashboard fields.
+        const { data, error: queryError } = await client
+          .from('participant_dashboard')
+          .select('registration_id,registration_code,full_name,email,institution_type,institution_name,amount_paise,registration_status,created_at,event_title,event_slug,venue,starts_at,ends_at,payment_status,payment_amount_paise,payment_currency,qr_token,checked_in,checked_in_at,reservation_expires_at')
+          .order('created_at', { ascending: false });
+        if (queryError) throw queryError;
+        if (active) setRows((data ?? []) as DashboardRow[]);
+      } catch (loadError) {
+        if (active) setError(loadError instanceof Error ? loadError.message : 'Unable to load your registrations.');
+      } finally {
+        if (active) setLoading(false);
+      }
     };
-  }, [showRequestBox]);
+    void loadDashboard();
+    return () => { active = false; };
+  }, []);
 
-  const handleRequestIdCard = () => {
-    setRequestError(null);
-    if (!isValidEmail(requestEmail)) {
-      setRequestError('Please enter your registered delegate email.');
-      return;
-    }
-    setRequestSent(true);
+  const handleSignOut = async () => {
+    await requireSupabase().auth.signOut();
+    navigate('/login', { replace: true });
   };
 
   return (
-    <div className="flex flex-col gap-gutter-xl">
-      {/* Optional Passwordless OTP Login Drawer (/login) */}
-      {showOtpLoginPanel ? (
-        <section
-          ref={loginPanelRef}
-          className="mx-auto flex w-full max-w-xl flex-col gap-gutter-md rounded-sm border border-antique-gold bg-pure-white p-gutter-xl"
-        >
-          <span className="font-label text-label-md uppercase text-navy-70">
-            Passwordless Participant Login (/login)
-          </span>
-          <h2 className="font-headline text-headline-lg text-midnight-navy">
-            Sign In with Email OTP
-          </h2>
-          <p className="font-body text-body-md text-light-on-surface-variant">
-            No password required. Enter your registered email to receive a
-            6-digit login code.
-          </p>
-          <input
-            type="email"
-            value={loginEmail}
-            onChange={(e) => setLoginEmail(e.target.value)}
-            placeholder="delegate@institution.edu"
-            className="w-full rounded-sm border border-light-outline-variant px-gutter-md py-3 text-body-md"
-          />
-          {loginOtpSent ? (
-            <div className="flex flex-col gap-gutter-sm border-t border-border-hairline pt-gutter-sm">
-              <span className="font-label text-label-sm uppercase text-navy-70">
-                Enter 6-Digit Login Code
-              </span>
-              <OtpInputGroup
-                digits={loginDigits}
-                onChange={setLoginDigits}
-                compact
-              />
-            </div>
-          ) : null}
-          <div className="flex flex-wrap items-center gap-gutter-sm">
-            <button
-              type="button"
-              onClick={() => setLoginOtpSent(true)}
-              className="rounded-sm bg-antique-gold px-gutter-lg py-3 font-label text-label-lg uppercase text-midnight-navy hover:bg-gold-tint"
-            >
-              Send Login OTP
-            </button>
-            <button
-              type="button"
-              onClick={() => setShowOtpLoginPanel(false)}
-              className="rounded-sm bg-midnight-navy px-gutter-lg py-3 font-label text-label-lg uppercase text-pure-white hover:bg-navy-80"
-            >
-              Return to Authenticated Dashboard
-            </button>
-          </div>
-        </section>
+    <section className="mx-auto flex w-full max-w-[1120px] flex-col gap-gutter-xl px-gutter-md py-section lg:px-gutter-lg">
+      <header className="flex flex-wrap items-end justify-between gap-gutter-md border-b border-antique-gold/40 pb-gutter-lg">
+        <div>
+          <span className="font-label text-label-md uppercase text-navy-70">Participant Portal</span>
+          <h1 className="mt-1 font-headline text-display-sm text-midnight-navy">Delegate Dashboard</h1>
+          {signedIn ? <p className="mt-2 font-body text-body-md text-slate-accessible">Signed in as {email}</p> : null}
+        </div>
+        {signedIn ? (
+          <button type="button" onClick={handleSignOut} className="rounded-sm border border-midnight-navy px-gutter-md py-2 font-label text-label-md uppercase text-midnight-navy hover:bg-ice-blue/40">Sign out</button>
+        ) : null}
+      </header>
+
+      {loading ? <p role="status" className="font-body text-body-md text-slate-accessible">Loading your registration…</p> : null}
+      {!loading && !signedIn ? (
+        <div className="flex flex-col gap-gutter-md rounded-sm border border-antique-gold bg-pure-white p-gutter-xl">
+          <h2 className="font-headline text-headline-md text-midnight-navy">Sign in to view your registration</h2>
+          <p className="font-body text-body-md text-slate-accessible">Your dashboard is private. Use the email address you verified during registration.</p>
+          <Link to="/login" className="self-start rounded-sm bg-midnight-navy px-gutter-lg py-3 font-label text-label-lg uppercase text-pure-white">Sign in with email OTP →</Link>
+        </div>
+      ) : null}
+      {error ? <div role="alert" className="rounded-sm border border-error bg-error/10 p-gutter-md font-body text-body-md text-error">{error}</div> : null}
+      {!loading && signedIn && !error && rows.length === 0 ? (
+        <div className="flex flex-col gap-gutter-md rounded-sm border border-border-hairline bg-pure-white p-gutter-xl">
+          <h2 className="font-headline text-headline-md text-midnight-navy">No registrations found</h2>
+          <p className="font-body text-body-md text-slate-accessible">This email does not have a registration yet. Start an application when event registration is open.</p>
+          <Link to="/register" className="self-start rounded-sm bg-midnight-navy px-gutter-lg py-3 font-label text-label-lg uppercase text-pure-white">View open events →</Link>
+        </div>
       ) : null}
 
-      {/* CENTERPIECE: Official SRMMUN Dynamic Delegate ID Card */}
-      <section className="grid grid-cols-12 items-start gap-gutter-xl">
-        <div className="col-span-12 flex flex-col gap-gutter-md lg:col-span-5">
-          <span className="font-label text-label-md uppercase text-navy-70">
-            01 / Official Credentials
-          </span>
-          <h1 className="font-headline text-display-md text-midnight-navy">
-            Welcome, {SAMPLE_REGISTRATION.fullName}.
-          </h1>
-          <p className="font-body text-body-md text-light-on-surface-variant">
-            Your registration, settlement record, council schedule, and opaque
-            QR entry pass are all housed inside your dynamic credential card.
-            Select any tab on the card to inspect details.
-          </p>
-
-          <div className="flex flex-wrap items-center gap-gutter-sm pt-gutter-xs">
-            <span className="rounded-sm bg-success px-3 py-1 font-label text-label-sm uppercase text-on-success">
-              Email Verified
-            </span>
-            <span className="rounded-sm bg-success px-3 py-1 font-label text-label-sm uppercase text-on-success">
-              Payment Captured
-            </span>
-            <span className="rounded-sm bg-ice-blue px-3 py-1 font-label text-label-sm uppercase text-midnight-navy">
-              Check-In: Pending
-            </span>
-          </div>
-
-          <div className="flex flex-wrap items-center gap-gutter-sm pt-gutter-xs">
-            <button
-              type="button"
-              onClick={() => setShowOtpLoginPanel((prev) => !prev)}
-              className="rounded-sm border border-antique-gold/60 bg-midnight-navy px-gutter-md py-2 font-label text-label-sm uppercase text-antique-gold transition-colors hover:bg-navy-80"
-            >
-              {showOtpLoginPanel ? 'Close /login OTP' : 'Switch Account (/login OTP)'}
-            </button>
-            <Link
-              to="/login"
-              className="font-label text-label-sm uppercase text-navy-70 underline hover:text-midnight-navy"
-            >
-              Open Full /login Page →
-            </Link>
-          </div>
-
-          {/* Ask for ID Card if missing */}
-          <div className="mt-gutter-xs flex flex-col gap-gutter-sm border-t border-border-hairline pt-gutter-md">
-            <button
-              type="button"
-              onClick={() => {
-                setShowRequestBox((prev) => !prev);
-                setRequestSent(false);
-                setRequestError(null);
-              }}
-              className="inline-flex items-center gap-2 self-start border-b border-antique-gold pb-0.5 font-label text-label-md uppercase text-midnight-navy hover:text-navy-70"
-            >
-              <span className="material-symbols-outlined text-title-md" aria-hidden="true">
-                badge
-              </span>
-              <span>Don&apos;t have your ID card? Ask for it</span>
-            </button>
-
-            {showRequestBox ? (
-              <div
-                ref={reqBoxRef}
-                className="flex flex-col gap-gutter-sm rounded-sm border border-antique-gold bg-pure-white p-gutter-md"
-              >
-                <span className="font-label text-label-sm uppercase text-navy-70">
-                  Request / Re-Issue Delegate ID Card
-                </span>
-                <input
-                  type="email"
-                  value={requestEmail}
-                  onChange={(e) => {
-                    setRequestEmail(e.target.value);
-                    setRequestSent(false);
-                    setRequestError(null);
-                  }}
-                  placeholder="Registered delegate email"
-                  className="w-full rounded-sm border border-light-outline-variant px-3 py-2 text-body-md"
-                />
-                {requestError ? (
-                  <span className="font-body text-label-sm text-error" role="alert">
-                    {requestError}
-                  </span>
-                ) : null}
-                <div className="flex flex-wrap items-center gap-gutter-sm">
-                  <button
-                    type="button"
-                    onClick={handleRequestIdCard}
-                    className="rounded-sm bg-midnight-navy px-gutter-md py-2 font-label text-label-sm uppercase text-pure-white hover:bg-navy-80"
-                  >
-                    Request ID Card
-                  </button>
-                  {requestSent ? (
-                    <span className="font-body text-label-sm text-success">
-                      Request logged — pass dispatch queued to your verified
-                      email.
-                    </span>
-                  ) : null}
-                </div>
+      {rows.map((row) => {
+        const expired = row.registration_status === 'PENDING' && !!row.reservation_expires_at
+          && Date.parse(row.reservation_expires_at) <= Date.now();
+        const visibleStatus = expired ? 'HOLD EXPIRED' : row.registration_status;
+        return (
+          <article key={row.registration_id} className="flex flex-col gap-gutter-lg rounded-sm border border-antique-gold/60 bg-pure-white p-gutter-xl">
+            <div className="flex flex-wrap items-start justify-between gap-gutter-md border-b border-border-hairline pb-gutter-md">
+              <div>
+                <span className="font-label text-label-sm uppercase text-navy-70">{row.registration_code}</span>
+                <h2 className="mt-1 font-headline text-headline-md text-midnight-navy">{row.event_title}</h2>
               </div>
-            ) : null}
-          </div>
-        </div>
-
-        {/* Visual Centrepiece: Vertical Lanyard-Style Dynamic Participant Pass */}
-        <div className="col-span-12 flex justify-center lg:col-span-7">
-          <ParticipantPassCard registration={SAMPLE_REGISTRATION} />
-        </div>
-      </section>
-    </div>
+              <span className={`rounded-sm px-3 py-1 font-label text-label-sm uppercase ${expired || row.registration_status === 'CANCELLED' ? 'bg-error/10 text-error' : row.registration_status === 'CONFIRMED' ? 'bg-success/15 text-success' : 'bg-ice-blue text-midnight-navy'}`}>
+                {visibleStatus}
+              </span>
+            </div>
+            <dl className="grid grid-cols-1 gap-gutter-md sm:grid-cols-2">
+              <div><dt className="font-label text-label-sm uppercase text-slate-accessible">Delegate</dt><dd className="font-title text-title-md text-midnight-navy">{row.full_name}</dd></div>
+              <div><dt className="font-label text-label-sm uppercase text-slate-accessible">Institution</dt><dd className="font-title text-title-md text-midnight-navy">{row.institution_name} ({row.institution_type})</dd></div>
+              <div><dt className="font-label text-label-sm uppercase text-slate-accessible">Registration fee</dt><dd className="font-title text-title-md text-midnight-navy">{row.amount_paise == null ? 'To be announced' : formatPaiseToINR(row.amount_paise)}</dd></div>
+              <div><dt className="font-label text-label-sm uppercase text-slate-accessible">Payment</dt><dd className="font-title text-title-md text-midnight-navy">{row.payment_status ?? 'Not started'}</dd></div>
+              {row.registration_status === 'PENDING' && !expired && row.reservation_expires_at ? (
+                <div className="sm:col-span-2"><dt className="font-label text-label-sm uppercase text-slate-accessible">Seat held until</dt><dd className="font-title text-title-md text-midnight-navy">{new Date(row.reservation_expires_at).toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' })} IST</dd></div>
+              ) : null}
+              {row.venue ? <div><dt className="font-label text-label-sm uppercase text-slate-accessible">Venue</dt><dd className="font-title text-title-md text-midnight-navy">{row.venue}</dd></div> : null}
+              {row.qr_token ? <div><dt className="font-label text-label-sm uppercase text-slate-accessible">Entry pass</dt><dd className="font-title text-title-md text-midnight-navy">Pass issued</dd></div> : null}
+            </dl>
+            {expired ? <p className="rounded-sm border border-error/40 bg-error/5 p-gutter-md font-body text-body-md text-error">The 15-minute unpaid hold expired. A new application may be started if the event still has space.</p> : null}
+            {row.payment_status == null && !expired ? <p className="rounded-sm border border-antique-gold/50 bg-light-surface p-gutter-md font-body text-body-md text-midnight-navy">Payment checkout will be connected in the next milestone. No payment has been taken.</p> : null}
+          </article>
+        );
+      })}
+    </section>
   );
 }

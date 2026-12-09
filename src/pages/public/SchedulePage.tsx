@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { createScope } from 'animejs';
 import {
   animate,
@@ -8,10 +8,29 @@ import {
 } from '@/animations/motion';
 import { useDocumentTitle } from '@/hooks/useDocumentTitle';
 import { SEED_SCHEDULE_SESSIONS, SEED_SITE_SETTINGS } from '@/services/seedData';
+import { getPublicSchedule } from '@/services/public-data';
+import type { ScheduleSession } from '@/types';
 
+// Displays the conference timeline using published database schedule rows when available.
 export function SchedulePage() {
   useDocumentTitle('Order of Proceedings — Schedule');
   const rootRef = useRef<HTMLDivElement | null>(null);
+  const [sessions, setSessions] = useState<ScheduleSession[]>(SEED_SCHEDULE_SESSIONS);
+
+  useEffect(() => {
+    // Empty results and connection errors leave the sample timetable in place.
+    let active = true;
+    void getPublicSchedule()
+      .then((rows) => {
+        if (active && rows.length > 0) setSessions(rows);
+      })
+      .catch((error: unknown) => {
+        console.error('Unable to load schedule from Supabase; using sample content.', error);
+      });
+    return () => {
+      active = false;
+    };
+  }, []);
 
   useHeroEntrance(rootRef, '.hero-stagger');
 
@@ -77,8 +96,8 @@ export function SchedulePage() {
     };
   }, []);
 
-  const day1Sessions = SEED_SCHEDULE_SESSIONS.filter((s) => s.dayNumber === 1);
-  const day2Sessions = SEED_SCHEDULE_SESSIONS.filter((s) => s.dayNumber === 2);
+  const day1Sessions = sessions.filter((s) => s.dayNumber === 1);
+  const day2Sessions = sessions.filter((s) => s.dayNumber === 2);
 
   return (
     <div ref={rootRef}>

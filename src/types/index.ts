@@ -21,7 +21,7 @@ export type PaymentStatus =
   | 'FAILED'
   | 'REFUNDED';
 
-export type CommitteeCategory = 'UN' | 'CRISIS' | 'NATIONAL';
+export type CommitteeCategory = 'UN' | 'CRISIS' | 'NATIONAL' | '';
 
 export interface SiteSettings {
   id: string;
@@ -53,8 +53,8 @@ export interface CommitteeItem {
   backgroundGuideLabel: string;
   bannerImageUrl: string;
   feePaise: number | null;
-  capacity: number;
-  remainingSpots: number;
+  capacity: number | null;
+  remainingSpots: number | null;
   registrationOpen: boolean;
   isFeatured: boolean;
   displayOrder: number;

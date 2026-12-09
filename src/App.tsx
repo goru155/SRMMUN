@@ -2,6 +2,7 @@ import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
 import { MainLayout } from '@/components/layout/MainLayout';
 import { ParticipantLayout } from '@/components/layout/ParticipantLayout';
 import { AdminLayout } from '@/components/layout/AdminLayout';
+import { AdminGuard } from '@/components/auth/AdminGuard';
 import { HomePage } from '@/pages/public/HomePage';
 import { AboutPage } from '@/pages/public/AboutPage';
 import { EventsPage } from '@/pages/public/EventsPage';
@@ -29,6 +30,7 @@ import { AdminTeamPage } from '@/pages/admin/AdminTeamPage';
 import { AdminSettingsPage } from '@/pages/admin/AdminSettingsPage';
 import { AdminAuditLogsPage } from '@/pages/admin/AdminAuditLogsPage';
 
+// This file maps URLs to pages and wraps related pages in their shared layouts.
 export function App() {
   return (
     <BrowserRouter>
@@ -54,19 +56,22 @@ export function App() {
 
         <Route path="/admin/login" element={<AdminLoginPage />} />
 
-        <Route path="/admin" element={<AdminLayout />}>
-          <Route index element={<AdminOverviewPage />} />
-          <Route path="registrations" element={<AdminRegistrationsPage />} />
-          <Route path="payments" element={<AdminPaymentsPage />} />
-          <Route path="events" element={<AdminEventsPage />} />
-          <Route path="sponsors" element={<AdminSponsorsPage />} />
-          <Route path="announcements" element={<AdminAnnouncementsPage />} />
-          <Route path="enquiries" element={<AdminEnquiriesPage />} />
-          <Route path="check-in" element={<AdminCheckInPage />} />
-          <Route path="team" element={<AdminTeamPage />} />
-          <Route path="settings" element={<AdminSettingsPage />} />
-          <Route path="audit-logs" element={<AdminAuditLogsPage />} />
-          <Route path="*" element={<Navigate to="/admin" replace />} />
+        {/* Every staff page sits behind a session + staff-profile check. */}
+        <Route element={<AdminGuard />}>
+          <Route path="/admin" element={<AdminLayout />}>
+            <Route index element={<AdminOverviewPage />} />
+            <Route path="registrations" element={<AdminRegistrationsPage />} />
+            <Route path="payments" element={<AdminPaymentsPage />} />
+            <Route path="events" element={<AdminEventsPage />} />
+            <Route path="sponsors" element={<AdminSponsorsPage />} />
+            <Route path="announcements" element={<AdminAnnouncementsPage />} />
+            <Route path="enquiries" element={<AdminEnquiriesPage />} />
+            <Route path="check-in" element={<AdminCheckInPage />} />
+            <Route path="team" element={<AdminTeamPage />} />
+            <Route path="settings" element={<AdminSettingsPage />} />
+            <Route path="audit-logs" element={<AdminAuditLogsPage />} />
+            <Route path="*" element={<Navigate to="/admin" replace />} />
+          </Route>
         </Route>
 
         <Route element={<MainLayout />}>

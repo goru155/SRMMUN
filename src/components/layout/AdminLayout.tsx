@@ -1,6 +1,7 @@
 import { useState } from 'react';
-import { Link, NavLink, Outlet, useLocation } from 'react-router-dom';
+import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
 import { BRAND_ASSETS } from '@/services/seedData';
+import { supabase } from '@/services/supabase';
 
 interface AdminNavItem {
   label: string;
@@ -93,10 +94,17 @@ const ADMIN_GROUPS: AdminNavGroup[] = [
   },
 ];
 
+// Shared staff-console frame: navigation, responsive menu, sign-out, and page outlet.
 export function AdminLayout() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [crestError, setCrestError] = useState(false);
   const location = useLocation();
+  const navigate = useNavigate();
+  const handleSignOut = async () => {
+    // Supabase clears the saved session; then return the user to the sign-in page.
+    await supabase?.auth.signOut();
+    navigate('/admin/login', { replace: true });
+  };
 
   return (
     <div className="flex min-h-screen flex-col bg-light-surface text-light-on-surface">
@@ -135,7 +143,7 @@ export function AdminLayout() {
 
           <div className="hidden items-center gap-gutter-md lg:flex">
             <span className="rounded-sm border border-antique-gold/50 bg-navy-80 px-3 py-1 font-label text-label-sm uppercase text-ice-blue">
-              Role: Super Admin
+              Staff Access
             </span>
             <Link
               to="/dashboard"
@@ -151,6 +159,7 @@ export function AdminLayout() {
             </Link>
             <Link
               to="/admin/login"
+              onClick={(event) => { event.preventDefault(); void handleSignOut(); }}
               className="rounded-sm border border-antique-gold/60 px-3 py-1.5 font-label text-label-md uppercase text-antique-gold transition-colors hover:bg-navy-80"
             >
               Sign Out
@@ -160,6 +169,7 @@ export function AdminLayout() {
           <div className="flex items-center gap-2 lg:hidden">
             <Link
               to="/admin/login"
+              onClick={(event) => { event.preventDefault(); void handleSignOut(); }}
               className="rounded-sm border border-antique-gold/60 px-2.5 py-1 font-label text-label-sm uppercase text-antique-gold"
             >
               Sign Out

@@ -2,7 +2,7 @@
 
 Official web platform for the College Cultural Fest—combining a responsive public website, dynamic **SRM / Non-SRM** registration with **Email OTP verification**, **Razorpay** payments, a **Participant Dashboard**, opaque **QR entry passes**, and a role-based **Admin Dashboard**.
 
-> **Current Status:** **Milestone 1 (Foundation & Project Scaffolding)** complete. Next up: **Milestone 2 (Public & Participant UI + Anime.js Motion System)**.
+> **Current Status:** Milestone 4 registration and contact flows are implemented and deployed. Supabase now has one published, open `SRMMUN` event with no seat limit. Its fee is intentionally unset until organizers decide it; payment checkout remains a later milestone. OTP emails require the Resend secrets listed in `supabase/BACKEND_SETUP.md`.
 
 ---
 
@@ -82,7 +82,7 @@ cp .env.example .env.local
 │   ├── main.tsx            # Application entry point
 │   └── index.css           # Tailwind v4 theme tokens & reduced-motion CSS
 ├── supabase/
-│   ├── migrations/         # PostgreSQL schema & RLS migrations (Milestone 3)
+│   ├── migrations/         # PostgreSQL schema, RLS, and registration migrations
 │   ├── functions/          # Supabase Edge Functions (Milestones 4–6)
 │   └── config.toml         # Local Supabase configuration
 ├── .env.example

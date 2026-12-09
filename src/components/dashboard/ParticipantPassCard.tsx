@@ -8,6 +8,7 @@ import {
 import { formatPaiseToINR } from '@/lib/format';
 import { BRAND_ASSETS, SEED_SITE_SETTINGS } from '@/services/seedData';
 import type { ParticipantRegistrationView } from '@/types';
+import { HoloCard } from './HoloCard';
 
 type CardTab = 'credential' | 'settlement' | 'schedule';
 
@@ -76,11 +77,12 @@ export function ParticipantPassCard({
       : 'INR [Fee Placeholder]';
 
   return (
-    <article
-      ref={cardRef}
-      id="delegate-id-card"
-      className="delegate-id-card relative flex w-full max-w-[440px] flex-col items-center gap-gutter-md overflow-hidden rounded-2xl border-2 border-antique-gold bg-pure-white p-gutter-md text-midnight-navy shadow-lg sm:p-gutter-xl"
-    >
+    <HoloCard className="w-full max-w-[440px] rounded-2xl">
+      <article
+        ref={cardRef}
+        id="delegate-id-card"
+        className="delegate-id-card relative flex w-full flex-col items-center gap-gutter-md overflow-hidden rounded-2xl border-2 border-antique-gold bg-pure-white p-gutter-md text-midnight-navy shadow-lg sm:p-gutter-xl"
+      >
       {/* Top-left & Bottom-right Sweeping Navy/Gold Curved Corner Ribbons */}
       <svg
         className="pointer-events-none absolute top-0 left-0 h-36 w-36 sm:h-44 sm:w-44"
@@ -449,6 +451,7 @@ export function ParticipantPassCard({
           <span className="h-px max-w-10 flex-1 bg-antique-gold/70" />
         </div>
       </div>
-    </article>
+      </article>
+    </HoloCard>
   );
 }

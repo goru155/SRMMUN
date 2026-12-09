@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { animate, EASE_EDITORIAL, prefersReducedMotion } from '@/animations/motion';
+import { HoloCard } from '@/components/dashboard/HoloCard';
 
 export function ParticipantPassPreview() {
   const sectionRef = useRef<HTMLElement | null>(null);
@@ -63,10 +64,10 @@ export function ParticipantPassPreview() {
         </div>
 
         <div className="col-span-12 flex justify-center lg:col-span-6 lg:justify-end">
-          <div className="pass-preview-perspective">
+          <HoloCard className="w-full max-w-[360px] rounded-sm">
             <article
               ref={cardRef}
-              className="pass-preview-card relative flex w-full max-w-[360px] flex-col gap-gutter-md overflow-hidden rounded-sm border-2 border-antique-gold bg-pure-white p-gutter-lg text-midnight-navy shadow-[0_24px_70px_rgba(7,29,51,0.16)] sm:p-gutter-xl"
+              className="pass-preview-card relative flex w-full flex-col gap-gutter-md overflow-hidden rounded-sm border-2 border-antique-gold bg-pure-white p-gutter-lg text-midnight-navy shadow-[0_24px_70px_rgba(7,29,51,0.16)] sm:p-gutter-xl"
               aria-label="Illustrative SRMMUN participant-pass preview"
             >
               <span className="pass-preview-sheen" aria-hidden="true" />
@@ -142,7 +143,7 @@ export function ParticipantPassPreview() {
                 </span>
               </div>
             </article>
-          </div>
+          </HoloCard>
         </div>
       </div>
     </section>
@@ -151,6 +152,7 @@ export function ParticipantPassPreview() {
 /*
 import { useEffect, useRef } from 'react';
 import { animate, EASE_EDITORIAL, prefersReducedMotion } from '@/animations/motion';
+import { HoloCard } from '@/components/dashboard/HoloCard';
 
 export function ParticipantPassPreview() {
   const sectionRef = useRef<HTMLElement | null>(null);
@@ -214,10 +216,10 @@ export function ParticipantPassPreview() {
         </div>
 
         <div className="col-span-12 flex justify-center lg:col-span-6 lg:justify-end">
-          <div className="pass-preview-perspective">
+          <HoloCard className="w-full max-w-[360px] rounded-sm">
             <article
               ref={cardRef}
-              className="pass-preview-card relative flex w-full max-w-[360px] flex-col gap-gutter-md overflow-hidden rounded-sm border-2 border-antique-gold bg-pure-white p-gutter-lg text-midnight-navy shadow-[0_24px_70px_rgba(7,29,51,0.16)] sm:p-gutter-xl"
+              className="pass-preview-card relative flex w-full flex-col gap-gutter-md overflow-hidden rounded-sm border-2 border-antique-gold bg-pure-white p-gutter-lg text-midnight-navy shadow-[0_24px_70px_rgba(7,29,51,0.16)] sm:p-gutter-xl"
               aria-label="Illustrative SRMMUN participant-pass preview"
             >
               <span className="pass-preview-sheen" aria-hidden="true" />
@@ -293,7 +295,7 @@ export function ParticipantPassPreview() {
                 </span>
               </div>
             </article>
-          </div>
+          </HoloCard>
         </div>
       </div>
     </section>

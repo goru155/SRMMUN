@@ -5,7 +5,10 @@ import {
   EASE_EDITORIAL,
   prefersReducedMotion,
 } from '@/animations/motion';
-import { OtpInputGroup } from '@/components/registration/OtpInputGroup';
+import {
+  CodeSlots,
+  type CodeSlotsStatus,
+} from '@/components/registration/CodeSlots';
 import { useDocumentTitle } from '@/hooks/useDocumentTitle';
 import { OTP_POLICY } from '@/lib/constants';
 import { isValidEmail } from '@/lib/validation';
@@ -18,16 +21,16 @@ export function ParticipantLoginPage() {
 
   const [email, setEmail] = useState('');
   const [otpSent, setOtpSent] = useState(false);
-  const [otpDigits, setOtpDigits] = useState<string[]>([
-    '7',
-    '3',
-    '1',
-    '9',
-    '4',
-    '2',
-  ]);
+  const [otpDigits, setOtpDigits] = useState<string[]>(() =>
+    Array.from({ length: OTP_POLICY.length }, () => ''),
+  );
+  const [otpStatus, setOtpStatus] = useState<CodeSlotsStatus>('idle');
+  const [expirySeconds, setExpirySeconds] = useState<number>(
+    OTP_POLICY.expirySeconds,
+  );
   const [cooldown, setCooldown] = useState(0);
   const [error, setError] = useState<string | null>(null);
+  const verifyTimerRef = useRef<number | null>(null);
 
   useEffect(() => {
     if (prefersReducedMotion() || !cardRef.current) return;
@@ -56,12 +59,28 @@ export function ParticipantLoginPage() {
   }, [otpSent]);
 
   useEffect(() => {
-    if (cooldown <= 0) return;
+    if (!otpSent) return;
     const timer = window.setInterval(() => {
       setCooldown((prev) => (prev <= 1 ? 0 : prev - 1));
+      setExpirySeconds((prev) => {
+        if (prev <= 1) {
+          setOtpStatus((curr) => (curr === 'success' ? curr : 'expired'));
+          setError('Your login code has expired. Please request a fresh OTP.');
+          return 0;
+        }
+        return prev - 1;
+      });
     }, 1000);
     return () => window.clearInterval(timer);
-  }, [cooldown]);
+  }, [otpSent]);
+
+  useEffect(() => {
+    return () => {
+      if (verifyTimerRef.current !== null) {
+        window.clearTimeout(verifyTimerRef.current);
+      }
+    };
+  }, []);
 
   const handleSendOtp = () => {
     setError(null);
@@ -69,20 +88,37 @@ export function ParticipantLoginPage() {
       setError('Please enter your registered delegate email address.');
       return;
     }
+    setOtpDigits(Array.from({ length: OTP_POLICY.length }, () => ''));
+    setOtpStatus('idle');
+    setExpirySeconds(OTP_POLICY.expirySeconds);
     setOtpSent(true);
     setCooldown(OTP_POLICY.resendCooldownSeconds);
   };
 
   const handleVerifyAndContinue = () => {
+    if (otpStatus === 'verifying' || otpStatus === 'success') return;
     setError(null);
+    if (expirySeconds <= 0 || otpStatus === 'expired') {
+      setOtpStatus('expired');
+      setError('Login OTP expired. Please resend a fresh 6-digit code.');
+      return;
+    }
     if (otpDigits.join('').length < OTP_POLICY.length) {
+      setOtpStatus('error');
       setError('Please enter the full 6-digit login code.');
       return;
     }
+
+    setOtpStatus('verifying');
     // Milestone 4 will verify OTP server-side via Supabase Auth / Edge Function.
-    navigate('/dashboard', {
-      state: { previewEmail: email.trim() },
-    });
+    verifyTimerRef.current = window.setTimeout(() => {
+      verifyTimerRef.current = null;
+      setOtpStatus('success');
+      setOtpDigits(Array.from({ length: OTP_POLICY.length }, () => ''));
+      navigate('/dashboard', {
+        state: { previewEmail: email.trim() },
+      });
+    }, 320);
   };
 
   return (
@@ -124,24 +160,38 @@ export function ParticipantLoginPage() {
             className="flex flex-col gap-gutter-sm border-t border-border-hairline pt-gutter-md"
           >
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <span className="font-label text-label-sm uppercase text-navy-70">
-                Enter 6-Digit Login Code
+              <span className="font-label text-label-sm tabular-nums uppercase text-navy-70">
+                Enter 6-Digit Login Code • Expires in{' '}
+                {String(Math.floor(expirySeconds / 60)).padStart(2, '0')}:
+                {String(expirySeconds % 60).padStart(2, '0')}
               </span>
               <button
                 type="button"
-                disabled={cooldown > 0}
+                disabled={cooldown > 0 || otpStatus === 'verifying'}
                 onClick={handleSendOtp}
                 className={`font-label text-label-sm uppercase text-midnight-navy underline ${
-                  cooldown > 0 ? 'cursor-not-allowed opacity-50' : ''
+                  cooldown > 0 || otpStatus === 'verifying'
+                    ? 'cursor-not-allowed opacity-50'
+                    : ''
                 }`}
               >
                 {cooldown > 0 ? `Resend in ${cooldown}s` : 'Resend OTP'}
               </button>
             </div>
-            <OtpInputGroup
+            <CodeSlots
               digits={otpDigits}
-              onChange={setOtpDigits}
+              onChange={(nextDigits) => {
+                setOtpDigits(nextDigits);
+                if (otpStatus === 'error') {
+                  setOtpStatus('idle');
+                  setError(null);
+                }
+              }}
+              status={otpStatus}
+              autoFocus
               compact
+              onResendRequest={handleSendOtp}
+              resendCooldownSeconds={cooldown}
             />
           </div>
         ) : null}
@@ -167,10 +217,13 @@ export function ParticipantLoginPage() {
           ) : (
             <button
               type="button"
+              disabled={otpStatus === 'verifying' || otpStatus === 'expired'}
               onClick={handleVerifyAndContinue}
-              className="rounded-sm bg-antique-gold px-gutter-lg py-3 font-label text-label-lg uppercase text-midnight-navy transition-colors hover:bg-gold-tint"
+              className="rounded-sm bg-antique-gold px-gutter-lg py-3 font-label text-label-lg uppercase text-midnight-navy transition-colors hover:bg-gold-tint disabled:opacity-55"
             >
-              Verify &amp; Open Dashboard
+              {otpStatus === 'verifying'
+                ? 'Verifying OTP…'
+                : 'Verify & Open Dashboard'}
             </button>
           )}
           <Link

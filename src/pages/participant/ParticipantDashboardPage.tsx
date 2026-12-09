@@ -6,8 +6,12 @@ import {
   prefersReducedMotion,
 } from '@/animations/motion';
 import { ParticipantPassCard } from '@/components/dashboard/ParticipantPassCard';
-import { OtpInputGroup } from '@/components/registration/OtpInputGroup';
+import {
+  CodeSlots,
+  type CodeSlotsStatus,
+} from '@/components/registration/CodeSlots';
 import { useDocumentTitle } from '@/hooks/useDocumentTitle';
+import { OTP_POLICY } from '@/lib/constants';
 import { isValidEmail } from '@/lib/validation';
 import type { ParticipantRegistrationView } from '@/types';
 
@@ -54,14 +58,12 @@ export function ParticipantDashboardPage() {
   const [showOtpLoginPanel, setShowOtpLoginPanel] = useState(false);
   const [loginEmail, setLoginEmail] = useState(state?.previewEmail ?? '');
   const [loginOtpSent, setLoginOtpSent] = useState(false);
-  const [loginDigits, setLoginDigits] = useState<string[]>([
-    '7',
-    '3',
-    '1',
-    '9',
-    '4',
-    '2',
-  ]);
+  const [loginDigits, setLoginDigits] = useState<string[]>(() =>
+    Array.from({ length: OTP_POLICY.length }, () => ''),
+  );
+  const [loginOtpStatus, setLoginOtpStatus] =
+    useState<CodeSlotsStatus>('idle');
+  const [loginOtpError, setLoginOtpError] = useState<string | null>(null);
 
   const [showRequestBox, setShowRequestBox] = useState(false);
   const [requestEmail, setRequestEmail] = useState(state?.previewEmail ?? '');
@@ -69,7 +71,14 @@ export function ParticipantDashboardPage() {
   const [requestSent, setRequestSent] = useState(false);
 
   useEffect(() => {
-    if (!showOtpLoginPanel || !loginPanelRef.current || prefersReducedMotion()) {
+    if (!showOtpLoginPanel) {
+      setLoginOtpSent(false);
+      setLoginOtpStatus('idle');
+      setLoginOtpError(null);
+      setLoginDigits(Array.from({ length: OTP_POLICY.length }, () => ''));
+      return;
+    }
+    if (!loginPanelRef.current || prefersReducedMotion()) {
       return;
     }
     const anim = animate(loginPanelRef.current, {
@@ -95,6 +104,31 @@ export function ParticipantDashboardPage() {
       anim.revert();
     };
   }, [showRequestBox]);
+
+  const handleSendLoginOtp = () => {
+    setLoginOtpError(null);
+    if (!isValidEmail(loginEmail)) {
+      setLoginOtpStatus('error');
+      setLoginOtpError('Please enter your registered delegate email.');
+      return;
+    }
+    setLoginDigits(Array.from({ length: OTP_POLICY.length }, () => ''));
+    setLoginOtpStatus('idle');
+    setLoginOtpSent(true);
+  };
+
+  const handleVerifyLoginOtp = () => {
+    if (loginOtpStatus === 'verifying') return;
+    if (loginDigits.join('').length < OTP_POLICY.length) {
+      setLoginOtpStatus('error');
+      setLoginOtpError('Please enter the full 6-digit login code.');
+      return;
+    }
+    setLoginOtpError(null);
+    setLoginOtpStatus('success');
+    setLoginDigits(Array.from({ length: OTP_POLICY.length }, () => ''));
+    setShowOtpLoginPanel(false);
+  };
 
   const handleRequestIdCard = () => {
     setRequestError(null);
@@ -135,21 +169,44 @@ export function ParticipantDashboardPage() {
               <span className="font-label text-label-sm uppercase text-navy-70">
                 Enter 6-Digit Login Code
               </span>
-              <OtpInputGroup
+              <CodeSlots
                 digits={loginDigits}
-                onChange={setLoginDigits}
+                onChange={(nextDigits) => {
+                  setLoginDigits(nextDigits);
+                  if (loginOtpStatus === 'error') {
+                    setLoginOtpStatus('idle');
+                    setLoginOtpError(null);
+                  }
+                }}
+                status={loginOtpStatus}
+                statusMessage={loginOtpError}
+                autoFocus
                 compact
               />
             </div>
+          ) : loginOtpError ? (
+            <span className="font-body text-label-sm text-error" role="alert">
+              {loginOtpError}
+            </span>
           ) : null}
           <div className="flex flex-wrap items-center gap-gutter-sm">
-            <button
-              type="button"
-              onClick={() => setLoginOtpSent(true)}
-              className="rounded-sm bg-antique-gold px-gutter-lg py-3 font-label text-label-lg uppercase text-midnight-navy hover:bg-gold-tint"
-            >
-              Send Login OTP
-            </button>
+            {!loginOtpSent ? (
+              <button
+                type="button"
+                onClick={handleSendLoginOtp}
+                className="rounded-sm bg-antique-gold px-gutter-lg py-3 font-label text-label-lg uppercase text-midnight-navy hover:bg-gold-tint"
+              >
+                Send Login OTP
+              </button>
+            ) : (
+              <button
+                type="button"
+                onClick={handleVerifyLoginOtp}
+                className="rounded-sm bg-antique-gold px-gutter-lg py-3 font-label text-label-lg uppercase text-midnight-navy hover:bg-gold-tint"
+              >
+                Verify &amp; Switch Account
+              </button>
+            )}
             <button
               type="button"
               onClick={() => setShowOtpLoginPanel(false)}

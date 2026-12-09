@@ -938,3 +938,330 @@ html.lenis body {
   color: #c5a052;
   opacity: 1 !important;
 }
+
+/* Holographic ID Card (HoloCard treatment) */
+.holo-card-perspective {
+  perspective: 1200px;
+}
+
+.holo-card-tilt {
+  --holo-px: 50%;
+  --holo-py: 50%;
+  --holo-rx: 0deg;
+  --holo-ry: 0deg;
+  --holo-angle: 115deg;
+  --holo-opacity: 0;
+  border-radius: inherit;
+  transform: rotateX(var(--holo-rx)) rotateY(var(--holo-ry));
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.holo-card-foil,
+.holo-card-glare {
+  position: absolute;
+  inset: 0;
+  z-index: 25;
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+.holo-card-foil {
+  background-image:
+    repeating-linear-gradient(
+      calc(var(--holo-angle) - 25deg),
+      rgb(197 160 82 / 0%) 0px,
+      rgb(197 160 82 / 8%) 2px,
+      rgb(220 235 241 / 7%) 4px,
+      rgb(197 160 82 / 0%) 6px
+    ),
+    linear-gradient(
+      var(--holo-angle),
+      rgb(197 160 82 / 0%) 14%,
+      rgb(197 160 82 / 24%) 32%,
+      rgb(220 235 241 / 28%) 48%,
+      rgb(255 239 213 / 24%) 62%,
+      rgb(197 160 82 / 0%) 84%
+    );
+  background-position: var(--holo-px) var(--holo-py);
+  background-size: 160% 160%;
+  mix-blend-mode: soft-light;
+  opacity: calc(0.14 + var(--holo-opacity) * 0.62);
+}
+
+.holo-card-glare {
+  background: radial-gradient(
+    circle 260px at var(--holo-px) var(--holo-py),
+    rgb(255 255 255 / 26%),
+    rgb(197 160 82 / 10%) 40%,
+    transparent 74%
+  );
+  mix-blend-mode: overlay;
+  opacity: calc(var(--holo-opacity) * 0.72);
+}
+
+@media (hover: none) {
+  .holo-card-foil {
+    opacity: 0.2;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .holo-card-tilt {
+    transform: none !important;
+    will-change: auto;
+  }
+
+  .holo-card-foil {
+    opacity: 0.16;
+  }
+
+  .holo-card-glare {
+    display: none;
+  }
+}
+
+/* ScrollStack + Council FlipCard */
+.scroll-stack-container {
+  position: relative;
+  width: 100%;
+}
+
+.scroll-stack-inner {
+  position: relative;
+  width: 100%;
+}
+
+.scroll-stack-slot {
+  position: relative;
+  transform-origin: center top;
+  will-change: transform;
+}
+
+.scroll-stack-card {
+  width: 100%;
+}
+
+.council-flip-perspective {
+  perspective: 1600px;
+}
+
+.council-flip-inner {
+  position: relative;
+  width: 100%;
+  min-height: 360px;
+  transform-style: preserve-3d;
+  transition: transform 620ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (min-width: 640px) {
+  .council-flip-inner {
+    min-height: 410px;
+  }
+}
+
+.council-flip-inner.is-flipped {
+  transform: rotateY(180deg);
+}
+
+.council-flip-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.council-flip-front img {
+  position: absolute;
+  inset: 0;
+}
+
+.council-flip-back {
+  transform: rotateY(180deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scroll-stack-slot {
+    transform: none !important;
+    filter: none !important;
+    will-change: auto;
+  }
+
+  .council-flip-inner {
+    transition: none;
+    transform: none !important;
+  }
+
+  .council-flip-face {
+    transition: opacity 120ms ease;
+  }
+
+  .council-flip-inner:not(.is-flipped) .council-flip-back {
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .council-flip-inner.is-flipped .council-flip-front {
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .council-flip-back {
+    transform: none;
+  }
+}
+
+/* CodeSlots OTP Input */
+.code-slot-cell.is-filled .code-slot-input {
+  animation: code-slot-pop 200ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.code-slots-group.is-error .code-slot-cell {
+  animation: code-slot-shake 320ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.code-slot-caret {
+  position: absolute;
+  bottom: 10px;
+  left: 50%;
+  width: 14px;
+  height: 2px;
+  background-color: var(--color-antique-gold);
+  transform: translateX(-50%);
+  animation: code-slot-blink 1s step-end infinite;
+  pointer-events: none;
+}
+
+@keyframes code-slot-pop {
+  0% {
+    transform: scale(0.94);
+  }
+  60% {
+    transform: scale(1.04);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes code-slot-shake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  25% {
+    transform: translateX(-4px);
+  }
+  50% {
+    transform: translateX(4px);
+  }
+  75% {
+    transform: translateX(-3px);
+  }
+}
+
+@keyframes code-slot-blink {
+  0%,
+  50% {
+    opacity: 1;
+  }
+  51%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .code-slot-cell.is-filled .code-slot-input,
+  .code-slots-group.is-error .code-slot-cell,
+  .code-slot-caret {
+    animation: none !important;
+  }
+}
+
+/* Floating Corner-to-Left-Center Radial Hover Navbar */
+.page-route-motion section:first-of-type {
+  padding-top: clamp(5.5rem, 8vw, 6.75rem);
+}
+
+.radial-hover-scrim {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: 10;
+  width: 720px;
+  height: 720px;
+  border-radius: 9999px;
+  background: radial-gradient(
+    circle at center,
+    rgb(7 29 51 / 78%) 0%,
+    rgb(7 29 51 / 52%) 48%,
+    rgb(7 29 51 / 0%) 74%
+  );
+  transform: translate(-50%, -50%) scale(0.35);
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    opacity 260ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 320ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.radial-hover-scrim.is-open {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translate(-50%, -50%) scale(1);
+}
+
+.radial-hover-indicator {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: 15;
+  width: 0;
+  height: 0;
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    transform 280ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 200ms ease;
+}
+
+.radial-hover-indicator.is-open {
+  opacity: 1;
+}
+
+.radial-hover-indicator-arm {
+  position: absolute;
+  top: -1px;
+  left: 38px;
+  width: 56px;
+  height: 2px;
+  background: linear-gradient(90deg, rgb(197 160 82 / 90%), transparent);
+}
+
+.radial-hover-option {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  backdrop-filter: blur(8px);
+  filter: blur(0px);
+  transition:
+    transform 320ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 220ms ease,
+    filter 220ms ease,
+    color 180ms ease,
+    background-color 180ms ease;
+}
+
+.radial-hover-option.is-blurred {
+  opacity: 0.38;
+  filter: blur(3px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .radial-hover-scrim,
+  .radial-hover-indicator,
+  .radial-hover-option {
+    transition: none !important;
+  }
+}

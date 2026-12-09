@@ -6,7 +6,10 @@ import {
   prefersReducedMotion,
   stagger,
 } from '@/animations/motion';
-import { OtpInputGroup } from '@/components/registration/OtpInputGroup';
+import {
+  CodeSlots,
+  type CodeSlotsStatus,
+} from '@/components/registration/CodeSlots';
 import { useDocumentTitle } from '@/hooks/useDocumentTitle';
 import { COLLEGE_ID_UPLOAD_POLICY, OTP_POLICY } from '@/lib/constants';
 import { formatPaiseToINR } from '@/lib/format';
@@ -77,7 +80,13 @@ export function RegisterPage() {
   const [stage1Error, setStage1Error] = useState<string | null>(null);
 
   // Stage 2 OTP state
-  const [otpDigits, setOtpDigits] = useState<string[]>(['4', '8', '2', '9', '1', '6']);
+  const [otpDigits, setOtpDigits] = useState<string[]>(() =>
+    Array.from({ length: OTP_POLICY.length }, () => ''),
+  );
+  const [otpStatus, setOtpStatus] = useState<CodeSlotsStatus>('idle');
+  const [expirySeconds, setExpirySeconds] = useState<number>(
+    OTP_POLICY.expirySeconds,
+  );
   const [cooldownSeconds, setCooldownSeconds] = useState<number>(
     OTP_POLICY.resendCooldownSeconds,
   );
@@ -86,6 +95,7 @@ export function RegisterPage() {
     tone: 'info' | 'error' | 'success';
     message: string;
   } | null>(null);
+  const verifyTimerRef = useRef<number | null>(null);
 
   // Stage 4 Payment simulation state
   const [paymentFeedback, setPaymentFeedback] = useState<{
@@ -140,14 +150,41 @@ export function RegisterPage() {
     };
   }, [institutionType]);
 
-  // Resend cooldown timer when on Stage 2
+  // Resend cooldown + expiry timers when on Stage 2; clear sensitive OTP on leave/unmount
   useEffect(() => {
-    if (stage !== 2 || cooldownSeconds <= 0) return;
+    if (stage !== 2) {
+      setOtpDigits(Array.from({ length: OTP_POLICY.length }, () => ''));
+      setOtpStatus('idle');
+      if (verifyTimerRef.current !== null) {
+        window.clearTimeout(verifyTimerRef.current);
+        verifyTimerRef.current = null;
+      }
+      return;
+    }
+
     const timer = window.setInterval(() => {
       setCooldownSeconds((prev) => (prev <= 1 ? 0 : prev - 1));
+      setExpirySeconds((prev) => {
+        if (prev <= 1) {
+          setOtpStatus((curr) => (curr === 'success' ? curr : 'expired'));
+          setOtpFeedback({
+            tone: 'error',
+            message: 'Your 6-digit verification code has expired. Request a new code.',
+          });
+          return 0;
+        }
+        return prev - 1;
+      });
     }, 1000);
-    return () => window.clearInterval(timer);
-  }, [stage, cooldownSeconds]);
+
+    return () => {
+      window.clearInterval(timer);
+      if (verifyTimerRef.current !== null) {
+        window.clearTimeout(verifyTimerRef.current);
+        verifyTimerRef.current = null;
+      }
+    };
+  }, [stage]);
 
   const goToStage = (nextStage: 1 | 2 | 3 | 4 | 5) => {
     setStage(nextStage);
@@ -253,13 +290,20 @@ export function RegisterPage() {
       return;
     }
 
+    setOtpDigits(Array.from({ length: OTP_POLICY.length }, () => ''));
+    setOtpStatus('idle');
+    setOtpAttempts(0);
     setOtpFeedback(null);
+    setExpirySeconds(OTP_POLICY.expirySeconds);
     setCooldownSeconds(OTP_POLICY.resendCooldownSeconds);
     goToStage(2);
   };
 
   const handleResendOtp = () => {
-    if (cooldownSeconds > 0) return;
+    if (cooldownSeconds > 0 || otpStatus === 'verifying') return;
+    setOtpDigits(Array.from({ length: OTP_POLICY.length }, () => ''));
+    setOtpStatus('idle');
+    setExpirySeconds(OTP_POLICY.expirySeconds);
     setCooldownSeconds(OTP_POLICY.resendCooldownSeconds);
     setOtpAttempts(0);
     setOtpFeedback({
@@ -269,10 +313,29 @@ export function RegisterPage() {
   };
 
   const handleVerifyOtp = () => {
+    if (otpStatus === 'verifying' || otpStatus === 'success') return;
+    if (expirySeconds <= 0 || otpStatus === 'expired') {
+      setOtpStatus('expired');
+      setOtpFeedback({
+        tone: 'error',
+        message: 'Verification code expired. Please resend a fresh 6-digit code.',
+      });
+      return;
+    }
+    if (otpAttempts >= OTP_POLICY.maxAttempts) {
+      setOtpStatus('error');
+      setOtpFeedback({
+        tone: 'error',
+        message: 'Maximum OTP attempts exceeded. Request a fresh verification code.',
+      });
+      return;
+    }
+
     const code = otpDigits.join('');
     if (code.length < OTP_POLICY.length) {
       const nextAttempts = otpAttempts + 1;
       setOtpAttempts(nextAttempts);
+      setOtpStatus('error');
       setOtpFeedback({
         tone: 'error',
         message: `Enter all 6 digits (${Math.max(
@@ -282,11 +345,23 @@ export function RegisterPage() {
       });
       return;
     }
+
+    setOtpStatus('verifying');
     setOtpFeedback({
-      tone: 'success',
-      message: 'Email verified server-side. Creating PENDING registration...',
+      tone: 'info',
+      message: 'Verifying code with the server...',
     });
-    goToStage(3);
+
+    verifyTimerRef.current = window.setTimeout(() => {
+      verifyTimerRef.current = null;
+      setOtpStatus('success');
+      setOtpFeedback({
+        tone: 'success',
+        message: 'Email verified server-side. Creating PENDING registration...',
+      });
+      setOtpDigits(Array.from({ length: OTP_POLICY.length }, () => ''));
+      goToStage(3);
+    }, 320);
   };
 
   const handleSimulateSuccess = () => {
@@ -782,19 +857,35 @@ export function RegisterPage() {
                   </p>
                 </div>
 
-                <OtpInputGroup digits={otpDigits} onChange={setOtpDigits} />
+                <CodeSlots
+                  digits={otpDigits}
+                  onChange={(nextDigits) => {
+                    setOtpDigits(nextDigits);
+                    if (otpStatus === 'error') {
+                      setOtpStatus('idle');
+                      setOtpFeedback(null);
+                    }
+                  }}
+                  status={otpStatus}
+                  autoFocus
+                  onResendRequest={handleResendOtp}
+                  resendCooldownSeconds={cooldownSeconds}
+                />
 
                 <div className="flex flex-wrap items-center justify-between gap-gutter-md rounded-sm border border-border-hairline bg-light-surface p-gutter-md">
                   <span className="font-label text-label-md tabular-nums text-navy-70">
-                    Expires in 05:00 • Max {OTP_POLICY.maxAttempts} attempts •
-                    Hashed server-side
+                    Expires in {String(Math.floor(expirySeconds / 60)).padStart(2, '0')}:
+                    {String(expirySeconds % 60).padStart(2, '0')} • Max{' '}
+                    {OTP_POLICY.maxAttempts} attempts • Hashed server-side
                   </span>
                   <button
                     type="button"
-                    disabled={cooldownSeconds > 0}
+                    disabled={cooldownSeconds > 0 || otpStatus === 'verifying'}
                     onClick={handleResendOtp}
                     className={`font-label text-label-md uppercase text-midnight-navy underline ${
-                      cooldownSeconds > 0 ? 'cursor-not-allowed opacity-50' : ''
+                      cooldownSeconds > 0 || otpStatus === 'verifying'
+                        ? 'cursor-not-allowed opacity-50'
+                        : ''
                     }`}
                   >
                     {cooldownSeconds > 0
@@ -821,19 +912,23 @@ export function RegisterPage() {
                 <div className="flex flex-wrap items-center justify-between gap-gutter-md border-t border-border-hairline pt-gutter-sm">
                   <button
                     type="button"
+                    disabled={otpStatus === 'verifying'}
                     onClick={() => goToStage(1)}
-                    className="font-label text-label-md uppercase text-slate-accessible hover:text-midnight-navy"
+                    className="font-label text-label-md uppercase text-slate-accessible hover:text-midnight-navy disabled:opacity-50"
                   >
                     ← Edit Details
                   </button>
                   <button
                     type="button"
+                    disabled={otpStatus === 'verifying' || otpStatus === 'expired'}
                     onClick={handleVerifyOtp}
                     data-component-type="button"
-                    className="inline-flex items-center gap-gutter-sm rounded-sm bg-light-primary px-gutter-xl py-3 text-light-on-primary hover:bg-navy-80"
+                    className="inline-flex items-center gap-gutter-sm rounded-sm bg-light-primary px-gutter-xl py-3 text-light-on-primary hover:bg-navy-80 disabled:opacity-55"
                   >
                     <span className="font-label text-label-lg uppercase">
-                      Verify OTP &amp; Continue
+                      {otpStatus === 'verifying'
+                        ? 'Verifying OTP…'
+                        : 'Verify OTP & Continue'}
                     </span>
                   </button>
                 </div>

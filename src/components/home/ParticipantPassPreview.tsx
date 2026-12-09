@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 import { useEffect, useRef } from 'react';
 import { animate, EASE_EDITORIAL, prefersReducedMotion } from '@/animations/motion';
 
@@ -149,7 +148,7 @@ export function ParticipantPassPreview() {
     </section>
   );
 }
-=======
+/*
 import { useEffect, useRef } from 'react';
 import { animate, EASE_EDITORIAL, prefersReducedMotion } from '@/animations/motion';
 
@@ -299,5 +298,4 @@ export function ParticipantPassPreview() {
       </div>
     </section>
   );
-}
->>>>>>> b9e407e1765b42bcd62eaea8b310db9c502280e9
+}*/

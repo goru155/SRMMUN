@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useOutletContext } from 'react-router-dom';
 import { createScope } from 'animejs';
 import {
   animate,
@@ -9,6 +9,7 @@ import {
 } from '@/animations/motion';
 import { DiplomaticScene } from '@/components/home/DiplomaticScene';
 import { ParticipantPassPreview } from '@/components/home/ParticipantPassPreview';
+import type { MainLayoutOutletContext } from '@/components/layout/MainLayout';
 import { useDocumentTitle } from '@/hooks/useDocumentTitle';
 import {
   BRAND_ASSETS,
@@ -24,6 +25,8 @@ import {
 export function HomePage() {
   useDocumentTitle('Where Diplomacy Meets Ideas | SRMIST Delhi-NCR');
   const aboutHeadline = 'A Forum Built for Deliberate Statesmanship.';
+  const outletContext = useOutletContext<MainLayoutOutletContext | null>();
+  const homeRevealed = outletContext?.homeRevealed ?? true;
 
   const rootRef = useRef<HTMLDivElement | null>(null);
   const heroRef = useRef<HTMLElement | null>(null);
@@ -47,11 +50,13 @@ export function HomePage() {
     (s) => s.dayNumber === activeScheduleDay,
   ).slice(0, 3);
 
-  // Hero entrance + passive scroll parallax + scroll-triggered section reveals
+  // Hero entrance triggered once the homepage is revealed
   useEffect(() => {
     const reduced = prefersReducedMotion();
     const container = rootRef.current;
-    if (!container || reduced) return;
+    if (!homeRevealed || !container || reduced || !heroRef.current) return;
+    if (heroRef.current.dataset.heroAnimated === '1') return;
+    heroRef.current.dataset.heroAnimated = '1';
 
     const scope = createScope({ root: rootRef });
     scope.add(() => {
@@ -85,6 +90,19 @@ export function HomePage() {
         });
       }
     });
+
+    return () => {
+      scope.revert();
+    };
+  }, [homeRevealed]);
+
+  // Passive scroll parallax + scroll-triggered section reveals
+  useEffect(() => {
+    const reduced = prefersReducedMotion();
+    const container = rootRef.current;
+    if (!container || reduced) return;
+
+    const scope = createScope({ root: rootRef });
 
     // Subtle passive scroll parallax on hero background image
     let ticking = false;

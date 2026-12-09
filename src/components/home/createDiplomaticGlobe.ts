@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 import {
   BufferGeometry,
   DirectionalLight,
@@ -291,7 +290,7 @@ export function createDiplomaticGlobe(canvas: HTMLCanvasElement) {
     throw error;
   }
 }
-=======
+/*
 import {
   BufferGeometry,
   DirectionalLight,
@@ -584,4 +583,4 @@ export function createDiplomaticGlobe(canvas: HTMLCanvasElement) {
     throw error;
   }
 }
->>>>>>> b9e407e1765b42bcd62eaea8b310db9c502280e9
+*/

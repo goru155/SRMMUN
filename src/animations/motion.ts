@@ -137,8 +137,9 @@ export function usePageMotion(
   );
 }
 
-export function useLenisScroll() {
+export function useLenisScroll(enabled = true) {
   useEffect(() => {
+    if (!enabled) return;
     const isDesktop =
       window.matchMedia?.('(min-width: 768px) and (hover: hover) and (pointer: fine)')
         .matches ?? false;
@@ -177,7 +178,7 @@ export function useLenisScroll() {
       window.cancelAnimationFrame(frameId);
       lenis?.destroy();
     };
-  }, []);
+  }, [enabled]);
 }
 
 export { animate, stagger };

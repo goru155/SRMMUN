@@ -1,4 +1,4 @@
-<<<<<<< HEAD
+
 import { useEffect, useRef, useState, type RefObject } from 'react';
 import { prefersReducedMotion } from '@/animations/motion';
 import type { DiplomaticGlobeFrame } from './createDiplomaticGlobe';
@@ -310,7 +310,7 @@ export function DiplomaticScene({
     </div>
   );
 }
-=======
+/*
 import { useEffect, useRef, useState, type RefObject } from 'react';
 import { prefersReducedMotion } from '@/animations/motion';
 import type { DiplomaticGlobeFrame } from './createDiplomaticGlobe';
@@ -622,4 +622,4 @@ export function DiplomaticScene({
     </div>
   );
 }
->>>>>>> b9e407e1765b42bcd62eaea8b310db9c502280e9
+*/
